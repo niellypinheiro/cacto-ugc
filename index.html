@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cacto UGC</title>
+<meta name="description" content="Tarefas diárias pra criadoras UGC, com uma cactinha que cresce com você.">
+<meta name="theme-color" content="#EEF4EC">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cacto">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: coluna única de app de celular (máx. 460px), cacto como palco no topo, abas fixas embaixo */
+:root{
+  --bg:#EEF4EC;--surface:#FFFFFF;--surface-2:#E4EDE1;--ink:#1D2921;--muted:#5D6D61;--line:#D4E0D1;
+  --cactus:#5DAA6B;--cactus-dark:#3D7F4C;--cactus-wilt:#A3B38B;--rib:#93D59F;--spine:#2E5C39;
+  --pot:#F6A9B9;--pot-rim:#EC8399;--pot-mark:#FFE3EA;--seed:#B98557;--shadow:rgba(30,60,40,.13);
+  --water:#1F8FE0;--water-soft:#DCEFFF;--sun:#FFC24A;--sun-soft:#FFF1CC;--blush:#FF9FB2;--petal:#FF7FA8;
+  --lilac:#B996F2;--white-petal:#FFF4F7;--lilac-soft:#EFE7FF;--plus-ink:#5B3BA8;
+  --face:#1D2921;--tab-on:#3D7F4C;--btn:#3D7F4C;--btn-ink:#FFFFFF;--scrim:rgba(12,22,16,.55);
+  --f-display:"Fredoka","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1712;--surface:#17221B;--surface-2:#203026;--ink:#E6F0E8;--muted:#9AAE9F;--line:#2B3B31;
+  --cactus:#68BC77;--cactus-dark:#3F8650;--cactus-wilt:#8C9B78;--rib:#8CD198;--spine:#1E4027;
+  --pot:#F29AAD;--pot-rim:#E07890;--pot-mark:#FFD6E0;--seed:#C99464;--shadow:rgba(0,0,0,.4);
+  --water:#5BB8FF;--water-soft:#16314A;--sun:#FFCF5E;--sun-soft:#3A3116;--blush:#FF9FB2;--petal:#FF86AE;
+  --lilac-soft:#2A2240;--plus-ink:#CDB8FF;--face:#13201A;--tab-on:#86D493;--btn:#4E9C5F;--btn-ink:#FFFFFF;--scrim:rgba(0,0,0,.65);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1712;--surface:#17221B;--surface-2:#203026;--ink:#E6F0E8;--muted:#9AAE9F;--line:#2B3B31;
+  --cactus:#68BC77;--cactus-dark:#3F8650;--cactus-wilt:#8C9B78;--rib:#8CD198;--spine:#1E4027;
+  --pot:#F29AAD;--pot-rim:#E07890;--pot-mark:#FFD6E0;--seed:#C99464;--shadow:rgba(0,0,0,.4);
+  --water:#5BB8FF;--water-soft:#16314A;--sun:#FFCF5E;--sun-soft:#3A3116;--blush:#FF9FB2;--petal:#FF86AE;
+  --lilac-soft:#2A2240;--plus-ink:#CDB8FF;--face:#13201A;--tab-on:#86D493;--btn:#4E9C5F;--btn-ink:#FFFFFF;--scrim:rgba(0,0,0,.65);color-scheme:dark}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.4}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--bg)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+.app{max-width:460px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 120px}
+
+/* topo */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:12px}
+.brand{font-family:var(--f-display);font-weight:600;font-size:22px;display:flex;align-items:center;gap:6px;color:var(--tab-on)}
+.brand .logo{display:inline-flex;width:32px;height:44px}.brand .logo svg{width:100%;height:100%}
+.pills{display:flex;gap:6px}
+.pill{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
+.pill.water{color:var(--water)}
+.pill.bump{animation:pop .45s ease}
+
+main{display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* palco do cacto */
+.stage-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:18px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden}
+.stage-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;top:-40px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,var(--halo,var(--water-soft)) 0%,transparent 68%);pointer-events:none}
+.stage-card[data-mood="festa"],.stage-card[data-mood="orgulhoso"]{--halo:var(--sun-soft)}
+.stage-card[data-mood="triste"],.stage-card[data-mood="dormindo"]{--halo:var(--surface-2)}
+.bubble{position:relative;z-index:1;background:var(--surface-2);border-radius:18px;padding:9px 14px;font-weight:700;font-size:14px;max-width:290px;text-align:center}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);width:14px;height:14px;background:var(--surface-2);border-radius:3px}
+.cactus-box{position:relative;z-index:1;width:210px;max-width:100%}
+.cactus-box svg{display:block;width:100%;height:auto}
+.cactus-box.bump{animation:pop .5s ease}
+.name-row{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.name-row h1{font-size:26px}
+.stage-chip{background:var(--surface-2);color:var(--tab-on);font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px}
+.meters{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;gap:12px}
+.meter-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px;margin-bottom:6px;gap:8px}
+.meter-top span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.track{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--water);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.fill.grow{background:var(--cactus)}
+.fill.low{background:var(--sun)}
+
+/* mensagem */
+.msg-card{background:var(--water-soft);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.msg-card p{font-family:var(--f-display);font-weight:500;font-size:19px;line-height:1.3}
+
+/* seções e tarefas */
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec-head h2{font-size:20px}
+.sec-head .meta{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.goal{display:flex;gap:4px;color:var(--line)}
+.goal .on{color:var(--water)}
+.list{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;transition:transform .15s}
+.task:active{transform:scale(.98)}
+.check{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;flex:none;color:transparent;transition:background .2s,border-color .2s}
+.task.done .check{background:var(--cactus);border-color:var(--cactus);color:#fff}
+.task-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.task-text strong{font-weight:800}
+.task.done .task-text strong{text-decoration:line-through;color:var(--muted)}
+.task-text small{color:var(--muted);font-size:13px}
+.drops{display:flex;align-items:center;gap:3px;font-weight:800;color:var(--water);background:var(--water-soft);border-radius:999px;padding:4px 9px;font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+
+/* semana */
+.wk{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wk-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wk-head h3{font-size:20px}
+.pips{display:flex;gap:8px}
+.pip{flex:1;height:46px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;color:var(--line)}
+.pip.on{background:var(--water-soft);color:var(--water)}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-weight:800;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;background:var(--btn);color:var(--btn-ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.danger{background:transparent;border:1.5px solid var(--petal);color:var(--petal)}
+.done-chip{font-size:12px;font-weight:800;color:var(--tab-on);background:var(--surface-2);border-radius:999px;padding:4px 10px}
+.note{font-size:13px;color:var(--muted)}
+
+/* jornada */
+.phase{display:flex;flex-direction:column;gap:10px}
+.phase-head{display:flex;align-items:center;gap:10px}
+.num{width:30px;height:30px;border-radius:10px;background:var(--btn);color:var(--btn-ink);font-family:var(--f-display);font-weight:600;display:grid;place-items:center;flex:none}
+.phase-head h2{font-size:19px}
+.phase-head .count{margin-left:auto;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.track.thin{height:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.panel h3{font-size:16px;font-family:var(--f-body);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--cactus);border-color:var(--cactus);color:#fff}
+.chip.static{cursor:default}
+textarea,input[type="text"]{width:100%;box-sizing:border-box;font:inherit;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+.field-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.err{color:var(--petal);font-size:13px;font-weight:700}
+.pgrid-wrap{overflow-x:auto}
+.pgrid{border-collapse:separate;border-spacing:6px;width:100%;table-layout:fixed;min-width:330px}
+.pgrid th{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-bottom:2px}
+.pgrid th.niche{text-align:left;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);width:78px;overflow-wrap:anywhere}
+.cell{width:100%;aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--water);font-weight:800;font-size:12px}
+.cell.on{background:var(--cactus);border:1.5px solid var(--cactus);color:#fff}
+.locked{background:var(--surface-2);border-radius:18px;padding:16px;font-weight:700;color:var(--muted);text-align:center}
+
+/* cacto */
+.stage-list{display:flex;flex-direction:column;gap:8px}
+.st-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 14px 8px 8px}
+.st-row.current{border:2px solid var(--cactus)}
+.st-row.future svg{opacity:.45}
+.st-row svg{width:58px;height:auto;flex:none}
+.st-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.st-info strong{font-weight:800}
+.st-info small{color:var(--muted);font-size:13px}
+.expr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.expr{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 6px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.expr svg{width:84px;height:auto}
+.expr span{font-size:12px;font-weight:800}
+.expr small{font-size:11px;color:var(--muted)}
+.rules{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rules li b{color:var(--water);flex:none;width:18px;display:grid;place-items:center;padding-top:2px}
+.demo{border:2px dashed var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+
+/* loja */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plus-card{background:var(--lilac-soft);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.plus-card h2{font-size:28px;color:var(--plus-ink)}
+.plus-card > p{font-weight:600}
+.perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.perks li{display:flex;gap:10px;align-items:flex-start}
+.perks li > b{width:24px;height:24px;border-radius:50%;background:var(--plus-ink);color:var(--surface);display:grid;place-items:center;flex:none}
+.perks strong{font-weight:800}
+.perks small{color:var(--muted);font-size:13px}
+.soon{font-size:11px;font-weight:800;background:var(--surface);color:var(--plus-ink);border-radius:999px;padding:2px 8px;margin-left:6px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px}
+.plan[aria-pressed="true"]{border-color:var(--plus-ink)}
+.plan strong{font-family:var(--f-display);font-size:22px;font-weight:600}
+.plan small{color:var(--muted);font-size:12px;font-weight:700}
+.btn.plus{background:var(--plus-ink);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.meta svg{vertical-align:-3px}
+.locked-wrap{position:relative}
+.locked-inner{filter:blur(2.5px);opacity:.55;pointer-events:none;display:flex;flex-direction:column;gap:10px}
+.lock-over{position:absolute;inset:0;display:grid;place-items:center}
+.model-box{display:flex;flex-direction:column;gap:6px}
+.model{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.brand-add{display:flex;gap:8px}
+.brand-add input{flex:1;min-width:0}
+.brand-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.brand-stats b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.brand-row{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:8px 10px}
+.bn{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.status{border:0;border-radius:999px;padding:5px 11px;font-weight:800;font-size:12px;cursor:pointer;flex:none}
+.status.s0{background:var(--surface-2);color:var(--ink)}
+.status.s1{background:var(--water-soft);color:var(--water)}
+.status.s2{background:var(--cactus);color:#fff}
+.x{background:none;border:0;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;width:28px;height:28px;flex:none}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.item svg{width:92px;height:auto}
+.item strong{font-size:14px;font-weight:800}
+.item.equipped{border:2px solid var(--cactus)}
+.tpl{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.tpl-thumb{width:46px;height:auto;flex:none}
+.price{font-weight:800;color:var(--tab-on);font-size:13px;font-variant-numeric:tabular-nums}
+.store{align-self:flex-start;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-top:3px}
+.store.shopee{background:#FFE3D6;color:#B4380F}
+.store.tiktok{background:var(--ink);color:var(--bg)}
+a.btn{text-decoration:none;display:inline-block;flex:none}
+.tpl .note{flex:none;font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:55;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+
+/* questionário e perfil */
+.quiz{display:flex;flex-direction:column;gap:16px;padding-top:6px}
+.quiz h1{font-size:26px}
+.quiz-hello{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px}
+.quiz-hello svg{width:72px;height:auto;flex:none}
+.quiz-hello h1{font-size:24px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:700;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--cactus);background:var(--surface-2)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper strong{font-family:var(--f-display);font-size:28px;font-weight:600;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .btn{width:44px;height:44px;padding:0;font-size:20px;line-height:1}
+.preview-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.preview-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+
+/* closet */
+.closet{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:14px}
+.closet-preview{width:170px;max-width:100%;align-self:center}
+.closet-preview svg{width:100%;height:auto;display:block}
+.closet-cats{display:flex;flex-direction:column;gap:12px}
+.closet-cat{display:flex;flex-direction:column;gap:6px}
+.sw{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px 5px 6px;font-weight:700;font-size:13px;cursor:pointer}
+.sw[aria-pressed="true"]{border-color:var(--cactus);background:var(--surface-2)}
+.sw .dot{width:20px;height:20px;border-radius:50%;border:1.5px dashed var(--muted);flex:none;box-sizing:border-box}
+
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.tabs-inner{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{background:none;border:0;font-size:12px;font-weight:800;color:var(--muted);padding:10px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tab[aria-current="page"]{color:var(--tab-on)}
+
+/* notificação */
+.notif{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));max-width:440px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;animation:slide .45s cubic-bezier(.2,1.3,.5,1)}
+.notif-icon{width:38px;height:38px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.notif-body{flex:1;min-width:0}
+.notif-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.notif-body p{font-size:14px;font-weight:600;margin-top:2px}
+
+/* evolução */
+.overlay{position:fixed;inset:0;z-index:60;background:var(--scrim);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.evolve{background:var(--surface);border-radius:28px;padding:24px;max-width:340px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;animation:pop .5s ease}
+.evolve h2{font-size:24px}
+.evolve svg{width:190px;height:auto}
+.evolve p{color:var(--muted)}
+
+.fly{position:fixed;z-index:70;pointer-events:none;color:var(--water);width:20px;height:20px;margin:-10px 0 0 -10px}
+
+/* movimento do cacto */
+.plant{transform-box:fill-box;transform-origin:50% 100%}
+.anim-festa{animation:hop .8s ease-in-out infinite}
+.anim-orgulhoso,.anim-saudade{animation:hop 1.3s ease-in-out infinite}
+.anim-feliz{animation:sway 3.2s ease-in-out infinite}
+.anim-tranquilo,.anim-triste{animation:breathe 4s ease-in-out infinite}
+.anim-dormindo{animation:breathe 5.5s ease-in-out infinite}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.twinkle path{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}
+.twinkle path:nth-child(2){animation-delay:.4s}.twinkle path:nth-child(3){animation-delay:.8s}.twinkle path:nth-child(4){animation-delay:1.2s}
+.zzz{animation:float 2.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(0) scale(1.06,.94)}55%{transform:translateY(-12px) scale(.96,1.05)}80%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.1);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-6px);opacity:1}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes slide{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="app">
+  <div id="notif" class="notif" role="status" hidden></div>
+  <header class="topbar">
+    <div class="brand" aria-label="Cacto">
+      <span class="logo" id="brandLogo" aria-hidden="true"></span>
+      Cacto
+    </div>
+    <div class="pills">
+      <span class="pill water" id="dropPill" title="Gotas totais"><span id="dropIcon"></span><span id="dropCount">0</span></span>
+      <span class="pill" id="hydPill" title="Hidratação"><span id="hydCount">0%</span></span>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="tabs" aria-label="Seções">
+  <div class="tabs-inner" id="tabs"></div>
+</nav>
+<div id="overlay" class="overlay" hidden></div>
+
+<script>
+(function(){
+/* ---------- conteúdo ---------- */
+const STAGES=[
+  {n:'Semente',min:0},{n:'Brotinho',min:20},{n:'Mudinha',min:80},
+  {n:'Cactinho',min:250},{n:'Cacto com botão',min:600},{n:'Cacto florido',min:1200}];
+const EVOLVE_MSG=['',
+  'Saiu da terra! Cada gotinha é um passo da sua carreira.',
+  'Tá crescendo forte, igual ao seu portfólio.',
+  'Ganhou bracinhos! Agora abraça cada conquista sua.',
+  'Apareceu um botão de flor. Falta pouco pra florescer.',
+  'Ganhou uma coroa de flores! Igual a você, que fechou seu primeiro trabalho.'];
+const DAILY=[
+  {id:'marcas',t:'Abordar 3 marcas',d:'Por DM ou e-mail, com seu modelo de mensagem',g:3},
+  {id:'stories',t:'Postar 1 stories falando',d:'Aparecer falando cria confiança',g:2},
+  {id:'followup',t:'Follow-up das marcas',d:'Chame de novo quem não respondeu em 5 dias',g:2},
+  {id:'ganchos',t:'Escrever 3 ganchos',d:'A primeira frase decide se assistem',g:1},
+  {id:'viral',t:'Estudar 1 vídeo viral',d:'Anote o gancho, o formato e a oferta',g:1},
+  {id:'camera',t:'Treinar 1 minuto na câmera',d:'Fale de um produto que você ama',g:1},
+  {id:'vitoria',t:'Registrar uma vitória',d:'Pode ser pequena. Conta muito.',g:1}];
+const WEEKLY=[
+  {id:'carrossel',t:'Carrosséis',one:'carrossel',target:3,g:3},
+  {id:'reels',t:'Reels',one:'reels',target:4,g:4}];
+const PHASE1_INI=[
+  {id:'nichos',t:'Escolher 4 nichos',g:4},
+  {id:'bio',t:'Escrever sua bio',g:4},
+  {id:'capa',t:'Montar a capa do perfil',d:'Foto com luz natural e fundo limpo',g:4},
+  {id:'lista',t:'Lista de 20 marcas dos seus nichos',d:'Nome, @ e e-mail de cada uma',g:3},
+  {id:'modelo',t:'Modelo de mensagem de abordagem',d:'Curta, com link do portfólio',g:3}];
+const FORMATS=['Depoimento','Unboxing','Tutorial','Antes e depois'];
+const PHASE3=[
+  {id:'portfolio',t:'Portfólio no ar',d:'Vídeos e fotos UGC organizados por nicho',g:5},
+  {id:'midiakit',t:'Mídia kit e tabela de preços',d:'Quem você é, formatos e valores',g:5},
+  {id:'plataformas',t:'Cadastro em plataformas de UGC',d:'Mais lugares pra marcas te acharem',g:3}];
+const WINS=[
+  {id:'respondeu',t:'Uma marca me respondeu',d:'Mesmo que tenha sido um "agora não"',g:3},
+  {id:'job',t:'Fechei meu primeiro trabalho',d:'Libera a flor do cacto',g:5}];
+const NICHES=['Skincare','Maquiagem','Cabelo','Moda','Casa e decoração','Limpeza','Cozinha','Fitness','Bem-estar','Pets','Maternidade','Tecnologia','Papelaria','Viagem'];
+const MSGS=[
+  'Sua voz vende. Tem uma marca precisando exatamente do seu jeito de falar.',
+  'Você não precisa de milhares de seguidores pra fazer UGC. Precisa de constância.',
+  'Cada "não" te deixa mais perto do primeiro "sim".',
+  'O vídeo imperfeito postado vale mais que o perfeito parado na galeria.',
+  'Você está construindo um negócio, um dia de cada vez.',
+  'Câmera na mão e coragem no coração. Hoje é dia de gravar.',
+  'Quem começa hoje tem portfólio daqui a um mês.',
+  'Seu celular é o seu estúdio. Você já tem tudo pra começar.',
+  'Marcas querem gente de verdade. E gente de verdade é você.',
+  'Abordar 3 marcas hoje é plantar 3 sementes.',
+  'Não compare seu capítulo 1 com o capítulo 20 de ninguém.',
+  'A vergonha passa. O portfólio fica.',
+  'Pequenas tarefas todo dia constroem uma carreira inteira.',
+  'Hoje você rega. Amanhã você floresce.'];
+const MOODS={
+  festa:{l:'Festa',w:'100% e meta do dia'},feliz:{l:'Feliz',w:'70 a 99%'},tranquilo:{l:'Tranquila',w:'40 a 69%'},
+  triste:{l:'Tristinha',w:'10 a 39%'},dormindo:{l:'Dormindo',w:'0 a 9%'},orgulhoso:{l:'Orgulhosa',w:'marca respondeu'},
+  saudade:{l:'Saudade',w:'quando você volta'}};
+const SPEECH={
+  festa:'Bati a meta com você! Tô radiante!',
+  feliz:'Que água boa! Bora mais uma tarefinha?',
+  tranquilo:'Tô bem, mas aceito umas gotinhas.',
+  triste:'Tô com sedinha... uma tarefa me anima.',
+  dormindo:'Zzz... me acorda com uma gotinha?',
+  orgulhoso:'Eu sabia que você ia conseguir!',
+  saudade:'Senti sua falta! Bora recomeçar juntas?'};
+const KEY='broto-ugc-v1';
+/* ---------- níveis ---------- */
+const LEVELS={
+  ini:{n:'Iniciante',d:'Você está começando. O foco é montar a base: nichos, bio e o primeiro portfólio.',goal:6,marcas:3},
+  cres:{n:'Em crescimento',d:'Você já começou. O foco é completar o portfólio e abordar mais marcas com constância.',goal:8,marcas:5},
+  avan:{n:'Avançada',d:'Você já trabalha com marcas. O foco é subir o nível do portfólio, abordar em volume e fechar trabalhos maiores.',goal:10,marcas:8}};
+const lvl=()=>(S&&S.profile&&S.profile.level)||'ini';
+const dg=()=>LEVELS[lvl()].goal;
+const brandsG=n=>n<=3?3:n<=6?4:5;
+const DAILY_CRES=[DAILY[1],DAILY[2],
+  {id:'novo-port',t:'Gravar 1 conteúdo novo pro portfólio',d:'Um formato ou nicho que ainda falta',g:3},
+  {id:'anuncio',t:'Estudar 1 anúncio UGC que vendeu',d:'Anote o gancho, a prova e a chamada',g:1},
+  DAILY[3],DAILY[6]];
+const DAILY_AVAN=[
+  {id:'followup2',t:'Follow-up das marcas da semana',d:'Quem não respondeu em 3 a 5 dias',g:2},
+  {id:'campanhas',t:'Se candidatar a 2 campanhas',d:'Nas plataformas em que você já está',g:3},
+  {id:'proposta',t:'Personalizar 1 proposta',d:'Mande 2 ideias de vídeo prontas pra marca',g:3},
+  {id:'bastidor',t:'Stories de bastidor',d:'Mostre seu processo de criação',g:2},
+  {id:'concorrente',t:'Analisar 1 anúncio de concorrente',d:'Da marca que você quer fechar',g:1},
+  {id:'vitoria',t:'Registrar vitória ou valor fechado',d:'Acompanhe quanto você está faturando',g:1}];
+const GOAL_TASKS={
+  aprender:{id:'g-aula',t:'Assistir 1 aula sobre UGC',d:'Foco escolhido por você',g:1},
+  montar:{id:'novo-port',t:'Gravar 1 conteúdo novo pro portfólio',d:'Foco escolhido por você',g:3},
+  melhorar:{id:'g-regravar',t:'Regravar 1 vídeo antigo do portfólio',d:'Foco escolhido por você',g:3},
+  fechar:{id:'proposta',t:'Personalizar 1 proposta',d:'Foco escolhido por você',g:3},
+  preco:{id:'g-preco',t:'Pesquisar o preço de 1 criadora do seu nível',d:'Foco escolhido por você',g:1},
+  constancia:{id:'g-feed',t:'Postar 1 conteúdo no feed',d:'Foco escolhido por você',g:2}};
+const WEEKLY_BY={
+  ini:WEEKLY,
+  cres:[WEEKLY[0],WEEKLY[1],{id:'novos-port',t:'Vídeos novos no portfólio',one:'vídeo',btn:'Gravei um vídeo',target:2,g:4}],
+  avan:[
+    WEEKLY[0],WEEKLY[1],
+    {id:'port-novo',t:'Vídeos novos no portfólio',one:'vídeo',btn:'Gravei um vídeo',target:2,g:4},
+    {id:'autoridade',t:'Conteúdos de autoridade',one:'conteúdo',btn:'Postei um conteúdo',target:2,g:3},
+    {id:'depo',t:'Pedido de depoimento',one:'pedido',btn:'Pedi um depoimento',target:1,g:3}]};
+const PHASE1_CRES=[
+  {id:'nichos',t:'Confirmar seus 4 nichos',g:4},
+  {id:'bio',t:'Revisar sua bio',g:4},
+  {id:'capa',t:'Atualizar a capa do perfil',d:'Foto nova, com luz natural',g:4},
+  {id:'lista',t:'Lista de 30 marcas dos seus nichos',d:'Nome, @ e e-mail de cada uma',g:3},
+  {id:'modelo',t:'Melhorar sua mensagem de abordagem',d:'Mais curta e já com uma ideia de vídeo',g:3}];
+const FORMATS_ADV=['Depoimento','Unboxing','Tutorial','Antes e depois','Problema e solução','Rotina','Primeira impressão','Comparativo'];
+const AVAN_P1=[
+  {id:'a-precos',t:'Revisar sua tabela de preços',d:'Compare com criadoras do seu nível',g:3},
+  {id:'a-midia',t:'Atualizar o mídia kit com resultados',d:'Marcas atendidas, números e depoimentos',g:4}];
+const AVAN_P3=[
+  {id:'a-depo',t:'Pedir depoimento a 3 marcas',d:'Prova social pro seu portfólio',g:3},
+  {id:'a-sonho',t:'Lista de 20 marcas dos sonhos',d:'Maiores que as que você já atende',g:3},
+  {id:'a-pacote',t:'Criar um pacote mensal',d:'Proposta de conteúdo recorrente',g:5},
+  {id:'a-preco',t:'Subir seu preço',d:'Use a tabela nova nos próximos orçamentos',g:5}];
+const WINS_AVAN=[
+  {id:'w-mensal',t:'Fechei um contrato mensal',d:'Trabalho recorrente com a mesma marca',g:5},
+  {id:'w-sonho',t:'Fechei com uma marca dos sonhos',g:5},
+  {id:'w-preco',t:'Fechei um trabalho com o preço novo',g:5}];
+const QUIZ=[
+  {k:'years',q:'Há quanto tempo você faz UGC?',o:[['nao','Ainda não comecei'],['6m','Menos de 6 meses'],['2a','De 6 meses a 2 anos'],['2+','Mais de 2 anos']]},
+  {k:'portfolio',q:'Você já tem portfólio?',o:[['nao','Ainda não tenho'],['melhorar','Tenho, mas quero melhorar'],['pronto','Tenho e está pronto']]},
+  {k:'jobs',q:'Já fez trabalhos pagos com marcas?',o:[['nao','Ainda não'],['alguns','Alguns, de 1 a 5'],['varios','Vários, mais de 5']]},
+  {k:'platforms',q:'Já está cadastrada em plataformas de UGC ou campanhas?',o:[['nao','Ainda não'],['sim','Sim, já me inscrevo']]},
+  {k:'goals',q:'O que você mais quer agora?',multi:3,o:[['aprender','Aprender o básico'],['montar','Montar meu portfólio'],['melhorar','Melhorar meu portfólio'],['abordar','Abordar mais marcas'],['fechar','Fechar mais trabalhos'],['preco','Cobrar mais caro'],['constancia','Postar com constância']]}];
+const SCORE={years:{nao:0,'6m':1,'2a':2,'2+':3},portfolio:{nao:0,melhorar:1,pronto:2},jobs:{nao:0,alguns:1,varios:2},platforms:{nao:0,sim:1}};
+function calcLevel(a){const s=['years','portfolio','jobs','platforms'].reduce((t,k)=>t+((SCORE[k]||{})[a[k]]||0),0);return s<=2?'ini':s<=5?'cres':'avan';}
+function dailyList(P){
+  P=P||S.profile||{};
+  const L=P.level||'ini',n=P.marcas||LEVELS[L].marcas;
+  const list=[{id:'marcas',t:`Abordar ${n} marcas`,d:L==='avan'?'Mensagem personalizada pra cada uma':'Por DM ou e-mail, com seu modelo de mensagem',g:brandsG(n)}];
+  (L==='ini'?DAILY.slice(1):L==='cres'?DAILY_CRES:DAILY_AVAN).forEach(t=>list.push(t));
+  (P.goals||[]).map(k=>GOAL_TASKS[k]).filter(Boolean).forEach(t=>{if(!list.some(x=>x.id===t.id))list.push(t);});
+  return list;
+}
+const weeklyList=()=>WEEKLY_BY[lvl()];
+const phase1=()=>lvl()==='cres'?PHASE1_CRES:PHASE1_INI;
+const allJourney=()=>[...PHASE1_INI,...PHASE1_CRES,...PHASE3,...AVAN_P1,...AVAN_P3,{id:'a-regravar',g:5},...FORMATS_ADV.map(f=>({id:'fmt-'+f,g:4}))];
+/* loja */
+const PERKS=[
+  ['Jornada completa','Fases de portfólio e vitrine com passo a passo'],
+  ['Modelos prontos','Mensagem de abordagem, bio e e-mail de follow-up'],
+  ['Roteiros e ganchos','Pros 16 vídeos do seu portfólio'],
+  ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou'],
+  ['IA que escreve sua abordagem','Personalizada pra cada marca',true]];
+const SHOP=[
+  {id:'vaso-lilas',t:'Vaso lilás',s:'Lilás',slot:'pot',p:2.5,c:'#CDB8F7'},
+  {id:'vaso-ceu',t:'Vaso azul-céu',s:'Azul-céu',slot:'pot',p:2.5,c:'#A7D8F8'},
+  {id:'vaso-sol',t:'Vaso amarelo',s:'Amarelo',slot:'pot',p:2.5,c:'#FFD97A'},
+  {id:'vaso-croche',t:'Vaso de crochê',s:'Crochê',slot:'pot',p:4.9,c:'#F4E3C8'},
+  {id:'vaso-ouro',t:'Vaso dourado',s:'Dourado',slot:'pot',p:9.9,c:'#F5C451'},
+  {id:'oculos-rosa',t:'Óculos de coração rosa',s:'Coração rosa',slot:'face',p:3.9,c:'#FF7FA8'},
+  {id:'oculos-azul',t:'Óculos de coração azul',s:'Coração azul',slot:'face',p:3.9,c:'#4FA8F0'},
+  {id:'oculos-preto',t:'Óculos redondo preto',s:'Redondo preto',slot:'face',p:3.9,c:'#2B2B2B'},
+  {id:'laco',t:'Lacinho',s:'Lacinho',slot:'head',p:2.9,c:'#FF7FA8'},
+  {id:'chapeu',t:'Chapéu',s:'Chapéu',slot:'head',p:3.9,c:'#3B4A63'},
+  {id:'bone',t:'Boné',s:'Boné',slot:'head',p:3.9,c:'#F26B5B'},
+  {id:'tiara',t:'Tiara de florzinha',s:'Tiara',slot:'head',p:2.9,c:'#FFC24A'},
+  {id:'bigode',t:'Bigode',s:'Bigode',slot:'mouth',p:2.9,c:'#4A3328'},
+  {id:'fone',t:'Fone de ouvido',s:'Fone',slot:'ears',p:4.9,c:'#8E6BD8'},
+  {id:'celular',t:'Celular gravando',s:'Celular',slot:'hand',p:4.9,c:'#2B2B2B'},
+  {id:'ringlight',t:'Mini ring light',s:'Ring light',slot:'side',p:5.9,c:'#FFE7A3'},
+  {id:'estudio',t:'Cenário estúdio',s:'Estúdio',slot:'bg',p:7.9,c:'#FCE9F0'}];
+const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
+const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2']};
+/* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
+const TEMPLATES=[
+  {id:'port-minimalista',t:'Portfólio · Minimalista',d:'Site limpo e elegante, com vitrine de vídeos',p:19.9,c:'var(--petal)',url:'https://canva.link/6bxl24op3q2n5hr'},
+  {id:'port-criativo',t:'Portfólio · Criativo',d:'Polaroids, fitas e enfeites fofos',p:19.9,c:'var(--sun)',url:'https://canva.link/tpsp14adhm6d916'},
+  {id:'port-futuristico',t:'Portfólio · Futurístico',d:'Fundo escuro com luz neon e vidro',p:19.9,c:'var(--lilac)',url:'https://canva.link/yqq2t8w7ai47mt5'},
+  {t:'Mídia kit + tabela de preços',d:'Quem você é, formatos e valores',p:14.9,c:'var(--lilac)'},
+  {t:'Pack de carrosséis',d:'Carrosséis editáveis sobre UGC',p:12.9,c:'var(--water)'},
+  {t:'Capas de destaque',d:'Ícones pros destaques do Instagram',p:7.9,c:'var(--sun)'}];
+/* Cole aqui os links de afiliada (Shopee / TikTok Shop) no campo url */
+const KIT=[
+  {t:'Tripé',d:'Grava sozinha, sem tremer',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGkvXBAyQh-PNx0G/'},
+  {t:'Tripé de mesa magnético',d:'Prático pra gravar produtos na mesa',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGkwuWCkQM-VsKVy/'},
+  {t:'Microfone de lapela',d:'Som limpo nos vídeos falados',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGBJBo9fdM-ohjUW/'},
+  {t:'Microfone de lapela (opção 2)',d:'Outra opção de som limpo',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGBddofpDr-mWXk4/'},
+  {t:'Softbox',d:'Luz suave e uniforme, sem sombra dura',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGBjwXNWAk-BqVld/'},
+  {t:'Luz de LED para fotografia',d:'Ilumina fotos e vídeos de produto',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGBDn5HGBk-6hASA/'}];
+const MODELS=[
+  {t:'Abordagem por DM',x:'Oi, [marca]! Sou a [seu nome], criadora UGC de [nicho]. Amo o [produto] e tenho uma ideia de vídeo que mostra [benefício] de um jeito real. Posso te mandar meu portfólio?'},
+  {t:'E-mail de follow-up',x:'Oi, [nome]! Passando pra saber se você viu minha mensagem sobre conteúdo UGC pra [marca]. Separei 2 ideias de vídeo pro [produto]. Quer que eu envie?'},
+  {t:'Bio pronta',x:'Criadora UGC de [nicho 1] e [nicho 2] | Vídeos que fazem você querer comprar | Parcerias: [e-mail]'}];
+const STATUS=['Abordada','Respondeu','Fechou'];
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+
+/* ---------- datas ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function today(){const d=new Date();d.setDate(d.getDate()+(S.offset||0));return d;}
+function weekStart(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const fmt=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1);
+
+/* ---------- estado ---------- */
+function fresh(sample){
+  const t=new Date();
+  return {name:'Cactilda',drops:sample?52:0,hyd:sample?55:60,offset:0,day:dkey(t),week:dkey(weekStart(t)),
+    daily:sample?{marcas:true}:{},todayDrops:sample?3:0,weekly:{carrossel:sample?1:0,reels:sample?1:0},
+    journey:sample?{nichos:true}:{},niches:sample?['Skincare','Cabelo','Casa e decoração','Cozinha']:[],
+    bio:'',portfolio:sample?{'0-0':true,'1-1':true}:{},wins:{},missed:false};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||typeof S.drops!=='number')S=fresh(true);
+function migrate(){
+  S.owned=S.owned||{};S.equip=S.equip||{};S.plus=!!S.plus;
+  if(S.owned.oculos){delete S.owned.oculos;S.owned['oculos-rosa']=true;}
+  if(S.equip.face==='oculos')S.equip.face='oculos-rosa';
+  if(!Array.isArray(S.brands))S.brands=[{n:'Marca de skincare (exemplo)',s:1},{n:'Marca de casa (exemplo)',s:0}];
+}
+migrate();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+let planSel='ano', toastTimer, quiz=null;
+let tab='hoje', temp=null, tempTimer=null, pick=[], editBio=false, bioErr='', resetArmed=false;
+
+function rollover(){
+  const k=dkey(today());
+  if(S.day!==k){
+    const n=daysBetween(S.day,k);
+    if(n>0){S.hyd=Math.max(0,S.hyd-25*n); if(n>=2)S.missed=true;}
+    S.day=k;S.daily={};S.todayDrops=0;
+  }
+  const w=dkey(weekStart(today()));
+  if(S.week!==w){S.week=w;S.weekly={};}
+  save();
+}
+function stageIdx(){let s=0;STAGES.forEach((st,i)=>{if(S.drops>=st.min)s=i});if(s===5&&!S.wins.job&&!(S.profile&&S.profile.jobs&&S.profile.jobs!=='nao'))s=4;return s;}
+function mood(){
+  if(temp&&temp.until>Date.now())return temp.m;
+  if(S.hyd>=100&&S.todayDrops>=dg())return'festa';
+  if(S.hyd>=70)return'feliz';
+  if(S.hyd>=40)return'tranquilo';
+  if(S.hyd>=10)return'triste';
+  return'dormindo';
+}
+function setTemp(m,ms){temp={m,until:Date.now()+ms};clearTimeout(tempTimer);tempTimer=setTimeout(render,ms+60);}
+
+function addDrops(g,el){
+  const before=stageIdx();
+  S.drops+=g;S.hyd=Math.min(100,S.hyd+10*g);S.todayDrops+=g;
+  if(S.missed){S.missed=false;if(!temp||temp.until<Date.now())setTemp('saudade',4500);}
+  save();flyDrops(g,el);render();bump();
+  const after=stageIdx();
+  if(after>before)setTimeout(()=>showEvolve(after),750);
+}
+function removeDrops(g){S.drops=Math.max(0,S.drops-g);S.hyd=Math.max(0,S.hyd-10*g);S.todayDrops=Math.max(0,S.todayDrops-g);save();render();}
+
+/* ---------- desenho do cacto ---------- */
+function star(x,y,r){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1);}return p+'Z';}
+function flower(x,y,r,col){let s='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;s+=`<circle cx="${(x+r*1.15*Math.cos(a)).toFixed(1)}" cy="${(y+r*1.15*Math.sin(a)).toFixed(1)}" r="${r}" fill="${col}"/>`;}return s+`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r*.75).toFixed(1)}" fill="var(--sun)"/>`;}
+function flowerCrown(cx,top,R,wilt){
+  const cols=['var(--petal)','var(--lilac)','var(--white-petal)'],hc=top+R;let s='';
+  for(let i=0;i<7;i++){
+    const a=(-165+i*25)*Math.PI/180,x=cx+(R+1)*Math.cos(a),y=hc+(R+1)*Math.sin(a);
+    if(i%2===0){const lx=x+(i<3?-5:5),ly=y+4;s+=`<ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="6" ry="3" fill="var(--cactus-dark)" transform="rotate(${i<3?-30:30} ${lx.toFixed(1)} ${ly.toFixed(1)})"/>`;}
+    s+=flower(x,y,wilt?3.4:4.2,cols[i%3]);
+  }
+  return `<g opacity="${wilt?.75:1}">${s}</g>`;
+}
+function faceSVG(m,ex,glasses,mustache){
+  const c='var(--face)',L=-ex,R=ex;let s='';
+  const bo=(m==='festa'||m==='orgulhoso'||m==='saudade')?.95:(m==='triste'||m==='dormindo')?.35:.6;
+  s+=`<ellipse cx="${L-5}" cy="9" rx="5" ry="3" fill="var(--blush)" opacity="${bo}"/><ellipse cx="${R+5}" cy="9" rx="5" ry="3" fill="var(--blush)" opacity="${bo}"/>`;
+  const dot=(x,r=4)=>`<circle cx="${x}" cy="0" r="${r}" fill="${c}"/><circle cx="${x+1.3}" cy="-1.4" r="${(r*.35).toFixed(2)}" fill="#fff"/>`;
+  const arcUp=x=>`<path d="M${x-4.5} 1.5 Q${x} -5 ${x+4.5} 1.5" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const arcDown=x=>`<path d="M${x-4.5} -1 Q${x} 4 ${x+4.5} -1" stroke="${c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const line=(d,w=2.4)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  switch(m){
+    case 'festa':s+=arcUp(L)+arcUp(R)+`<path d="M-7 5 H7 Q7 14 0 14 Q-7 14 -7 5Z" fill="${c}"/><ellipse cx="0" cy="11.6" rx="3.6" ry="2" fill="var(--blush)"/>`;break;
+    case 'feliz':s+=dot(L)+dot(R)+line('M-6 6 Q0 12 6 6');break;
+    case 'tranquilo':s+=`<g class="blink">${dot(L,3.6)+dot(R,3.6)}</g>`+line('M-4 7 Q0 10 4 7');break;
+    case 'triste':s+=line(`M${L-4} -8 L${L+3} -6`,2)+line(`M${R+4} -8 L${R-3} -6`,2)+dot(L,3.4)+dot(R,3.4)+line('M-5 11 Q0 6 5 11')+`<path d="M${R+1} 4 Q${R-2} 9 ${R+1} 10.5 Q${R+4} 9 ${R+1} 4Z" fill="var(--water)"/>`;break;
+    case 'dormindo':s+=arcDown(L)+arcDown(R)+`<ellipse cx="0" cy="8" rx="2.4" ry="2.8" fill="${c}"/>`;break;
+    case 'orgulhoso':s+=`<path d="${star(L,0,5.5)}" fill="${c}"/><path d="${star(R,0,5.5)}" fill="${c}"/>`+line('M-7 5 Q0 13 7 5',2.6);break;
+    case 'saudade':s+=arcUp(L)+arcUp(R)+line('M-6 6 Q0 12 6 6')+`<path d="M${L-1} 3 Q${L-4} 8 ${L-1} 9.5 Q${L+2} 8 ${L-1} 3Z" fill="var(--water)"/>`;break;
+  }
+  if(mustache)s+=`<path d="M0 4 C-3 1 -8 1 -11 5 C-8 4 -5 7 0 6 C5 7 8 4 11 5 C8 1 3 1 0 4Z" fill="#4A3328"/>`;
+  if(glasses==='oculos-preto'){
+    const ring=x=>`<circle cx="${x}" cy="0" r="7.5" fill="#fff" fill-opacity=".18" stroke="#2B2B2B" stroke-width="2.4"/>`;
+    s+=ring(L)+ring(R)+`<path d="M${L+7.5} -1 Q0 -4 ${R-7.5} -1" stroke="#2B2B2B" stroke-width="2.4" fill="none"/>`;
+  }else if(glasses){
+    const col=glasses==='oculos-azul'?'#4FA8F0':'var(--petal)';
+    const heart=x=>`<path d="M${x} 6 C${x-10} -1 ${x-7} -9 ${x} -4 C${x+7} -9 ${x+10} -1 ${x} 6Z" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+    s+=heart(L)+heart(R)+`<path d="M${L+6} -3 Q0 -6 ${R-6} -3" stroke="${col}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+function cactusSVG(st,m,anim,eq){
+  eq=eq||S.equip||{};
+  const cx=100,base=164,wilt=(m==='triste'||m==='dormindo'),body=wilt?'var(--cactus-wilt)':'var(--cactus)';
+  const dims=[null,[30,36],[44,64],[58,96],[60,104],[62,110]];
+  let plant='',fy,ex,fs=1,top,w,h;
+  if(st===0){
+    w=40;h=28;top=base-30;
+    plant+=`<path d="M${cx+2} ${base-26} Q${cx+6} ${base-38} ${cx+16} ${base-38} Q${cx+13} ${base-28} ${cx+2} ${base-26}Z" fill="var(--cactus)"/><ellipse cx="${cx}" cy="${base-14}" rx="20" ry="14" fill="var(--seed)"/>`;
+    fy=base-15;ex=7;fs=.72;
+  }else{
+    [w,h]=dims[st];top=base-h;
+    if(st>=3){
+      const y=top+h*.5,Lx=cx-w/2,Rx=cx+w/2,aw=15,ah=m==='festa'?34:26;
+      plant+=`<rect x="${Lx-20}" y="${y}" width="24" height="${aw}" rx="7.5" fill="${body}"/><rect x="${Rx-4}" y="${y}" width="24" height="${aw}" rx="7.5" fill="${body}"/>`;
+      if(!wilt){
+        plant+=`<rect x="${Lx-22}" y="${y-ah}" width="${aw}" height="${ah+aw}" rx="7.5" fill="${body}"/><rect x="${Rx+7}" y="${y-ah}" width="${aw}" height="${ah+aw}" rx="7.5" fill="${body}"/>`;      }else{
+        plant+=`<rect x="${Lx-22}" y="${y}" width="${aw}" height="30" rx="7.5" fill="${body}"/><rect x="${Rx+7}" y="${y}" width="${aw}" height="30" rx="7.5" fill="${body}"/>`;
+      }
+    }
+    plant+=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="${h+26}" rx="${w/2}" fill="${body}"/>`;
+    fy=top+Math.min(h*.42,40);ex=Math.min(w*.2,11);fs=st===1?.8:1;
+    if(st>=2){
+      plant+=`<path d="M${cx-w*.26} ${fy+20} V${base} M${cx+w*.26} ${fy+20} V${base}" stroke="var(--rib)" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>`;
+      [[-.38,.2],[.38,.14],[-.4,.76],[.4,.66],[0,.9]].forEach(([px,py])=>{
+        const x=cx+w*px,y=top+h*py;
+        plant+=`<path d="M${(x-3).toFixed(1)} ${(y-3).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)} L${(x+3).toFixed(1)} ${(y-3).toFixed(1)}" stroke="var(--spine)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+      });
+    }
+    if(st===4)plant+=`<ellipse cx="${cx}" cy="${top-5}" rx="8" ry="10" fill="var(--petal)"/><path d="M${cx-9} ${top+1} Q${cx} ${top-6} ${cx+9} ${top+1}" stroke="var(--cactus-dark)" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    if(st===5)plant+=flowerCrown(cx,top,w/2,wilt);
+  }
+  plant+=`<g transform="translate(${cx} ${fy}) scale(${fs})">${faceSVG(m,ex,eq.face,eq.mouth==='bigode')}</g>`;
+  if(eq.head==='chapeu'){
+    const hw=st===0?32:w, hy=st===0?base-24:top+8, hx=(cx-hw*.36).toFixed(1), hwd=(hw*.72).toFixed(1);
+    plant+=`<rect x="${hx}" y="${hy-18}" width="${hwd}" height="20" rx="7" fill="#3B4A63"/><rect x="${hx}" y="${hy-4}" width="${hwd}" height="5" fill="#F2BE45"/><ellipse cx="${cx}" cy="${hy+2}" rx="${(hw*.62).toFixed(1)}" ry="4.5" fill="#3B4A63"/>`;
+  }
+  if(eq.head==='bone'){
+    const hw=st===0?32:w, hy=st===0?base-24:top+9, l=(cx-hw*.42).toFixed(1), r=(cx+hw*.42).toFixed(1);
+    plant+=`<path d="M${l} ${hy} Q${l} ${hy-21} ${cx} ${hy-21} Q${r} ${hy-21} ${r} ${hy} Z" fill="#F26B5B"/><ellipse cx="${(cx+hw*.4).toFixed(1)}" cy="${hy}" rx="${(hw*.32).toFixed(1)}" ry="4" fill="#C94A3B"/><circle cx="${cx}" cy="${hy-20}" r="2.5" fill="#C94A3B"/>`;
+  }
+  if(eq.head==='tiara'){
+    const hw=st===0?36:w, hy=st===0?base-24:top+10;
+    plant+=`<path d="M${(cx-hw*.46).toFixed(1)} ${hy+4} Q${cx} ${hy-17} ${(cx+hw*.46).toFixed(1)} ${hy+4}" stroke="#FFC24A" stroke-width="4" fill="none" stroke-linecap="round"/>`+flower(cx,hy-6,3.4,'var(--petal)');
+  }
+  if(eq.ears==='fone'){
+    const e2=w/2+2;
+    plant+=`<path d="M${cx-e2} ${fy} Q${cx-e2} ${top-12} ${cx} ${top-12} Q${cx+e2} ${top-12} ${cx+e2} ${fy}" stroke="#3B4A63" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="${cx-e2-6}" y="${fy-9}" width="11" height="19" rx="5" fill="#8E6BD8"/><rect x="${cx+e2-5}" y="${fy-9}" width="11" height="19" rx="5" fill="#8E6BD8"/>`;
+  }
+  if(eq.hand==='celular'){
+    let px,py;
+    if(st>=3){const y=top+h*.5,ah=m==='festa'?34:26;px=cx+w/2+7.5;py=wilt?y+24:y-ah-20;}
+    else{px=cx+w/2-2;py=base-36;}
+    plant+=`<g transform="rotate(${wilt?18:-10} ${px+7} ${py+12})"><rect x="${px}" y="${py}" width="14" height="24" rx="3.5" fill="#2B2B2B"/><rect x="${px+2}" y="${py+3}" width="10" height="16" rx="1.5" fill="#A7D8F8"/><circle cx="${px+7}" cy="${py+11}" r="2.6" fill="#F2545B"/></g>`;
+  }
+  if(eq.head==='laco'){
+    const bx=st===0?cx+13:st===5?cx+w/2-3:cx+w*.3, by=st===0?base-27:st===5?top+w/2+8:top+Math.max(7,w*.14);
+    plant+=`<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(15)"><path d="M0 0 L-11 -7 Q-13 0 -11 7Z" fill="var(--petal)"/><path d="M0 0 L11 -7 Q13 0 11 7Z" fill="var(--petal)"/><circle r="3.5" fill="var(--pot-rim)"/></g>`;
+  }
+  const wiltT=wilt?`translate(${cx} ${base}) rotate(${m==='dormindo'?-8:-5}) scale(1 ${m==='dormindo'?.9:.94}) translate(${-cx} ${-base})`:'';
+  let extra='';
+  if(m==='festa'||m==='orgulhoso')extra+=`<g class="twinkle"><path d="${star(34,64,7)}" fill="var(--sun)"/><path d="${star(166,52,6)}" fill="var(--sun)"/><path d="${star(28,124,5)}" fill="var(--petal)"/><path d="${star(172,116,6)}" fill="var(--water)"/></g>`;
+  if(m==='dormindo')extra+=`<text class="zzz" x="${cx+w/2+6}" y="${Math.max(top-2,24)}" font-family="Fredoka, sans-serif" font-weight="600" font-size="17" fill="var(--muted)">z<tspan dx="1" dy="-9" font-size="12">z</tspan></text>`;
+  if(eq.side==='ringlight')extra=`<path d="M178 217 V166" stroke="var(--muted)" stroke-width="2.5"/><path d="M169 217 H187" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><circle cx="178" cy="150" r="15" fill="none" stroke="#FFE7A3" stroke-width="6"/><circle cx="178" cy="150" r="15" fill="none" stroke="#FFF8DE" stroke-width="2"/>`+extra;
+  const pc=POTS[eq.pot]||['var(--pot)','var(--pot-rim)','var(--pot-mark)'];
+  const gold=eq.pot==='vaso-ouro'?`<path d="${star(74,196,4.5)}" fill="#fff" opacity=".85"/><path d="${star(126,190,3.5)}" fill="#fff" opacity=".85"/>`:'';
+  let croche='';
+  if(eq.pot==='vaso-croche'){
+    for(let yy=181;yy<=209;yy+=7){const hw2=42-(yy-172)*8/41-5;for(let x=100-hw2;x<=100+hw2;x+=7){croche+=`<path d="M${(x-2.5).toFixed(1)} ${yy-2} L${x.toFixed(1)} ${yy+2} L${(x+2.5).toFixed(1)} ${yy-2}" stroke="#C9A877" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;}}
+    croche+=`<path d="M56 166.5 H144" stroke="#C9A877" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  }
+  const bg=eq.bg==='estudio'?`<rect x="4" y="4" width="192" height="218" rx="22" fill="#FCE9F0"/><path d="M4 196 H196 V200 Q196 222 174 222 H26 Q4 222 4 200Z" fill="#F6D6E2"/><path d="M27 214 V92" stroke="#C9B3BD" stroke-width="2.5"/><path d="M19 214 H35" stroke="#C9B3BD" stroke-width="3" stroke-linecap="round"/><rect x="12" y="58" width="30" height="36" rx="5" fill="#FFF8DE" stroke="#E9D9A6" stroke-width="2"/><rect x="140" y="20" width="40" height="28" rx="4" fill="#FFFFFF" stroke="#E5C1CF" stroke-width="2"/><text x="160" y="39" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="11" fill="#D4537E">UGC</text>`:'';
+  return `<svg viewBox="0 0 200 226" role="img" aria-label="${STAGES[st].n}, ${MOODS[m].l.toLowerCase()}">
+    ${bg}${extra}
+    <g class="plant ${anim?'anim-'+m:''}"><g transform="${wiltT}">${plant}</g></g>
+    <ellipse cx="100" cy="219" rx="44" ry="5" fill="var(--shadow)"/>
+    <path d="M58 172 H142 L134 213 Q133 217 129 217 H71 Q67 217 66 213Z" fill="${pc[0]}"/>${croche}
+    <rect x="52" y="158" width="96" height="17" rx="7" fill="${pc[1]}"/>
+    <path d="M100 183 C96 189 93 192 93 196 a7 7 0 0 0 14 0 C107 192 104 189 100 183Z" fill="${pc[2]}"/>${gold}
+  </svg>`;
+}
+
+/* ---------- pedaços de interface ---------- */
+const drop=(s=14)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C8.5 7.5 5.5 10.8 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 10.8 15.5 7.5 12 2.5z" fill="currentColor"/></svg>`;
+const check=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function taskRow(t,done,action,extraAttr=''){
+  return `<button class="task ${done?'done':''}" data-action="${action}" data-id="${t.id}" aria-pressed="${!!done}" ${extraAttr}>
+    <span class="check">${check}</span>
+    <span class="task-text"><strong>${t.t}</strong>${t.d?`<small>${t.d}</small>`:''}</span>
+    <span class="drops">${drop(13)}${t.g}</span></button>`;
+}
+function msgToday(){return MSGS[Math.floor(today().getTime()/864e5)%MSGS.length];}
+
+/* ---------- telas ---------- */
+function viewHoje(){
+  const st=stageIdx(),m=mood(),cur=STAGES[st],next=STAGES[st+1];
+  let growTxt,growPct;
+  if(st===5){growTxt='Fase máxima. Ela floresceu!';growPct=100;}
+  else if(st===4&&S.drops>=1200){growTxt='Gotas completas! Feche seu 1º trabalho pra florir';growPct=100;}
+  else{growTxt=`Faltam ${next.min-S.drops} pra virar ${next.n}`;growPct=Math.round((S.drops-cur.min)/(next.min-cur.min)*100);}
+  const speech=S.missed&&m!=='saudade'?'Zzz... senti sua falta. Me rega?':SPEECH[m];
+  let goal='';for(let i=0;i<dg();i++)goal+=`<span class="${i<S.todayDrops?'on':''}">${drop(15)}</span>`;
+  return `
+  <section class="stage-card" data-mood="${m}">
+    <div class="bubble">${speech}</div>
+    <div class="cactus-box" id="cactusBox">${cactusSVG(st,m,true)}</div>
+    <div class="name-row"><h1>${esc(S.name)}</h1><span class="stage-chip">${cur.n}</span></div>
+    <div class="meters">
+      <div><div class="meter-top"><span>Hidratação</span><span>${S.hyd}%</span></div>
+        <div class="track"><div class="fill ${S.hyd<40?'low':''}" style="width:${S.hyd}%"></div></div></div>
+      <div><div class="meter-top"><span>Crescimento</span><span>${growTxt}</span></div>
+        <div class="track"><div class="fill grow" style="width:${growPct}%"></div></div></div>
+    </div>
+  </section>
+  <section class="msg-card"><span class="eyebrow">Mensagem do dia</span><p>${msgToday()}</p></section>
+  <section class="sec">
+    <div class="sec-head"><h2>Tarefas de hoje</h2><span class="meta">${Math.min(S.todayDrops,dg())}/${dg()} da meta</span></div>
+    <p class="note">Nível ${LEVELS[lvl()].n} · tarefas personalizadas pra você</p>
+    <div class="goal" aria-label="Meta diária: ${S.todayDrops} de ${dg()} gotas">${goal}</div>
+    <div class="list">${dailyList().map(t=>taskRow(t,S.daily[t.id],'daily')).join('')}</div>
+  </section>`;
+}
+function viewSemana(){
+  const ws=weekStart(today()),we=new Date(ws);we.setDate(we.getDate()+6);
+  const cards=weeklyList().map(w=>{
+    const n=S.weekly[w.id]||0;let pips='';
+    for(let i=0;i<w.target;i++)pips+=`<span class="pip ${i<n?'on':''}">${drop(20)}</span>`;
+    return `<div class="wk">
+      <div class="wk-head"><h3>${w.t}</h3>${n>=w.target?'<span class="done-chip">Meta batida</span>':`<span class="drops">${drop(13)}${w.g} cada</span>`}</div>
+      <div class="pips">${pips}</div>
+      <div class="row-btns">
+        <button class="btn" data-action="wk-add" data-id="${w.id}" ${n>=w.target?'disabled':''}>${w.btn||'Postei um '+w.one}</button>
+        <button class="btn ghost" data-action="wk-undo" data-id="${w.id}" ${n<=0?'disabled':''}>Desfazer</button>
+      </div>
+      <span class="note">${n} de ${w.target} nesta semana</span>
+    </div>`;}).join('');
+  return `<section class="sec">
+    <div class="sec-head"><h2>Metas da semana</h2><span class="meta">${fmt(ws)} a ${fmt(we)}</span></div>
+    ${cards}
+    <p class="note">Reels e carrosséis valem pra todos os níveis: constância no perfil é o que faz você crescer como criadora e como influenciadora. As metas zeram toda segunda-feira.</p>
+  </section>`;
+}
+function phaseHead(n,title,done,total){
+  return `<div class="phase-head"><span class="num">${n}</span><h2>${title}</h2><span class="count">${done}/${total}</span></div>
+  <div class="track thin"><div class="fill grow" style="width:${Math.round(done/total*100)}%"></div></div>`;
+}
+function viewJornada(){
+  return `<p class="note">Jornada do nível <b>${LEVELS[lvl()].n}</b>. Você muda o nível na aba Cacto.</p>`+(lvl()==='avan'?viewJornadaAvan():viewJornadaBase());
+}
+function viewJornadaAvan(){
+  const P=S.profile,have=P.have||[],focus=P.focus||'';
+  const p1done=(focus?1:0)+(have.length?1:0)+AVAN_P1.filter(t=>S.journey[t.id]).length;
+  const diag=`<div class="panel"><h3>Qual nicho você quer melhorar?</h3><div class="chips">${NICHES.map(n=>`<button class="chip ${focus===n?'on':''}" data-action="focus" data-id="${esc(n)}" aria-pressed="${focus===n}">${n}</button>`).join('')}</div></div>
+    <div class="panel"><div class="sec-head"><h3>Quais formatos você já tem no portfólio?</h3><span class="note">${have.length}/${FORMATS_ADV.length}</span></div>
+    <div class="chips">${FORMATS_ADV.map(f=>`<button class="chip ${have.includes(f)?'on':''}" data-action="have" data-id="${f}" aria-pressed="${have.includes(f)}">${f}</button>`).join('')}</div>
+    <p class="note">Os formatos que faltarem viram tarefas na Fase 2.</p></div>`;
+  const missing=FORMATS_ADV.filter(f=>!have.includes(f));
+  const p2=[...missing.map(f=>({id:'fmt-'+f,t:`Gravar ${f.toLowerCase()}${focus?' de '+focus.toLowerCase():''}`,d:'Formato que falta no seu portfólio',g:4})),
+    {id:'a-regravar',t:'Regravar seus 3 vídeos mais antigos',d:'Com a qualidade que você tem hoje',g:5}];
+  const p2done=p2.filter(t=>S.journey[t.id]).length,p3done=AVAN_P3.filter(t=>S.journey[t.id]).length,wd=WINS_AVAN.filter(t=>S.wins[t.id]).length;
+  const p2body=have.length?`<div class="list">${p2.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div>`:'<div class="locked">Marque na Fase 1 os formatos que você já tem.</div>';
+  return `
+  <section class="phase">${phaseHead(1,'Diagnóstico',p1done,4)}${diag}<div class="list">${AVAN_P1.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div></section>
+  <section class="phase">${phaseHead(2,'Portfólio de outro nível',p2done,p2.length)}${S.plus?p2body:plusLock('Vídeos dos formatos que faltam no seu portfólio')}</section>
+  <section class="phase">${phaseHead(3,'Crescimento',p3done,AVAN_P3.length)}${S.plus?`<div class="list">${AVAN_P3.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div>`:plusLock('Depoimentos, marcas dos sonhos, pacote mensal e preço novo')}</section>
+  <section class="sec"><div class="sec-head"><h2>Conquistas</h2><span class="meta">${wd}/${WINS_AVAN.length}</span></div>
+    <div class="list">${WINS_AVAN.map(t=>taskRow(t,S.wins[t.id],'win')).join('')}</div></section>`;
+}
+function viewJornadaBase(){
+  // fase 1
+  const p1done=phase1().filter(t=>S.journey[t.id]).length;
+  let nichosBlock;
+  if(S.journey.nichos){
+    nichosBlock=`<div class="panel"><div class="sec-head"><h3>Seus 4 nichos</h3><button class="btn ghost small" data-action="niches-edit">Trocar</button></div>
+      <div class="chips">${S.niches.map(n=>`<span class="chip on static">${esc(n)}</span>`).join('')}</div></div>`;
+  }else{
+    nichosBlock=`<div class="panel"><div class="sec-head"><h3>Escolha 4 nichos</h3><span class="drops">${drop(13)}4</span></div>
+      <div class="chips">${NICHES.map(n=>`<button class="chip ${pick.includes(n)?'on':''}" data-action="niche" data-id="${esc(n)}" aria-pressed="${pick.includes(n)}">${n}</button>`).join('')}</div>
+      <div class="field-foot"><span class="note">${pick.length}/4 escolhidos</span><button class="btn small" data-action="niches-ok" ${pick.length===4?'':'disabled'}>Confirmar nichos</button></div></div>`;
+  }
+  let bioBlock;
+  if(S.journey.bio&&!editBio){
+    bioBlock=`<div class="panel"><div class="sec-head"><h3>Sua bio</h3><button class="btn ghost small" data-action="bio-edit">Editar</button></div><p>${esc(S.bio)}</p></div>`;
+  }else{
+    bioBlock=`<div class="panel"><div class="sec-head"><h3>Escreva sua bio</h3><span class="drops">${drop(13)}4</span></div>
+      <label class="note" for="bio">Diga quem você é, o que cria e como falar com você.</label>
+      <textarea id="bio" maxlength="150" placeholder="Criadora UGC de skincare e casa. Vídeos que fazem você querer comprar. Parcerias no link.">${esc(S.bio)}</textarea>
+      <div class="field-foot"><span class="note" id="bioCount">${S.bio.length}/150</span>${bioErr?`<span class="err">${bioErr}</span>`:''}<button class="btn small" data-action="bio-save">Salvar bio</button></div></div>`;
+  }
+  const p1rest=phase1().slice(2).map(t=>taskRow(t,S.journey[t.id],'journey')).join('');
+  // fase 2
+  const pDone=Object.keys(S.portfolio).filter(k=>S.portfolio[k]).length;
+  let grid;
+  if(S.niches.length<4){grid=`<div class="locked">Escolha seus 4 nichos na Fase 1 pra liberar a grade de vídeos.</div>`;}
+  else{
+    grid=`<div class="pgrid-wrap"><table class="pgrid"><thead><tr><th></th>${FORMATS.map(f=>`<th>${f}</th>`).join('')}</tr></thead><tbody>
+      ${S.niches.map((n,i)=>`<tr><th class="niche" scope="row">${esc(n)}</th>${FORMATS.map((f,j)=>{const on=S.portfolio[i+'-'+j];
+        return `<td><button class="cell ${on?'on':''}" data-action="cell" data-id="${i}-${j}" aria-pressed="${!!on}" aria-label="${esc(n)}, ${f}">${on?check:drop(14)+'4'}</button></td>`;}).join('')}</tr>`).join('')}
+      </tbody></table></div><p class="note">Toque no quadradinho quando gravar o vídeo. Cada um vale 4 gotas.</p>`;
+  }
+  // fase 3 e conquistas
+  const p3done=PHASE3.filter(t=>S.journey[t.id]).length;
+  const winsDone=WINS.filter(t=>S.wins[t.id]).length;
+  return `
+  <section class="phase">${phaseHead(1,lvl()==='cres'?'Ajustes':'Fundação',p1done,phase1().length)}${nichosBlock}${bioBlock}<div class="list">${p1rest}</div></section>
+  <section class="phase">${phaseHead(2,'Portfólio: 16 vídeos',pDone,16)}${S.plus?grid:plusLock('A grade dos 16 vídeos, com roteiro e gancho pra cada um')}</section>
+  <section class="phase">${phaseHead(3,'Vitrine',p3done,PHASE3.length)}${S.plus?`<div class="list">${PHASE3.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div>`:plusLock('Portfólio no ar, mídia kit e cadastro em plataformas')}</section>
+  <section class="sec"><div class="sec-head"><h2>Conquistas</h2><span class="meta">${winsDone}/${WINS.length}</span></div>
+    <div class="list">${WINS.map(t=>taskRow(t,S.wins[t.id],'win')).join('')}</div></section>`;
+}
+function viewCacto(){
+  const st=stageIdx(),m=mood();
+  const rows=STAGES.map((s,i)=>{
+    const cls=i<st?'past':i===st?'current':'future';
+    let status=i<st?'Concluída':i===st?'Você está aqui':`Faltam ${Math.max(0,s.min-S.drops)} gotas`;
+    if(i===5&&!S.wins.job)status+=(i>st?' + 1º trabalho':'');
+    return `<div class="st-row ${cls}">${cactusSVG(i,'feliz',false)}<div class="st-info"><strong>${s.n}</strong><small>A partir de ${s.min} gotas${i===5?' e o 1º trabalho fechado':''}</small></div><span class="${i===st?'done-chip':'note'}">${status}</span></div>`;
+  }).join('');
+  const expr=Object.keys(MOODS).map(k=>`<div class="expr">${cactusSVG(Math.max(st,3),k,false)}<span>${MOODS[k].l}</span><small>${MOODS[k].w}</small></div>`).join('');
+  return `
+  ${profileHTML()}
+  ${closetHTML()}
+  <section class="sec"><div class="sec-head"><h2>Nome do seu cacto</h2></div>
+    <div class="panel"><label class="note" for="cname">Como ela vai se chamar?</label>
+    <input type="text" id="cname" maxlength="16" value="${esc(S.name)}">
+    <div class="field-foot"><span></span><button class="btn small" data-action="rename">Salvar nome</button></div></div></section>
+  <section class="sec"><div class="sec-head"><h2>Como funciona</h2></div>
+    <div class="panel"><ul class="rules">
+      <li><b>${drop(15)}</b><span>Cada tarefa dá de 1 a 5 gotas. Quanto mais difícil, mais gotas.</span></li>
+      <li><b>${drop(15)}</b><span>Cada gota enche 10% da hidratação. A meta é ${dg()} gotas por dia.</span></li>
+      <li><b>${drop(15)}</b><span>Sem tarefas, ela perde 25% por dia e fica tristinha, mas nunca morre.</span></li>
+      <li><b>${drop(15)}</b><span>As gotas totais nunca somem. Elas fazem o cacto crescer.</span></li>
+    </ul></div></section>
+  <section class="sec"><div class="sec-head"><h2>Evolução</h2><span class="meta">${S.drops} gotas</span></div><div class="stage-list">${rows}</div></section>
+  <section class="sec"><div class="sec-head"><h2>Expressões</h2></div><div class="expr-grid">${expr}</div></section>
+  <section class="demo"><span class="eyebrow">Modo teste do protótipo</span>
+    <p class="note">Use pra ver o cacto crescer, murchar e acordar sem esperar dias de verdade.</p>
+    <div class="row-btns">
+      <button class="btn small" data-action="demo-drops">+20 gotas</button>
+      <button class="btn ghost small" data-action="demo-plus">${S.plus?'Desligar Plus':'Simular Plus'}</button>
+      <button class="btn ghost small" data-action="demo-day" data-n="1">Pular 1 dia</button>
+      <button class="btn ghost small" data-action="demo-day" data-n="3">Pular 3 dias</button>
+      <button class="btn danger small" data-action="reset">${resetArmed?'Toque de novo pra apagar tudo':'Começar do zero'}</button>
+    </div></section>`;
+}
+
+const lockIcon=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
+function plusLock(txt){
+  return `<div class="locked">${txt}.<br>Essa fase faz parte do Cacto Plus.<div style="margin-top:10px"><button class="btn plus small" data-action="go-loja">${lockIcon} Conhecer o Plus</button></div></div>`;
+}
+function plusTools(){
+  const cnt=[0,1,2].map(i=>S.brands.filter(b=>b.s>=i).length);
+  return `<div class="panel"><h3>Modelos prontos</h3>${MODELS.map((m,i)=>`<div class="model-box"><div class="sec-head"><strong>${m.t}</strong><button class="btn ghost small" data-action="copy" data-id="${i}">Copiar</button></div><p class="model" id="model${i}">${m.x}</p></div>`).join('')}</div>
+  <div class="panel"><h3>Controle de marcas</h3>
+    <div class="brand-add"><label class="sr" for="brandIn">Nome da marca</label><input type="text" id="brandIn" maxlength="40" placeholder="Nome da marca"><button class="btn small" data-action="brand-add">Adicionar</button></div>
+    <div class="brand-stats"><span><b>${cnt[0]}</b> abordadas</span><span><b>${cnt[1]}</b> responderam</span><span><b>${cnt[2]}</b> fecharam</span></div>
+    <div class="list">${S.brands.length?S.brands.map((b,i)=>`<div class="brand-row"><span class="bn">${esc(b.n)}</span><button class="status s${b.s}" data-action="brand-status" data-id="${i}">${STATUS[b.s]}</button><button class="x" data-action="brand-del" data-id="${i}" aria-label="Remover ${esc(b.n)}">×</button></div>`).join(''):'<p class="note">Adicione a primeira marca que você abordou.</p>'}</div>
+    <p class="note">Toque no status pra mudar: Abordada, Respondeu, Fechou.</p></div>
+  <div class="panel"><h3>Roteiros e ganchos</h3><p class="note">Um roteiro pra cada um dos 16 vídeos do portfólio, com 3 opções de gancho. Eles aparecem dentro da grade da Jornada.</p></div>`;
+}
+function viewLoja(){
+  const perks=PERKS.map(([t,d,soon])=>`<li><b>${check}</b><span><strong>${t}</strong>${soon?'<span class="soon">em breve</span>':''}<br><small>${d}</small></span></li>`).join('');
+  const buy=S.plus?`<span class="done-chip" style="align-self:flex-start">Você é assinante Plus</span>`:`<div class="plans">
+      <button class="plan" data-action="plan" data-id="mes" aria-pressed="${planSel==='mes'}"><small>Mensal</small><strong>R$ 14,90</strong><small>por mês</small></button>
+      <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 45%</small><strong>R$ 97</strong><small>sai R$ 8,08 por mês</small></button></div>
+    <button class="btn plus" data-action="plus-sub">Assinar o Plus ${planSel==='ano'?'anual':'mensal'}</button>
+    <p class="note">Protótipo: a assinatura é simulada e nada é cobrado.</p>`;
+  const prevSt=Math.max(stageIdx(),3);
+  const items=SHOP.map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
+    return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<button class="btn small" data-action="buy" data-id="${it.id}">${brl(it.p)}</button>`}</div>`;}).join('');
+  const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${brl(t.p)}</span></span>${!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
+  const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
+  return `
+  <section class="plus-card"><span class="eyebrow">Assinatura</span><h2>Cacto Plus</h2><p>Tudo pra sair do zero e fechar seus primeiros trabalhos.</p><ul class="perks">${perks}</ul>${buy}</section>
+  <section class="sec"><div class="sec-head"><h2>Recursos Plus</h2>${S.plus?'':`<span class="meta">${lockIcon} bloqueado</span>`}</div>
+    ${S.plus?plusTools():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${plusTools()}</div><div class="lock-over"><button class="btn plus" data-action="plus-sub">${lockIcon} Liberar com o Plus</button></div></div>`}</section>
+  <section class="sec"><div class="sec-head"><h2>Itens fofos</h2><span class="meta">R$ 2,50 a R$ 9,90</span></div><div class="shop-grid">${items}</div>
+    <p class="note">Tudo que você compra fica guardado no Closet, na aba Cacto, pra trocar quando quiser. Os itens são só enfeite: gotas e crescimento nunca são vendidos.</p></section>
+  <section class="sec"><div class="sec-head"><h2>Templates editáveis</h2><span class="meta">feitos no Canva</span></div><div class="list">${tpls}</div></section>
+  <section class="sec"><div class="sec-head"><h2>Kit de gravação</h2></div><p class="note">Links de afiliada: você paga o mesmo preço e ajuda o app a crescer.</p><div class="list">${kit}</div></section>`;
+}
+function stepper(act,n){
+  return `<div class="stepper"><button class="btn ghost" data-action="${act}" data-id="-1" aria-label="Menos uma marca">−</button><strong>${n}</strong><button class="btn ghost" data-action="${act}" data-id="1" aria-label="Mais uma marca">+</button><span class="note">marcas por dia</span></div>`;
+}
+function profileHTML(){
+  if(!S.profile)return '';
+  const P=S.profile,L=lvl(),goals=P.goals||[];
+  return `<section class="sec"><div class="sec-head"><h2>Seu perfil</h2><button class="btn ghost small" data-action="redo-quiz">Refazer perguntas</button></div>
+  <div class="panel">
+    <span class="eyebrow">Nível</span>
+    <div class="chips">${Object.keys(LEVELS).map(k=>`<button class="chip ${k===L?'on':''}" data-action="set-level" data-id="${k}" aria-pressed="${k===L}">${LEVELS[k].n}</button>`).join('')}</div>
+    <p class="note">${LEVELS[L].d}</p>
+    <span class="eyebrow">Abordagem diária</span>
+    ${stepper('marcas',P.marcas||LEVELS[L].marcas)}
+    <span class="eyebrow">Seus focos (até 3)</span>
+    <div class="chips">${QUIZ[4].o.map(([v,l])=>`<button class="chip ${goals.includes(v)?'on':''}" data-action="goal" data-id="${v}" aria-pressed="${goals.includes(v)}">${l}</button>`).join('')}</div>
+    <p class="note">Cada foco acrescenta uma tarefa nas suas tarefas de hoje.</p>
+  </div></section>`;
+}
+function viewQuiz(){
+  if(quiz.step>=QUIZ.length){
+    const L=quiz.level,prev=dailyList({level:L,marcas:quiz.marcas,goals:quiz.ans.goals||[]});
+    return `<section class="quiz">
+      <span class="eyebrow">Seu nível</span>
+      <div class="quiz-hello">${cactusSVG(0,'festa',true)}<div><h1>${LEVELS[L].n}</h1><p>${LEVELS[L].d}</p></div></div>
+      <div class="panel"><h3>Não é bem isso? Escolha seu nível</h3><div class="chips">${Object.keys(LEVELS).map(k=>`<button class="chip ${k===L?'on':''}" data-action="q-level" data-id="${k}" aria-pressed="${k===L}">${LEVELS[k].n}</button>`).join('')}</div></div>
+      <div class="panel"><h3>Quantas marcas por dia você quer abordar?</h3>${stepper('q-marcas',quiz.marcas)}<p class="note">De 3 a 10. Dá pra mudar depois na aba Cacto.</p></div>
+      <div class="panel"><h3>Suas tarefas de todo dia</h3><ul class="preview-list">${prev.map(t=>`<li><span>${t.t}</span><span class="drops">${drop(12)}${t.g}</span></li>`).join('')}</ul>
+        <p class="note">Meta: ${LEVELS[L].goal} gotas por dia.</p></div>
+      <div class="row-btns"><button class="btn ghost" data-action="q-back">Voltar</button><button class="btn" data-action="q-finish" style="flex:1">Começar</button></div>
+    </section>`;
+  }
+  const q=QUIZ[quiz.step],a=quiz.ans[q.k],ok=q.multi?(a&&a.length):!!a;
+  return `<section class="quiz">
+    ${quiz.step===0?`<div class="quiz-hello">${cactusSVG(0,'feliz',true)}<p><strong>Oi! Eu sou a ${esc(S.name)}.</strong><br>Responde 5 perguntinhas pra eu montar tarefas do jeito do seu momento no UGC.</p></div>`:''}
+    <div><span class="eyebrow">Pergunta ${quiz.step+1} de ${QUIZ.length}</span><div class="track thin" style="margin-top:6px"><div class="fill grow" style="width:${Math.round((quiz.step+1)/QUIZ.length*100)}%"></div></div></div>
+    <h1>${q.q}</h1>${q.multi?'<p class="note">Escolha até 3.</p>':''}
+    <div class="opts">${q.o.map(([v,l])=>{const on=q.multi?(a||[]).includes(v):a===v;return `<button class="opt" data-action="q-pick" data-id="${v}" aria-pressed="${on}">${l}</button>`;}).join('')}</div>
+    <div class="row-btns">${quiz.step>0?'<button class="btn ghost" data-action="q-back">Voltar</button>':''}<button class="btn" data-action="q-next" style="flex:1" ${ok?'':'disabled'}>Continuar</button></div>
+  </section>`;
+}
+function closetHTML(){
+  const owned=SHOP.filter(i=>S.owned[i.id]);
+  const chip=(label,color,on,act,id)=>`<button class="sw" data-action="${act}" data-id="${id}" aria-pressed="${on}"><span class="dot" style="${color?`background:${color};border:0`:''}"></span>${label}</button>`;
+  const cats=CLOSET.map(c=>{
+    const its=owned.filter(i=>i.slot===c.slot);
+    if(!its.length&&c.slot!=='pot')return '';
+    const cur=S.equip[c.slot];
+    const none=c.slot==='pot'?chip('Rosa','#F6A9B9',!cur,'unwear',c.slot):chip('Nenhum','',!cur,'unwear',c.slot);
+    return `<div class="closet-cat"><span class="eyebrow">${c.t}</span><div class="chips">${none}${its.map(i=>chip(i.s,i.c,cur===i.id,'wear',i.id)).join('')}</div></div>`;
+  }).join('');
+  return `<section class="sec"><div class="sec-head"><h2>Closet</h2><button class="btn ghost small" data-action="go-loja">Ir pra loja</button></div>
+    <div class="closet"><div class="closet-preview">${cactusSVG(stageIdx(),'feliz',true)}</div>
+    <div class="closet-cats">${cats}${owned.length?'':'<p class="note">Tudo que você comprar na Loja fica guardado aqui, pra trocar quando quiser.</p>'}</div></div></section>`;
+}
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},2600);
+}
+
+/* ---------- render ---------- */
+const TABS=[
+  {id:'hoje',l:'Hoje',i:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
+  {id:'semana',l:'Semana',i:'<rect x="3.5" y="5" width="17" height="15" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
+  {id:'jornada',l:'Jornada',i:'<path d="M6 21V4M6 4h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {id:'loja',l:'Loja',i:'<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  {id:'cacto',l:'Cacto',i:'<path d="M12 3a3.5 3.5 0 0 1 3.5 3.5V11h1V8.5a2 2 0 0 1 4 0V12a3 3 0 0 1-3 3h-2v6h-7v-4h-2a3 3 0 0 1-3-3v-3a2 2 0 0 1 4 0v2h1V6.5A3.5 3.5 0 0 1 12 3z" fill="currentColor"/>'}];
+const view=document.getElementById('view'),tabsEl=document.getElementById('tabs');
+document.getElementById('dropIcon').innerHTML=drop(15);
+function render(){
+  document.getElementById('dropCount').textContent=S.drops;
+  document.getElementById('hydCount').textContent=S.hyd+'%';
+  const nav=document.querySelector('.tabs');
+  if(quiz){nav.hidden=true;view.innerHTML=viewQuiz();return;}
+  nav.hidden=false;
+  tabsEl.innerHTML=TABS.map(t=>`<button class="tab" data-tab="${t.id}" ${tab===t.id?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${t.i}</svg>${t.l}</button>`).join('');
+  view.innerHTML=tab==='hoje'?viewHoje():tab==='semana'?viewSemana():tab==='jornada'?viewJornada():tab==='loja'?viewLoja():viewCacto();
+}
+function bump(){
+  const p=document.getElementById('dropPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');
+  const c=document.getElementById('cactusBox');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}
+}
+function flyDrops(g,el){
+  if(!el||!el.getBoundingClientRect||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const a=el.getBoundingClientRect(),b=document.getElementById('dropCount').getBoundingClientRect();
+  const sx=a.left+a.width-30,sy=a.top+a.height/2,tx=b.left+b.width/2,ty=b.top+b.height/2;
+  for(let i=0;i<Math.min(g,5);i++){
+    const d=document.createElement('span');d.className='fly';d.innerHTML=drop(20);
+    d.style.left=sx+'px';d.style.top=sy+'px';document.body.appendChild(d);
+    const mx=(sx+tx)/2+(Math.random()*80-40),my=Math.min(sy,ty)-60;
+    const anim=d.animate([
+      {transform:'translate(0,0) scale(.6)',opacity:0},
+      {transform:`translate(${mx-sx}px,${my-sy}px) scale(1.15)`,opacity:1,offset:.45},
+      {transform:`translate(${tx-sx}px,${ty-sy}px) scale(.5)`,opacity:.9}],
+      {duration:750,delay:i*90,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+    anim.onfinish=()=>d.remove();
+  }
+}
+function showEvolve(st){
+  const o=document.getElementById('overlay');
+  o.innerHTML=`<div class="evolve" role="dialog" aria-modal="true" aria-labelledby="evT"><span class="eyebrow">Nova fase</span>
+    <h2 id="evT">${esc(S.name)} virou ${STAGES[st].n}!</h2>${cactusSVG(st,'festa',true)}<p>${EVOLVE_MSG[st]}</p>
+    <button class="btn" id="evOk">Que lindo!</button></div>`;
+  o.hidden=false;document.getElementById('evOk').focus();
+}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='evOk'||e.target.id==='overlay')e.currentTarget.hidden=true;});
+let notifTimer;
+function showNotif(){
+  const n=document.getElementById('notif');
+  n.innerHTML=`<span class="notif-icon">${cactusSVG(Math.max(stageIdx(),1),'feliz',false)}</span>
+    <div class="notif-body"><div class="notif-top"><span>Cacto · ${esc(S.name)}</span><span>agora</span></div><p>${msgToday()}</p></div>`;
+  n.querySelector('svg').setAttribute('width','30');
+  n.hidden=false;clearTimeout(notifTimer);notifTimer=setTimeout(()=>{n.hidden=true},6500);
+}
+document.getElementById('notif').addEventListener('click',e=>{e.currentTarget.hidden=true});
+
+/* ---------- ações ---------- */
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;resetArmed=false;render();window.scrollTo(0,0);});
+view.addEventListener('input',e=>{if(e.target.id==='bio'){const c=document.getElementById('bioCount');if(c)c.textContent=e.target.value.length+'/150';}});
+view.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+  const a=b.dataset.action,id=b.dataset.id;
+  if(a!=='reset')resetArmed=false;
+  const toggle=(store,list)=>{const t=list.find(x=>x.id===id);if(store[id]){delete store[id];removeDrops(t.g);}else{store[id]=true;addDrops(t.g,b);}};
+  switch(a){
+    case 'daily':toggle(S.daily,dailyList());break;
+    case 'journey':toggle(S.journey,allJourney());break;
+    case 'win':
+      if(!S.wins[id])setTemp('orgulhoso',4500);
+      toggle(S.wins,WINS.concat(WINS_AVAN));break;
+    case 'wk-add':{const w=weeklyList().find(x=>x.id===id),n=S.weekly[id]||0;if(n<w.target){S.weekly[id]=n+1;addDrops(w.g,b);}break;}
+    case 'wk-undo':{const w=weeklyList().find(x=>x.id===id),n=S.weekly[id]||0;if(n>0){S.weekly[id]=n-1;removeDrops(w.g);}break;}
+    case 'niche':{const i=pick.indexOf(id);if(i>=0)pick.splice(i,1);else if(pick.length<4)pick.push(id);render();break;}
+    case 'niches-ok':if(pick.length===4){S.niches=pick.slice();S.journey.nichos=true;addDrops(4,b);}break;
+    case 'niches-edit':pick=S.niches.slice();delete S.journey.nichos;removeDrops(4);break;
+    case 'bio-edit':editBio=true;render();break;
+    case 'bio-save':{const v=document.getElementById('bio').value.trim();
+      if(v.length<20){bioErr='Escreva pelo menos 20 letras';S.bio=v;render();break;}
+      bioErr='';S.bio=v;editBio=false;
+      if(!S.journey.bio){S.journey.bio=true;addDrops(4,b);}else{save();render();}break;}
+    case 'cell':if(S.portfolio[id]){delete S.portfolio[id];removeDrops(4);}else{S.portfolio[id]=true;addDrops(4,b);}break;
+    case 'rename':{const v=document.getElementById('cname').value.trim();if(v){S.name=v.slice(0,16);save();render();}break;}
+    case 'q-pick':{const q=QUIZ[quiz.step];
+      if(q.multi){const arr=quiz.ans[q.k]=quiz.ans[q.k]||[];const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else if(arr.length<q.multi)arr.push(id);else toast('Escolha até 3');}
+      else quiz.ans[q.k]=id;
+      render();break;}
+    case 'q-next':
+      if(quiz.step<QUIZ.length-1)quiz.step++;
+      else{quiz.level=calcLevel(quiz.ans);quiz.marcas=LEVELS[quiz.level].marcas;quiz.step=QUIZ.length;}
+      render();window.scrollTo(0,0);break;
+    case 'q-back':quiz.step=Math.max(0,quiz.step-1);render();window.scrollTo(0,0);break;
+    case 'q-level':quiz.level=id;quiz.marcas=LEVELS[id].marcas;render();break;
+    case 'q-marcas':quiz.marcas=Math.min(10,Math.max(3,quiz.marcas+Number(id)));render();break;
+    case 'q-finish':{const old=S.profile||{};const a=quiz.ans;
+      S.profile={years:a.years,portfolio:a.portfolio,jobs:a.jobs,platforms:a.platforms,goals:a.goals||[],level:quiz.level,marcas:quiz.marcas,focus:old.focus||'',have:old.have||[]};
+      quiz=null;tab='hoje';save();render();window.scrollTo(0,0);setTimeout(showNotif,500);break;}
+    case 'redo-quiz':{const P=S.profile||{};quiz={step:0,ans:{years:P.years,portfolio:P.portfolio,jobs:P.jobs,platforms:P.platforms,goals:(P.goals||[]).slice()}};render();window.scrollTo(0,0);break;}
+    case 'set-level':S.profile.level=id;save();render();toast('Tarefas do nível '+LEVELS[id].n);break;
+    case 'marcas':{const P=S.profile;P.marcas=Math.min(10,Math.max(3,(P.marcas||LEVELS[lvl()].marcas)+Number(id)));save();render();break;}
+    case 'goal':{const g=S.profile.goals=S.profile.goals||[];const i=g.indexOf(id);if(i>=0)g.splice(i,1);else if(g.length<3)g.push(id);else{toast('Escolha até 3 focos');break;}save();render();break;}
+    case 'focus':S.profile.focus=S.profile.focus===id?'':id;save();render();break;
+    case 'have':{const h=S.profile.have=S.profile.have||[];const i=h.indexOf(id);if(i>=0)h.splice(i,1);else h.push(id);save();render();break;}
+    case 'go-loja':tab='loja';render();window.scrollTo(0,0);break;
+    case 'plan':planSel=id;render();break;
+    case 'plus-sub':S.plus=true;save();render();window.scrollTo(0,0);toast('Bem-vinda ao Plus! (assinatura simulada)');break;
+    case 'demo-plus':S.plus=!S.plus;save();render();toast(S.plus?'Plus ligado pra teste':'Plus desligado');break;
+    case 'buy':{const it=SHOP.find(x=>x.id===id);S.owned[id]=true;S.equip[it.slot]=id;save();render();toast('Compra simulada: '+it.t+'. Guardado no seu closet!');break;}
+    case 'wear':{const it=SHOP.find(x=>x.id===id);S.equip[it.slot]=id;save();render();break;}
+    case 'unwear':delete S.equip[id];save();render();break;
+    case 'equip':{const it=SHOP.find(x=>x.id===id);if(S.equip[it.slot]===id)delete S.equip[it.slot];else S.equip[it.slot]=id;save();render();break;}
+    case 'notify':toast('Combinado! Você vai saber quando sair.');break;
+    case 'buy-tpl':{const t=TEMPLATES.find(x=>x.id===id);S.owned[id]=true;save();render();toast('Compra simulada: '+t.t+'. Toque em "Abrir no Canva" e use o modelo: o Canva cria uma cópia só sua.');break;}
+    case 'copy':{
+      const txt=MODELS[+id].x;
+      const fail=()=>{const p=document.getElementById('model'+id);if(p){const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}toast('Texto selecionado. Copie pelo menu.');};
+      try{navigator.clipboard.writeText(txt).then(()=>toast('Copiado'),fail);}catch(err){fail();}
+      break;}
+    case 'brand-add':{const inp=document.getElementById('brandIn');const v=inp.value.trim();if(!v){toast('Escreva o nome da marca');inp.focus();break;}S.brands.unshift({n:v.slice(0,40),s:0});save();render();break;}
+    case 'brand-status':{const br=S.brands[+id];br.s=(br.s+1)%3;save();render();if(br.s===2)toast('Trabalho fechado! Que orgulho!');break;}
+    case 'brand-del':S.brands.splice(+id,1);save();render();break;
+    case 'demo-drops':addDrops(20,b);break;
+    case 'demo-day':S.offset=(S.offset||0)+Number(b.dataset.n);rollover();temp=null;render();showNotif();break;
+    case 'reset':
+      if(!resetArmed){resetArmed=true;render();break;}
+      resetArmed=false;S=fresh(false);migrate();quiz={step:0,ans:{}};pick=[];editBio=false;bioErr='';temp=null;save();tab='hoje';render();window.scrollTo(0,0);break;
+  }
+});
+
+if(!S.profile)quiz={step:0,ans:{}};
+document.getElementById('brandLogo').innerHTML=cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
+rollover();render();
+if(!quiz)setTimeout(showNotif,700);
+})();
+</script>
