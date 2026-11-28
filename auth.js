@@ -133,14 +133,43 @@
       localStorage.setItem(OWNER, u.id);
       lastPushed = remoto;
       if (remoto !== local){ localStorage.setItem(KEY, remoto); sessionStorage.setItem(SKIP, '1'); location.reload(); return; }
+      if (await conferirPlano()) return;
       return liberar();
     }
     /* conta sem progresso ainda */
     if (owner && owner !== u.id && local){ localStorage.removeItem(KEY); localStorage.setItem(OWNER, u.id); sessionStorage.setItem(SKIP, '1'); location.reload(); return; }
     localStorage.setItem(OWNER, u.id);
     await subir(true);
+    if (await conferirPlano()) return;
     liberar();
   }
+
+  /* ---------- Cacto Plus pago na Kiwify ---------- */
+  /* a tabela "assinaturas" é preenchida pela função kiwify-webhook; o app só lê a da própria pessoa */
+  async function lerPlano(){
+    var r = await sb.from('assinaturas').select('ativo, plano, desde').eq('email', String(user.email || '').toLowerCase()).maybeSingle();
+    return r.error ? undefined : (r.data || null);
+  }
+  /* deixa o Plus do app igual ao da conta; recarrega só se mudou alguma coisa */
+  async function conferirPlano(){
+    if (!user) return false;
+    var row = await lerPlano(); if (row === undefined) return false;
+    var local = localStorage.getItem(KEY); if (!local) return false;
+    var o; try { o = JSON.parse(local); } catch(e){ return false; }
+    var quer = !!(row && row.ativo), muda = false;
+    if (!!o.plus !== quer){ o.plus = quer; muda = true; }
+    if (quer){
+      if (row.plano && o.plusPlan !== row.plano){ o.plusPlan = row.plano; muda = true; }
+      if (row.desde && o.plusSince !== row.desde){ o.plusSince = row.desde; muda = true; }
+    }
+    if (!muda) return false;
+    localStorage.setItem(KEY, JSON.stringify(o));
+    await subir(true);
+    sessionStorage.setItem(SKIP, '1');
+    location.reload();
+    return true;
+  }
+  window.cactoAuth.atualizarPlano = conferirPlano;
 
   async function subir(force){
     if (!user) return;
