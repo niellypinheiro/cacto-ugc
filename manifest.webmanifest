@@ -1,14 +1,18 @@
 {
+  "id": "/",
   "name": "Cacto UGC",
   "short_name": "Cacto",
   "description": "Tarefas diárias pra criadoras UGC, com uma cactinha que cresce com você.",
   "lang": "pt-BR",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#EEF4EC",
   "theme_color": "#EEF4EC",
   "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
