@@ -508,6 +508,9 @@ const SHOP=[
   /* exclusivo: não é vendido, chega de presente no 8º dia do Plus */
   {id:'vaso-plus',t:'Vaso Plus',s:'Vaso Plus',slot:'pot',p:0,c:'#9B7BE0',ex:true}];
 const GIFT_DAYS=7;
+/* checkout do Cacto Plus na Kiwify (no site de verdade; no protótipo a assinatura é simulada) */
+const CHECKOUT={mes:'https://pay.kiwify.com.br/ByvyYOd',ano:'https://pay.kiwify.com.br/kFaheuX'};
+let payOpened=false;
 const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
 const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
 /* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
@@ -950,7 +953,8 @@ function viewLoja(){
       <button class="plan" data-action="plan" data-id="mes" aria-pressed="${planSel==='mes'}"><small>Mensal</small><strong>R$ 14,90</strong><small>por mês</small></button>
       <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 45%</small><strong>R$ 97</strong><small>sai R$ 8,08 por mês</small><small class="plan-gift">🎁 + 1 portfólio do Canva</small></button></div>
     <button class="btn plus" data-action="plus-sub">Assinar o Plus ${planSel==='ano'?'anual':'mensal'}</button>
-    <p class="note">Protótipo: a assinatura é simulada e nada é cobrado.</p>`;
+    ${window.cactoAuth?`<p class="note">O pagamento abre na Kiwify (Pix, cartão ou boleto). Use o mesmo e-mail da sua conta${window.cactoAuth.email?': <b>'+esc(window.cactoAuth.email)+'</b>':''}. Garantia de 7 dias.</p>
+    ${payOpened?`<button class="btn ghost small" data-action="plus-check">Já paguei, liberar meu Plus</button>`:''}`:'<p class="note">Protótipo: a assinatura é simulada e nada é cobrado.</p>'}`;
   const prevSt=Math.max(stageIdx(),3);
   const items=SHOP.filter(it=>!it.ex).map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
     return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<button class="btn small" data-action="buy" data-id="${it.id}">${brl(it.p)}</button>`}</div>`;}).join('');
@@ -1133,7 +1137,9 @@ view.addEventListener('click',e=>{
     case 'have':{const h=S.profile.have=S.profile.have||[];const i=h.indexOf(id);if(i>=0)h.splice(i,1);else h.push(id);save();render();break;}
     case 'go-loja':tab='loja';render();window.scrollTo(0,0);break;
     case 'plan':planSel=id;render();break;
-    case 'plus-sub':S.plus=true;S.plusSince=dkey(today());S.plusPlan=planSel;save();render();window.scrollTo(0,0);toast('Bem-vinda ao Plus! (assinatura simulada)');break;
+    case 'plus-check':if(window.cactoAuth&&window.cactoAuth.atualizarPlano){toast('Procurando seu pagamento…');window.cactoAuth.atualizarPlano().then(m=>{if(!m)toast('Ainda não chegou. O Pix costuma cair em 1 minuto; o boleto pode levar até 2 dias úteis.');});}break;
+    case 'plus-sub':if(window.cactoAuth){window.open(CHECKOUT[planSel]||CHECKOUT.mes,'_blank','noopener');payOpened=true;render();break;}
+      S.plus=true;S.plusSince=dkey(today());S.plusPlan=planSel;save();render();window.scrollTo(0,0);toast('Bem-vinda ao Plus! (assinatura simulada)');break;
     case 'demo-plus':S.plus=!S.plus;if(S.plus){S.plusSince=dkey(today());S.plusPlan=planSel;}save();render();toast(S.plus?'Plus ligado pra teste':'Plus desligado');break;
     case 'gift-tpl':if(giftReady()&&S.plusPlan==='ano'&&!S.giftTpl){S.giftTpl=id;S.owned[id]=true;save();render();toast('Portfólio liberado! Toque em "Abrir no Canva".');}break;
     case 'buy':{const it=SHOP.find(x=>x.id===id);S.owned[id]=true;S.equip[it.slot]=id;save();render();toast('Compra simulada: '+it.t+'. Guardado no seu closet!');break;}
@@ -1159,6 +1165,8 @@ view.addEventListener('click',e=>{
 });
 
 if(!S.profile)quiz={step:0,ans:{}};
+/* voltou da Kiwify depois de pagar: confere sozinho se o Plus já foi liberado */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&payOpened&&!S.plus&&window.cactoAuth&&window.cactoAuth.atualizarPlano)window.cactoAuth.atualizarPlano();});
 document.getElementById('brandLogo').innerHTML=cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
 rollover();render();
 if(!quiz)setTimeout(showNotif,700);
