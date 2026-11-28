@@ -150,10 +150,28 @@
     var r = await sb.from('assinaturas').select('ativo, plano, desde').eq('email', String(user.email || '').toLowerCase()).maybeSingle();
     return r.error ? undefined : (r.data || null);
   }
-  /* deixa o Plus do app igual ao da conta; recarrega só se mudou alguma coisa */
+  /* compras avulsas: id do produto na Kiwify -> itens que ele libera no app */
+  var TODOS = ['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche','vaso-ouro','oculos-rosa','oculos-azul','oculos-preto','laco','chapeu','bone','tiara','bigode','fone','celular','ringlight','estudio'];
+  var PRODUTOS = {
+    '2e346280-eb1d-11f1-b9be-77acdc14b65e': ['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche'],
+    '53c081a0-eb1d-11f1-9d6b-bf5e0402ae38': ['oculos-rosa','oculos-azul','oculos-preto'],
+    '64795c10-eb1d-11f1-adcf-23a632811098': ['laco','chapeu','bone','tiara'],
+    '75269dc0-eb1d-11f1-9b79-35763e1ad7d2': ['fone','celular','ringlight','estudio'],
+    '851d87c0-eb1d-11f1-adcf-23a632811098': ['vaso-ouro','bigode'],
+    '978571c0-eb1d-11f1-b9be-77acdc14b65e': TODOS,
+    'a7feab20-eb1d-11f1-adcf-23a632811098': ['port-minimalista'],
+    'b868f060-eb1d-11f1-ac7b-abfe8acf6727': ['port-criativo'],
+    'c905b750-eb1d-11f1-9ff7-2fcc74286a9e': ['port-futuristico']
+  };
+  async function lerCompras(){
+    var r = await sb.from('compras').select('produto').eq('email', String(user.email || '').toLowerCase());
+    return r.error ? undefined : (r.data || []).map(function(x){ return x.produto; }).filter(function(p){ return PRODUTOS[p]; });
+  }
+  /* deixa o Plus e as compras do app iguais aos da conta; recarrega só se mudou alguma coisa */
   async function conferirPlano(){
     if (!user) return false;
     var row = await lerPlano(); if (row === undefined) return false;
+    var compras = await lerCompras();
     var local = localStorage.getItem(KEY); if (!local) return false;
     var o; try { o = JSON.parse(local); } catch(e){ return false; }
     var quer = !!(row && row.ativo), muda = false;
@@ -161,6 +179,17 @@
     if (quer){
       if (row.plano && o.plusPlan !== row.plano){ o.plusPlan = row.plano; muda = true; }
       if (row.desde && o.plusSince !== row.desde){ o.plusSince = row.desde; muda = true; }
+    }
+    if (compras !== undefined){
+      o.owned = o.owned || {};
+      var antes = Array.isArray(o.comprasPagas) ? o.comprasPagas : [];
+      var libera = {}; compras.forEach(function(p){ PRODUTOS[p].forEach(function(i){ libera[i] = true; }); });
+      Object.keys(libera).forEach(function(i){ if (!o.owned[i]){ o.owned[i] = true; muda = true; } });
+      /* reembolso: tira só o que vinha de uma compra que não existe mais */
+      antes.filter(function(p){ return compras.indexOf(p) < 0 && PRODUTOS[p]; }).forEach(function(p){
+        PRODUTOS[p].forEach(function(i){ if (!libera[i] && o.owned[i]){ delete o.owned[i]; if (o.equip){ Object.keys(o.equip).forEach(function(s){ if (o.equip[s] === i) delete o.equip[s]; }); } muda = true; } });
+      });
+      if (antes.slice().sort().join() !== compras.slice().sort().join()){ o.comprasPagas = compras; muda = true; }
     }
     if (!muda) return false;
     localStorage.setItem(KEY, JSON.stringify(o));

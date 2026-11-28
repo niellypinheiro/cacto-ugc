@@ -70,6 +70,13 @@ p{margin:0}
 .gift strong{display:block;font-size:15px}.gift small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
 .gift-pick,.gift-row{margin-top:10px}.gift-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .plan-gift{display:block;margin-top:4px;font-weight:800;color:var(--plus-ink)}
+.packs{display:flex;flex-direction:column;gap:10px}
+.pack{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
+.pack.best{border-color:var(--petal);background:linear-gradient(135deg,#FFF4F7,var(--surface))}
+.pack-flag{position:absolute;top:-10px;right:12px;background:var(--petal);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.pack-prev{width:58px;height:66px;flex:0 0 auto}.pack-prev svg{width:100%;height:100%}
+.pack-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.pack-txt small{color:var(--muted);font-size:13px}
+.all-items{margin-top:12px}.all-items summary{cursor:pointer;font-weight:800;color:var(--tab-on);padding:6px 0}
 .pills{display:flex;gap:6px}
 .pill{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
 .pill.water{color:var(--water)}
@@ -509,6 +516,15 @@ const SHOP=[
   /* exclusivo: não é vendido, chega de presente no 8º dia do Plus */
   {id:'vaso-plus',t:'Vaso Plus',s:'Vaso Plus',slot:'pot',p:0,c:'#9B7BE0',ex:true}];
 const GIFT_DAYS=7;
+/* pacotes de itens fofos (cada um é um produto na Kiwify) */
+const PACKS=[
+  {id:'pk-vasinhos',t:'Vasinhos',d:'Lilás, azul-céu, amarelo e crochê',p:6.9,items:['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche'],url:'https://pay.kiwify.com.br/gPTrCfZ'},
+  {id:'pk-oculos',t:'Óculos',d:'Coração rosa, coração azul e redondo',p:5.9,items:['oculos-rosa','oculos-azul','oculos-preto'],url:'https://pay.kiwify.com.br/IunI95g'},
+  {id:'pk-cabecinha',t:'Cabecinha',d:'Lacinho, chapéu, boné e tiara',p:6.9,items:['laco','chapeu','bone','tiara'],url:'https://pay.kiwify.com.br/1mLVbx1'},
+  {id:'pk-creator',t:'Creator',d:'Fone, celular, ring light e estúdio',p:9.9,items:['fone','celular','ringlight','estudio'],url:'https://pay.kiwify.com.br/17eMxFQ'},
+  {id:'pk-chique',t:'Chique',d:'Vaso dourado e bigode',p:7.9,items:['vaso-ouro','bigode'],url:'https://pay.kiwify.com.br/ySmTFEx'},
+  {id:'pk-closet',t:'Closet completo',d:'Todos os 17 itens de uma vez',p:19.9,items:'all',url:'https://pay.kiwify.com.br/MFFNt7k',best:true}];
+const packItems=pk=>pk.items==='all'?SHOP.filter(i=>!i.ex).map(i=>i.id):pk.items;
 /* checkout do Cacto Plus na Kiwify (no site de verdade; no protótipo a assinatura é simulada) */
 const CHECKOUT={mes:'https://pay.kiwify.com.br/ByvyYOd',ano:'https://pay.kiwify.com.br/kFaheuX'};
 let payOpened=false;
@@ -516,9 +532,9 @@ const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'C
 const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
 /* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
 const TEMPLATES=[
-  {id:'port-minimalista',t:'Portfólio · Minimalista',d:'Site limpo e elegante, com vitrine de vídeos',p:19.9,c:'var(--petal)',url:'https://canva.link/6bxl24op3q2n5hr'},
-  {id:'port-criativo',t:'Portfólio · Criativo',d:'Polaroids, fitas e enfeites fofos',p:19.9,c:'var(--sun)',url:'https://canva.link/tpsp14adhm6d916'},
-  {id:'port-futuristico',t:'Portfólio · Futurístico',d:'Fundo escuro com luz neon e vidro',p:19.9,c:'var(--lilac)',url:'https://canva.link/yqq2t8w7ai47mt5'},
+  {id:'port-minimalista',t:'Portfólio · Minimalista',d:'Site limpo e elegante, com vitrine de vídeos',p:19.9,c:'var(--petal)',url:'https://canva.link/6bxl24op3q2n5hr',buy:'https://pay.kiwify.com.br/hdLPHsL'},
+  {id:'port-criativo',t:'Portfólio · Criativo',d:'Polaroids, fitas e enfeites fofos',p:19.9,c:'var(--sun)',url:'https://canva.link/tpsp14adhm6d916',buy:'https://pay.kiwify.com.br/T2XlFKt'},
+  {id:'port-futuristico',t:'Portfólio · Futurístico',d:'Fundo escuro com luz neon e vidro',p:19.9,c:'var(--lilac)',url:'https://canva.link/yqq2t8w7ai47mt5',buy:'https://pay.kiwify.com.br/Mn2BeZf'},
   {t:'Mídia kit + tabela de preços',d:'Quem você é, formatos e valores',p:14.9,c:'var(--lilac)'},
   {t:'Pack de carrosséis',d:'Carrosséis editáveis sobre UGC',p:12.9,c:'var(--water)'},
   {t:'Capas de destaque',d:'Ícones pros destaques do Instagram',p:7.9,c:'var(--sun)'}];
@@ -957,13 +973,21 @@ function viewLoja(){
     ${window.cactoAuth?`<p class="note">O pagamento abre na Kiwify (Pix, cartão ou boleto). Use o mesmo e-mail da sua conta${window.cactoAuth.email?': <b>'+esc(window.cactoAuth.email)+'</b>':''}. Garantia de 7 dias.</p>
     ${payOpened?`<button class="btn ghost small" data-action="plus-check">Já paguei, liberar meu Plus</button>`:''}`:'<p class="note">Protótipo: a assinatura é simulada e nada é cobrado.</p>'}`;
   const prevSt=Math.max(stageIdx(),3);
+  const packs=PACKS.map(pk=>{const ids=packItems(pk),own=ids.every(id=>S.owned[id]);
+    const eq={};ids.forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it&&!eq[it.slot]&&it.slot!=='bg')eq[it.slot]=id;});
+    return `<div class="pack ${pk.best?'best':''}">${pk.best?'<span class="pack-flag">Mais vantajoso</span>':''}<div class="pack-prev">${cactusSVG(prevSt,'feliz',false,eq)}</div>
+      <div class="pack-txt"><strong>${pk.t}</strong><small>${pk.d}</small><span class="price">${brl(pk.p)}</span></div>
+      ${own?'<span class="done-chip">Já é seu</span>':`<button class="btn small" data-action="buy-pack" data-id="${pk.id}">Comprar</button>`}</div>`;}).join('');
+  const packOf=id=>(PACKS.find(pk=>pk.items!=='all'&&pk.items.includes(id))||{}).t;
   const items=SHOP.filter(it=>!it.ex).map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
-    return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<button class="btn small" data-action="buy" data-id="${it.id}">${brl(it.p)}</button>`}</div>`;}).join('');
+    return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<span class="note">Pacote ${packOf(it.id)||''}</span>`}</div>`;}).join('');
   const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${brl(t.p)}</span></span>${!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   return `
   <section class="plus-card"><span class="eyebrow">Assinatura</span><h2>Cacto Plus</h2><p>Tudo pra sair do zero e fechar seus primeiros trabalhos.</p><ul class="perks">${perks}</ul>${buy}</section>
-  <section class="sec"><div class="sec-head"><h2>Itens fofos</h2><span class="meta">R$ 2,50 a R$ 9,90</span></div><div class="shop-grid">${items}</div>
+  <section class="sec"><div class="sec-head"><h2>Itens fofos</h2><span class="meta">em pacotes</span></div><div class="packs">${packs}</div>
+    ${window.cactoAuth?`<p class="note">O pagamento abre na Kiwify. Use o mesmo e-mail da sua conta. Depois de pagar, volte aqui: os itens aparecem sozinhos no seu Closet.</p>${payOpened?'<button class="btn ghost small" data-action="plus-check">Já paguei, atualizar</button>':''}`:''}
+    <details class="all-items"><summary>Ver todos os itens</summary><div class="shop-grid">${items}</div></details>
     <p class="note">Tudo que você compra fica guardado no Closet, na aba Cacto, pra trocar quando quiser. Os itens são só enfeite: gotas e crescimento nunca são vendidos.</p></section>
   <section class="sec"><div class="sec-head"><h2>Recursos Plus</h2>${S.plus?'':`<span class="meta">${lockIcon} bloqueado</span>`}</div>
     ${S.plus?plusTools():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${plusTools()}</div><div class="lock-over"><button class="btn plus" data-action="plus-sub">${lockIcon} Liberar com o Plus</button></div></div>`}</section>
@@ -1148,7 +1172,10 @@ view.addEventListener('click',e=>{
     case 'unwear':delete S.equip[id];save();render();break;
     case 'equip':{const it=SHOP.find(x=>x.id===id);if(S.equip[it.slot]===id)delete S.equip[it.slot];else S.equip[it.slot]=id;save();render();break;}
     case 'notify':toast('Combinado! Você vai saber quando sair.');break;
-    case 'buy-tpl':{const t=TEMPLATES.find(x=>x.id===id);S.owned[id]=true;save();render();toast('Compra simulada: '+t.t+'. Toque em "Abrir no Canva" e use o modelo: o Canva cria uma cópia só sua.');break;}
+    case 'buy-pack':{const pk=PACKS.find(x=>x.id===id);if(!pk)break;
+      if(window.cactoAuth){window.open(pk.url,'_blank','noopener');payOpened=true;render();break;}
+      packItems(pk).forEach(i=>S.owned[i]=true);save();render();toast('Compra simulada: pacote '+pk.t+'. Os itens estão no seu Closet!');break;}
+    case 'buy-tpl':{const t=TEMPLATES.find(x=>x.id===id);if(window.cactoAuth&&t&&t.buy){window.open(t.buy,'_blank','noopener');payOpened=true;render();break;}S.owned[id]=true;save();render();toast('Compra simulada: '+t.t+'. Toque em "Abrir no Canva" e use o modelo: o Canva cria uma cópia só sua.');break;}
     case 'copy':{
       const txt=MODELS[+id].x;
       const fail=()=>{const p=document.getElementById('model'+id);if(p){const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}toast('Texto selecionado. Copie pelo menu.');};
@@ -1167,7 +1194,7 @@ view.addEventListener('click',e=>{
 
 if(!S.profile)quiz={step:0,ans:{}};
 /* voltou da Kiwify depois de pagar: confere sozinho se o Plus já foi liberado */
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&payOpened&&!S.plus&&window.cactoAuth&&window.cactoAuth.atualizarPlano)window.cactoAuth.atualizarPlano();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&payOpened&&window.cactoAuth&&window.cactoAuth.atualizarPlano)window.cactoAuth.atualizarPlano();});
 document.getElementById('brandLogo').innerHTML=cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
 rollover();render();
 if(!quiz)setTimeout(showNotif,700);
