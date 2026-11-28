@@ -63,6 +63,12 @@ p{margin:0}
 .idea-lock{opacity:.7}.idea-lock strong{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .ck-sec{margin-top:10px}.ck-sec .list{margin-top:8px}
 .chip:disabled{opacity:.45;cursor:not-allowed}
+.gift{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.7);border:2px dashed var(--lilac);border-radius:18px;padding:12px 14px;margin-top:12px}
+.gift.ready{border-style:solid;background:#fff}
+.gift-ic{font-size:26px;line-height:1}
+.gift strong{display:block;font-size:15px}.gift small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.gift-pick,.gift-row{margin-top:10px}.gift-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plan-gift{display:block;margin-top:4px;font-weight:800;color:var(--plus-ink)}
 .pills{display:flex;gap:6px}
 .pill{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
 .pill.water{color:var(--water)}
@@ -479,7 +485,8 @@ const PERKS=[
   ['Jornada completa','Fases de portfólio e vitrine com passo a passo'],
   ['Modelos prontos','Mensagem de abordagem, bio e e-mail de follow-up'],
   ['Roteiros e ganchos',''],
-  ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou']];
+  ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou'],
+  ['Presente no 8º dia','Vaso Plus exclusivo pra sua cactinha. No anual, ganha também 1 portfólio do Canva']];
 const SHOP=[
   {id:'vaso-lilas',t:'Vaso lilás',s:'Lilás',slot:'pot',p:2.5,c:'#CDB8F7'},
   {id:'vaso-ceu',t:'Vaso azul-céu',s:'Azul-céu',slot:'pot',p:2.5,c:'#A7D8F8'},
@@ -497,9 +504,12 @@ const SHOP=[
   {id:'fone',t:'Fone de ouvido',s:'Fone',slot:'ears',p:4.9,c:'#8E6BD8'},
   {id:'celular',t:'Celular gravando',s:'Celular',slot:'hand',p:4.9,c:'#2B2B2B'},
   {id:'ringlight',t:'Mini ring light',s:'Ring light',slot:'side',p:5.9,c:'#FFE7A3'},
-  {id:'estudio',t:'Cenário estúdio',s:'Estúdio',slot:'bg',p:7.9,c:'#FCE9F0'}];
+  {id:'estudio',t:'Cenário estúdio',s:'Estúdio',slot:'bg',p:7.9,c:'#FCE9F0'},
+  /* exclusivo: não é vendido, chega de presente no 8º dia do Plus */
+  {id:'vaso-plus',t:'Vaso Plus',s:'Vaso Plus',slot:'pot',p:0,c:'#9B7BE0',ex:true}];
+const GIFT_DAYS=7;
 const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
-const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2']};
+const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
 /* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
 const TEMPLATES=[
   {id:'port-minimalista',t:'Portfólio · Minimalista',d:'Site limpo e elegante, com vitrine de vídeos',p:19.9,c:'var(--petal)',url:'https://canva.link/6bxl24op3q2n5hr'},
@@ -548,6 +558,7 @@ function migrate(){
   if(S.equip.face==='oculos')S.equip.face='oculos-rosa';
   if(!Array.isArray(S.brands))S.brands=[];
   S.ck=S.ck||{};
+  if(S.plus&&!S.plusSince)S.plusSince=dkey(today());
   if(Array.isArray(S.niches))S.niches=S.niches.map(n=>NICHE_RENAME[n]||n);
   if(S.profile){const f=S.profile.focus;S.profile.focus=(Array.isArray(f)?f:(f?[f]:[])).map(n=>NICHE_RENAME[n]||n);}
 }
@@ -693,7 +704,7 @@ function cactusSVG(st,m,anim,eq){
   if(m==='dormindo')extra+=`<text class="zzz" x="${cx+w/2+6}" y="${Math.max(top-2,24)}" font-family="Fredoka, sans-serif" font-weight="600" font-size="17" fill="var(--muted)">z<tspan dx="1" dy="-9" font-size="12">z</tspan></text>`;
   if(eq.side==='ringlight')extra=`<path d="M178 217 V166" stroke="var(--muted)" stroke-width="2.5"/><path d="M169 217 H187" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><circle cx="178" cy="150" r="15" fill="none" stroke="#FFE7A3" stroke-width="6"/><circle cx="178" cy="150" r="15" fill="none" stroke="#FFF8DE" stroke-width="2"/>`+extra;
   const pc=POTS[eq.pot]||['var(--pot)','var(--pot-rim)','var(--pot-mark)'];
-  const gold=eq.pot==='vaso-ouro'?`<path d="${star(74,196,4.5)}" fill="#fff" opacity=".85"/><path d="${star(126,190,3.5)}" fill="#fff" opacity=".85"/>`:'';
+  const gold=(eq.pot==='vaso-ouro'||eq.pot==='vaso-plus')?`<path d="${star(74,196,4.5)}" fill="#fff" opacity=".85"/><path d="${star(126,190,3.5)}" fill="#fff" opacity=".85"/>`:'';
   let croche='';
   if(eq.pot==='vaso-croche'){
     for(let yy=181;yy<=209;yy+=7){const hw2=42-(yy-172)*8/41-5;for(let x=100-hw2;x<=100+hw2;x+=7){croche+=`<path d="M${(x-2.5).toFixed(1)} ${yy-2} L${x.toFixed(1)} ${yy+2} L${(x+2.5).toFixed(1)} ${yy-2}" stroke="#C9A877" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;}}
@@ -898,6 +909,28 @@ function viewCacto(){
 }
 
 const lockIcon=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
+/* presente do Plus: libera no 8º dia de assinatura (depois da garantia de 7 dias) */
+const plusDays=()=>S.plus&&S.plusSince?daysBetween(S.plusSince,dkey(today())):0;
+const giftReady=()=>S.plus&&!!S.plusSince&&plusDays()>=GIFT_DAYS;
+function checkGift(){
+  if(giftReady()&&!S.owned['vaso-plus']){S.owned['vaso-plus']=true;save();setTimeout(()=>toast('Seu presente chegou! O Vaso Plus já está no seu Closet.'),300);}
+}
+function giftHTML(){
+  if(!S.plus)return '';
+  const ano=S.plusPlan==='ano';
+  if(!giftReady()){
+    const left=Math.max(1,GIFT_DAYS-plusDays());
+    return `<div class="gift"><span class="gift-ic" aria-hidden="true">🎁</span><div><strong>Seu presente chega em ${left} ${left===1?'dia':'dias'}</strong><small>No 8º dia de Plus você ganha o Vaso Plus exclusivo${ano?' e escolhe 1 portfólio do Canva':''}.</small></div></div>`;
+  }
+  let tpl='';
+  if(ano){
+    const ports=TEMPLATES.filter(t=>t.id&&t.id.startsWith('port-'));
+    const chosen=ports.find(t=>t.id===S.giftTpl);
+    tpl=chosen?`<div class="gift-row"><small>Seu portfólio de presente: <b>${chosen.t.replace('Portfólio · ','')}</b></small>${chosen.url?`<a class="btn small" href="${esc(chosen.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:''}</div>`
+      :`<div class="gift-pick"><small>Escolha seu portfólio de presente:</small><div class="chips">${ports.map(t=>`<button class="chip" data-action="gift-tpl" data-id="${t.id}">${t.t.replace('Portfólio · ','')}</button>`).join('')}</div></div>`;
+  }
+  return `<div class="gift ready"><span class="gift-ic" aria-hidden="true">🎁</span><div><strong>Presente liberado!</strong><small>O Vaso Plus está no seu Closet.</small>${tpl}</div></div>`;
+}
 function plusLock(txt){
   return `<div class="locked">${txt}.<br>Essa fase faz parte do Cacto Plus.<div style="margin-top:10px"><button class="btn plus small" data-action="go-loja">${lockIcon} Conhecer o Plus</button></div></div>`;
 }
@@ -913,13 +946,13 @@ function plusTools(){
 }
 function viewLoja(){
   const perks=PERKS.map(([t,d,soon])=>`<li><b>${check}</b><span><strong>${t}</strong>${soon?'<span class="soon">em breve</span>':''}${d?`<br><small>${d}</small>`:''}</span></li>`).join('');
-  const buy=S.plus?`<span class="done-chip" style="align-self:flex-start">Você é assinante Plus</span>`:`<div class="plans">
+  const buy=S.plus?`<span class="done-chip" style="align-self:flex-start">Você é assinante Plus${S.plusPlan==='ano'?' anual':S.plusPlan==='mes'?' mensal':''}</span>${giftHTML()}`:`<div class="plans">
       <button class="plan" data-action="plan" data-id="mes" aria-pressed="${planSel==='mes'}"><small>Mensal</small><strong>R$ 14,90</strong><small>por mês</small></button>
-      <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 45%</small><strong>R$ 97</strong><small>sai R$ 8,08 por mês</small></button></div>
+      <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 45%</small><strong>R$ 97</strong><small>sai R$ 8,08 por mês</small><small class="plan-gift">🎁 + 1 portfólio do Canva</small></button></div>
     <button class="btn plus" data-action="plus-sub">Assinar o Plus ${planSel==='ano'?'anual':'mensal'}</button>
     <p class="note">Protótipo: a assinatura é simulada e nada é cobrado.</p>`;
   const prevSt=Math.max(stageIdx(),3);
-  const items=SHOP.map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
+  const items=SHOP.filter(it=>!it.ex).map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
     return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<button class="btn small" data-action="buy" data-id="${it.id}">${brl(it.p)}</button>`}</div>`;}).join('');
   const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${brl(t.p)}</span></span>${!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
@@ -1002,6 +1035,7 @@ const TABS=[
 const view=document.getElementById('view'),tabsEl=document.getElementById('tabs');
 document.getElementById('dropIcon').innerHTML=drop(15);
 function render(){
+  checkGift();
   document.getElementById('dropCount').textContent=S.drops;
   document.getElementById('hydCount').textContent=S.hyd+'%';
   const nav=document.querySelector('.tabs');
@@ -1099,8 +1133,9 @@ view.addEventListener('click',e=>{
     case 'have':{const h=S.profile.have=S.profile.have||[];const i=h.indexOf(id);if(i>=0)h.splice(i,1);else h.push(id);save();render();break;}
     case 'go-loja':tab='loja';render();window.scrollTo(0,0);break;
     case 'plan':planSel=id;render();break;
-    case 'plus-sub':S.plus=true;save();render();window.scrollTo(0,0);toast('Bem-vinda ao Plus! (assinatura simulada)');break;
-    case 'demo-plus':S.plus=!S.plus;save();render();toast(S.plus?'Plus ligado pra teste':'Plus desligado');break;
+    case 'plus-sub':S.plus=true;S.plusSince=dkey(today());S.plusPlan=planSel;save();render();window.scrollTo(0,0);toast('Bem-vinda ao Plus! (assinatura simulada)');break;
+    case 'demo-plus':S.plus=!S.plus;if(S.plus){S.plusSince=dkey(today());S.plusPlan=planSel;}save();render();toast(S.plus?'Plus ligado pra teste':'Plus desligado');break;
+    case 'gift-tpl':if(giftReady()&&S.plusPlan==='ano'&&!S.giftTpl){S.giftTpl=id;S.owned[id]=true;save();render();toast('Portfólio liberado! Toque em "Abrir no Canva".');}break;
     case 'buy':{const it=SHOP.find(x=>x.id===id);S.owned[id]=true;S.equip[it.slot]=id;save();render();toast('Compra simulada: '+it.t+'. Guardado no seu closet!');break;}
     case 'wear':{const it=SHOP.find(x=>x.id===id);S.equip[it.slot]=id;save();render();break;}
     case 'unwear':delete S.equip[id];save();render();break;
