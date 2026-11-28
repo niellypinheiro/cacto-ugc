@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cacto">
+<script src="splash.js"></script>
+<script src="auth.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
@@ -890,7 +892,7 @@ function profileHTML(){
     <span class="eyebrow">Seus focos (até 3)</span>
     <div class="chips">${QUIZ[4].o.map(([v,l])=>`<button class="chip ${goals.includes(v)?'on':''}" data-action="goal" data-id="${v}" aria-pressed="${goals.includes(v)}">${l}</button>`).join('')}</div>
     <p class="note">Cada foco acrescenta uma tarefa nas suas tarefas de hoje.</p>
-  </div></section>`;
+  </div>${window.cactoAuth&&window.cactoAuth.email?`<div class="panel"><span class="eyebrow">Sua conta</span><p class="note">${esc(window.cactoAuth.email)}</p><button class="btn ghost small" data-action="logout">Sair da conta</button></div>`:''}</section>`;
 }
 function viewQuiz(){
   if(quiz.step>=QUIZ.length){
@@ -1030,6 +1032,7 @@ view.addEventListener('click',e=>{
     case 'q-finish':{const old=S.profile||{};const a=quiz.ans;
       S.profile={years:a.years,portfolio:a.portfolio,jobs:a.jobs,platforms:a.platforms,goals:a.goals||[],level:quiz.level,marcas:quiz.marcas,focus:old.focus||'',have:old.have||[]};
       quiz=null;tab='hoje';save();render();window.scrollTo(0,0);setTimeout(showNotif,500);break;}
+    case 'logout':if(window.cactoAuth)window.cactoAuth.sair();break;
     case 'redo-quiz':{const P=S.profile||{};quiz={step:0,ans:{years:P.years,portfolio:P.portfolio,jobs:P.jobs,platforms:P.platforms,goals:(P.goals||[]).slice()}};render();window.scrollTo(0,0);break;}
     case 'set-level':S.profile.level=id;save();render();toast('Tarefas do nível '+LEVELS[id].n);break;
     case 'marcas':{const P=S.profile;P.marcas=Math.min(10,Math.max(3,(P.marcas||LEVELS[lvl()].marcas)+Number(id)));save();render();break;}
