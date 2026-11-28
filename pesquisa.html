@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesquisa · Cacto UGC</title>
+<meta name="description" content="Me ajuda a criar o app dos sonhos das criadoras UGC? Leva 2 minutinhos.">
+<meta name="theme-color" content="#EEF4EC">
+<meta property="og:title" content="Me ajuda a criar o Cacto UGC?">
+<meta property="og:description" content="Pesquisa rápida pra criadoras UGC. Leva 2 minutinhos.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#EEF4EC;--surface:#FFFFFF;--surface-2:#E4EDE1;--ink:#1D2921;--muted:#5D6D61;--line:#D4E0D1;--cactus:#5DAA6B;--btn:#3D7F4C;--tab-on:#3D7F4C;--petal:#FF7FA8;--lilac-soft:#EFE7FF;--plus-ink:#5B3BA8;
+  --f-display:"Fredoka","Nunito",system-ui,sans-serif;--f-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1712;--surface:#17221B;--surface-2:#203026;--ink:#E6F0E8;--muted:#9AAE9F;--line:#2B3B31;--cactus:#68BC77;--btn:#4E9C5F;--tab-on:#86D493;--petal:#FF86AE;--lilac-soft:#2A2240;--plus-ink:#CDB8FF;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;line-height:1.15}
+h1{font-size:28px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:20px;color:var(--tab-on)}
+.brand img{width:30px;height:30px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.hero p{margin:0;color:var(--muted);font-weight:600}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.track{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.fill{height:100%;width:0;background:var(--cactus);border-radius:999px;transition:width .4s}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.q.err{border-color:var(--petal);box-shadow:0 0 0 2px var(--petal) inset}
+.q h2{font-size:18px}
+.q .n{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.q small{color:var(--muted);font-weight:600;font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.opt[aria-pressed="true"]{background:var(--cactus);border-color:var(--cactus);color:#fff}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--plus-ink);outline-offset:2px}
+textarea,input[type=text]{width:100%;font:inherit;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+.btn{border:0;border-radius:16px;padding:15px 18px;font:inherit;font-weight:800;font-size:17px;background:var(--btn);color:#fff;cursor:pointer;width:100%}
+.btn:disabled{opacity:.6;cursor:default}
+.msg{color:var(--petal);font-weight:700;text-align:center;margin:0}
+.fine{color:var(--muted);font-size:13px;text-align:center;margin:0}
+.thanks{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.thanks img{width:110px;height:auto}
+.thanks p{margin:0;color:var(--muted);font-weight:600}
+a.btn{display:block;text-align:center;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="brand"><img src="icon.svg" alt="">Cacto</div>
+  <section class="hero">
+    <h1>Me ajuda a criar o app dos sonhos da criadora UGC?</h1>
+    <p>São 10 perguntinhas, quase todas de tocar. Leva uns 2 minutos e não precisa se identificar.</p>
+  </section>
+  <div class="progress" aria-hidden="true"><div class="track"><div class="fill" id="fill"></div></div></div>
+  <form id="form" novalidate></form>
+</main>
+
+<script>
+(function(){
+const SUPA='https://qpbqiclywkrxaxpejzxg.supabase.co',KEY='sb_publishable_K6QLauTD179fkW-j80lXYg_HlDbQ4Ex',FEITO='cacto-pesquisa-ok';
+const NICHOS=['Beleza e skincare','Maquiagem','Cabelo','Moda e acessórios','Casa e decoração','Limpeza','Comida e bebida','Fitness e saúde','Bem-estar e autocuidado','Lifestyle','Pet','Maternidade e infantil','Serviços e tecnologia','Papelaria','Viagem','Outro'];
+const Q=[
+  {k:'tempo',t:'Há quanto tempo você cria conteúdo UGC?',o:['Ainda não comecei','Menos de 6 meses','6 meses a 1 ano','1 a 2 anos','Mais de 2 anos']},
+  {k:'trabalhos',t:'Que tipo de trabalho você faz hoje?',multi:9,h:'Pode marcar mais de um.',o:['UGC pra marcas','Publi no meu perfil','Afiliada (TikTok Shop, Shopee…)','Influencer / creator','Ainda nenhum']},
+  {k:'nichos',t:'Quais são seus nichos?',multi:3,h:'Escolha até 3.',o:NICHOS},
+  {k:'dificuldades',t:'O que mais te trava hoje?',multi:3,h:'Escolha até 3.',o:['Achar marcas pra abordar','Saber quanto cobrar','Ter ideias de conteúdo','Escrever roteiro e gancho','Constância pra postar','Montar o portfólio','Editar os vídeos','Organizar a rotina','Fechar o primeiro trabalho','Confiança na câmera']},
+  {k:'desejos',t:'O que mais te ajudaria num app?',multi:3,h:'Escolha até 3.',o:['Tarefas diárias com lembrete','Banco de ganchos e roteiros','Calendário de conteúdo pronto','Calculadora de quanto cobrar','Lista de marcas que contratam UGC','Modelos de portfólio','Controle de marcas e pagamentos','Comunidade com outras criadoras','Aulas curtinhas','Desafios com prêmios']},
+  {k:'organiza',t:'Como você organiza seus conteúdos hoje?',o:['Não organizo','Notion','Planilha','Caderno ou agenda','Outro app','Na cabeça mesmo']},
+  {k:'frequencia',t:'Com que frequência você abriria um app assim?',o:['Todo dia','Algumas vezes por semana','1 vez por semana','Raramente']},
+  {k:'preco',t:'Quanto você pagaria por mês num app que te ajuda a fechar trabalhos?',o:['Só usaria grátis','Até R$ 10','R$ 10 a R$ 20','R$ 20 a R$ 40','Mais de R$ 40']},
+  {k:'sonho',t:'Se o app tivesse UMA coisa que mudasse sua rotina, o que seria?',text:true,h:'Opcional, mas é a resposta que eu mais quero ler.'},
+  {k:'instagram',t:'Quer receber novidades e testar primeiro?',line:true,h:'Opcional. Deixe seu @ do Instagram e eu te chamo quando tiver coisa nova.'}];
+const A={};
+const form=document.getElementById('form'),fill=document.getElementById('fill');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let origem=(new URLSearchParams(location.search).get('de')||'link').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'link';
+
+function thanks(again){
+  document.getElementById('app').innerHTML=`<div class="brand"><img src="icon.svg" alt="">Cacto</div>
+  <section class="thanks"><img src="icon.svg" alt=""><h1>${again?'Você já respondeu!':'Obrigada, de coração!'}</h1>
+  <p>${again?'Sua resposta já está aqui com a gente.':'Cada resposta vira ideia nova no app. Logo tem novidade!'}</p>
+  <a class="btn" href="/">Abrir o Cacto UGC</a></section>`;
+}
+if(localStorage.getItem(FEITO)){thanks(true);return;}
+
+form.innerHTML=Q.map((q,i)=>{
+  const head=`<span class="n">Pergunta ${i+1} de ${Q.length}</span><h2 id="t-${q.k}">${q.t}</h2>${q.h?`<small>${q.h}</small>`:''}`;
+  if(q.text)return `<section class="q" data-q="${q.k}">${head}<label class="sr" for="in-${q.k}">${q.t}</label><textarea id="in-${q.k}" maxlength="600" data-k="${q.k}" placeholder="Escreva do seu jeito…"></textarea></section>`;
+  if(q.line)return `<section class="q" data-q="${q.k}">${head}<label class="sr" for="in-${q.k}">${q.t}</label><input type="text" id="in-${q.k}" maxlength="40" data-k="${q.k}" placeholder="@seuinstagram" autocomplete="off"></section>`;
+  return `<section class="q" data-q="${q.k}" role="group" aria-labelledby="t-${q.k}">${head}<div class="opts">${q.o.map(o=>`<button type="button" class="opt" data-k="${q.k}" data-v="${esc(o)}" aria-pressed="false">${o}</button>`).join('')}</div></section>`;
+}).join('')+`<p class="msg" id="msg" role="alert" hidden></p><button class="btn" id="send" type="submit">Enviar respostas</button>
+<p class="fine">As respostas são usadas só pra melhorar o Cacto UGC.</p>`;
+form.style.display='flex';form.style.flexDirection='column';form.style.gap='14px';
+
+const req=Q.filter(q=>!q.text&&!q.line);
+function prog(){const n=req.filter(q=>q.multi?(A[q.k]||[]).length:A[q.k]).length;fill.style.width=Math.round(n/req.length*100)+'%';}
+form.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  const q=Q.find(x=>x.k===b.dataset.k),v=b.dataset.v,box=b.closest('.q');
+  if(q.multi){const arr=A[q.k]=A[q.k]||[],i=arr.indexOf(v);
+    if(i>=0){arr.splice(i,1);b.setAttribute('aria-pressed','false');}
+    else if(arr.length<q.multi){arr.push(v);b.setAttribute('aria-pressed','true');}
+    else{box.querySelector('small').textContent='Você já escolheu '+q.multi+'. Tire uma pra trocar.';return;}
+    if(q.h)box.querySelector('small').textContent=q.h;}
+  else{A[q.k]=v;box.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));}
+  box.classList.remove('err');prog();
+});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=document.getElementById('msg'),send=document.getElementById('send');
+  const falta=req.filter(q=>q.multi?!(A[q.k]||[]).length:!A[q.k]);
+  document.querySelectorAll('.q').forEach(s=>s.classList.toggle('err',falta.some(q=>q.k===s.dataset.q)));
+  if(falta.length){msg.textContent=falta.length===1?'Falta 1 pergunta.':'Faltam '+falta.length+' perguntas.';msg.hidden=false;document.querySelector('.q.err').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  form.querySelectorAll('[data-k]').forEach(el=>{if(el.tagName!=='BUTTON'){const v=el.value.trim();if(v)A[el.dataset.k]=v;}});
+  msg.hidden=true;send.disabled=true;send.textContent='Enviando…';
+  try{
+    const r=await fetch(SUPA+'/rest/v1/pesquisa',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({origem,respostas:A})});
+    if(!r.ok)throw new Error(r.status);
+    try{localStorage.setItem(FEITO,'1')}catch(_){}
+    thanks(false);window.scrollTo(0,0);
+  }catch(err){send.disabled=false;send.textContent='Enviar respostas';msg.textContent='Não consegui enviar. Confira sua internet e tente de novo.';msg.hidden=false;}
+});
+})();
+</script>
+</body>
+</html>

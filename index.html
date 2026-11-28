@@ -823,7 +823,14 @@ function viewHoje(){
     <p class="note">Nível ${LEVELS[lvl()].n} · tarefas personalizadas pra você</p>
     <div class="goal" aria-label="Meta diária: ${S.todayDrops} de ${dg()} gotas">${goal}</div>
     <div class="list">${dailyList().map(t=>taskRow(t,S.daily[t.id],'daily')).join('')}</div>
-  </section>`;
+  </section>${surveyCard()}`;
+}
+function surveyCard(){
+  let feito=false;try{feito=!!localStorage.getItem('cacto-pesquisa-ok')}catch(e){}
+  if(feito||S.surveyHide)return '';
+  return `<section class="panel survey"><span class="eyebrow">Ajude a criar o Cacto</span><h3>O que você quer ver no app?</h3>
+    <p class="note">São 10 perguntinhas, uns 2 minutos. Suas respostas viram as próximas novidades.</p>
+    <div class="row-btns"><a class="btn small" href="https://cactougc.com.br/pesquisa.html?de=app" target="_blank" rel="noopener" style="flex:1;text-align:center">Responder a pesquisa</a><button class="btn ghost small" data-action="survey-hide">Agora não</button></div></section>`;
 }
 function viewSemana(){
   const ws=weekStart(today()),we=new Date(ws);we.setDate(we.getDate()+6);
@@ -1352,6 +1359,7 @@ view.addEventListener('click',e=>{
     case 'wear':{const it=SHOP.find(x=>x.id===id);S.equip[it.slot]=id;save();render();break;}
     case 'unwear':delete S.equip[id];save();render();break;
     case 'equip':{const it=SHOP.find(x=>x.id===id);if(S.equip[it.slot]===id)delete S.equip[it.slot];else S.equip[it.slot]=id;save();render();break;}
+    case 'survey-hide':S.surveyHide=true;save();render();toast('Tudo bem! A pesquisa fica no link cactougc.com.br/pesquisa.html');break;
     case 'c-set':{const [k,v]=id.split(':');S.calc[k]=v;save();render();break;}
     case 'c-tog':if(id==='forte')S.calc.forte=!S.calc.forte;else{const k=id.slice(3);if(S.calc.ex[k])delete S.calc.ex[k];else S.calc.ex[k]=true;}save();render();break;
     case 'c-eq':S.calc.eq[+id].on=!S.calc.eq[+id].on;save();render();break;
