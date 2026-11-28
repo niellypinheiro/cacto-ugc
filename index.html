@@ -510,12 +510,12 @@ function fresh(sample){
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||typeof S.drops!=='number')S=fresh(true);
+if(!S||typeof S.drops!=='number')S=fresh(false);
 function migrate(){
   S.owned=S.owned||{};S.equip=S.equip||{};S.plus=!!S.plus;
   if(S.owned.oculos){delete S.owned.oculos;S.owned['oculos-rosa']=true;}
   if(S.equip.face==='oculos')S.equip.face='oculos-rosa';
-  if(!Array.isArray(S.brands))S.brands=[{n:'Marca de skincare (exemplo)',s:1},{n:'Marca de casa (exemplo)',s:0}];
+  if(!Array.isArray(S.brands))S.brands=[];
 }
 migrate();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
