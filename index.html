@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Cacto">
 <script src="splash.js"></script>
 <script src="auth.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
@@ -56,6 +57,12 @@ p{margin:0}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:12px}
 .brand{font-family:var(--f-display);font-weight:600;font-size:22px;display:flex;align-items:center;gap:6px;color:var(--tab-on)}
 .brand .logo{display:inline-flex;width:32px;height:44px}.brand .logo svg{width:100%;height:100%}
+.ideas{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.idea{background:var(--surface-2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.idea strong{font-size:15px}.idea small{color:var(--muted);font-size:13px;line-height:1.4}
+.idea-lock{opacity:.7}.idea-lock strong{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.ck-sec{margin-top:10px}.ck-sec .list{margin-top:8px}
+.chip:disabled{opacity:.45;cursor:not-allowed}
 .pills{display:flex;gap:6px}
 .pill{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
 .pill.water{color:var(--water)}
@@ -341,7 +348,32 @@ const PHASE3=[
 const WINS=[
   {id:'respondeu',t:'Uma marca me respondeu',d:'Mesmo que tenha sido um "agora não"',g:3},
   {id:'job',t:'Fechei meu primeiro trabalho',d:'Libera a flor do cacto',g:5}];
-const NICHES=['Skincare','Maquiagem','Cabelo','Moda','Casa e decoração','Limpeza','Cozinha','Fitness','Bem-estar','Pets','Maternidade','Tecnologia','Papelaria','Viagem'];
+const NICHES=['Beleza e skincare','Maquiagem','Cabelo','Moda e acessórios','Casa e decoração','Limpeza','Comida e bebida','Fitness e saúde','Bem-estar','Pet','Maternidade e infantil','Serviços e tecnologia','Papelaria','Viagem'];
+/* nomes antigos de nicho -> novos (pra quem já tinha escolhido) */
+const NICHE_RENAME={'Skincare':'Beleza e skincare','Moda':'Moda e acessórios','Cozinha':'Comida e bebida','Fitness':'Fitness e saúde','Pets':'Pet','Maternidade':'Maternidade e infantil','Tecnologia':'Serviços e tecnologia'};
+/* ideias de vídeo por nicho: título + gancho pra abrir o vídeo */
+const IDEAS={
+  'Beleza e skincare':[['Rotina da manhã em 60 segundos','Minha pele mudou quando eu parei de pular esse passo'],['Teste de 7 dias com o mesmo produto','Usei isso todo dia por uma semana e olha a diferença'],['O erro que eu cometia antes','Se você faz isso no skincare, para agora']],
+  'Maquiagem':[['Make completa com só 3 produtos','Dá pra sair pronta com só isso aqui?'],['Teste de duração: manhã x noite','Passei às 8h. Olha como estava às 22h'],['Pele real, sem filtro','Sem filtro e sem edição, vem ver de perto']],
+  'Cabelo':[['Lavagem completa do meu jeito','O passo que deixa meu cabelo assim'],['Frizz antes e depois','Uma semana usando e o frizz…'],['Penteado rápido pra quem tá atrasada','2 minutos e o cabelo tá resolvido']],
+  'Moda e acessórios':[['1 peça, 3 jeitos de usar','Comprei uma peça e montei três looks'],['Provador sincero','Vestiu bem ou não? Te conto a verdade'],['Look do dia do zero','Do pijama ao look em 30 segundos']],
+  'Casa e decoração':[['Cantinho transformado numa tarde','Esse canto da minha casa era assim…'],['Antes e depois da organização','Abri esse armário e não acreditei'],['O que deixou minha casa aconchegante','Pequenas coisas que mudaram minha casa']],
+  'Limpeza':[['Mancha difícil x produto','Essa mancha tava aqui há meses'],['Faxina expressa de 15 minutos','Visita chegando: limpei tudo em 15 minutos'],['Comparei com o que eu usava antes','Troquei meu produto de limpeza e olha']],
+  'Comida e bebida':[['Receita de 3 ingredientes','Só três ingredientes e fica assim'],['Café da manhã de dia corrido','Pra quem não tem tempo de manhã'],['Prova às cegas com a família','Ninguém sabia o que estava provando']],
+  'Fitness e saúde':[['Treino em casa usando o produto','Sem academia e sem desculpa'],['Uma semana usando: o que senti','Contei os dias e anotei tudo'],['O que levo na bolsa do treino','Abre comigo a minha bolsa de treino']],
+  'Bem-estar':[['Ritual da noite pra desacelerar','Meu jeito de desligar a cabeça antes de dormir'],['Pausa de 5 minutos no trabalho','Faço isso no meio do dia e muda tudo'],['Autocuidado de domingo','Domingo é dia de cuidar de mim assim']],
+  'Pet':[['Reação do pet na primeira vez','Olha a cara dele quando viu isso'],['Rotina de cuidados do meu pet','Um dia inteiro cuidando dele'],['Banho em casa: antes e depois','Dei banho em casa e ficou assim']],
+  'Maternidade e infantil':[['Rotina real com criança pequena','A rotina que ninguém mostra'],['O que facilitou minha vida de mãe','Queria ter descoberto isso antes'],['Teste aprovado pelos pequenos','Deixei as crianças decidirem']],
+  'Serviços e tecnologia':[['Configurando do zero em 1 minuto','Instalei agora e já tá funcionando'],['3 funções que eu não conhecia','Uso há meses e só descobri isso agora'],['Meu dia de trabalho com o app','Como esse app organiza meu dia']],
+  'Papelaria':[['Montando meu planner da semana','Planeja a semana comigo'],['Organização de estudos com o kit','Meu cantinho de estudos ficou assim'],['Unboxing com som de papelaria','Só o barulhinho já vale o vídeo']],
+  'Viagem':[['Arrumando a mala em 1 minuto','Mala de 5 dias, tudo isso cabe?'],['O que não pode faltar na viagem','Esqueci isso uma vez e nunca mais'],['Testando no meio do passeio','Levei pra viagem pra ver se aguenta']]};
+/* checklist do portfólio: o que a marca procura quando abre seu portfólio */
+const CHECKLIST=[
+  {id:'capa',n:'Capa',d:'A marca decide em segundos se continua olhando',i:[['ck-foto','Foto sua com boa luz'],['ck-nome','Seu nome e "criadora UGC" logo no topo'],['ck-nichos','Seus nichos aparecendo na primeira tela'],['ck-botao','Botão de contato já na capa']]},
+  {id:'sobre',n:'Sobre você',d:'Curto, direto e com número',i:[['ck-apres','Apresentação em 2 ou 3 frases'],['ck-dif','Seus diferenciais (ex.: roteiro incluso, entrega rápida)'],['ck-cidade','Sua cidade e se grava à distância'],['ck-qtd','Quantos trabalhos você já fez']]},
+  {id:'videos',n:'Seus vídeos',d:'Seu melhor trabalho primeiro',i:[['ck-top3','Os 3 melhores vídeos logo no começo'],['ck-pornicho','Vídeos separados por nicho'],['ck-formatos','Formatos variados em cada nicho'],['ck-numeros','Resultados de cada vídeo, quando tiver']]},
+  {id:'prova',n:'Prova das marcas',d:'Elogio vindo da marca vale mais que o seu',i:[['ck-depo','Depoimentos com o nome da marca'],['ck-logos','Logos das marcas que você atendeu'],['ck-print','Print de feedback, com autorização']]},
+  {id:'contato',n:'Contato',d:'Não faça a marca procurar como te contratar',i:[['ck-email','E-mail profissional'],['ck-direto','WhatsApp ou Instagram pra falar direto'],['ck-chamada','Uma frase chamando pra conversa no final']]}];
 const MSGS=[
   'Sua voz vende. Tem uma marca precisando exatamente do seu jeito de falar.',
   'Você não precisa de milhares de seguidores pra fazer UGC. Precisa de constância.',
@@ -446,9 +478,8 @@ const allJourney=()=>[...PHASE1_INI,...PHASE1_CRES,...PHASE3,...AVAN_P1,...AVAN_
 const PERKS=[
   ['Jornada completa','Fases de portfólio e vitrine com passo a passo'],
   ['Modelos prontos','Mensagem de abordagem, bio e e-mail de follow-up'],
-  ['Roteiros e ganchos','Pros 16 vídeos do seu portfólio'],
-  ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou'],
-  ['IA que escreve sua abordagem','Personalizada pra cada marca',true]];
+  ['Roteiros e ganchos',''],
+  ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou']];
 const SHOP=[
   {id:'vaso-lilas',t:'Vaso lilás',s:'Lilás',slot:'pot',p:2.5,c:'#CDB8F7'},
   {id:'vaso-ceu',t:'Vaso azul-céu',s:'Azul-céu',slot:'pot',p:2.5,c:'#A7D8F8'},
@@ -516,11 +547,14 @@ function migrate(){
   if(S.owned.oculos){delete S.owned.oculos;S.owned['oculos-rosa']=true;}
   if(S.equip.face==='oculos')S.equip.face='oculos-rosa';
   if(!Array.isArray(S.brands))S.brands=[];
+  S.ck=S.ck||{};
+  if(Array.isArray(S.niches))S.niches=S.niches.map(n=>NICHE_RENAME[n]||n);
+  if(S.profile){const f=S.profile.focus;S.profile.focus=(Array.isArray(f)?f:(f?[f]:[])).map(n=>NICHE_RENAME[n]||n);}
 }
 migrate();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-let planSel='ano', toastTimer, quiz=null;
+let planSel='ano', toastTimer, quiz=null, ideasOpen='';
 let tab='hoje', temp=null, tempTimer=null, pick=[], editBio=false, bioErr='', resetArmed=false;
 
 function rollover(){
@@ -745,14 +779,14 @@ function viewJornada(){
   return `<p class="note">Jornada do nível <b>${LEVELS[lvl()].n}</b>. Você muda o nível na aba Cacto.</p>`+(lvl()==='avan'?viewJornadaAvan():viewJornadaBase());
 }
 function viewJornadaAvan(){
-  const P=S.profile,have=P.have||[],focus=P.focus||'';
-  const p1done=(focus?1:0)+(have.length?1:0)+AVAN_P1.filter(t=>S.journey[t.id]).length;
-  const diag=`<div class="panel"><h3>Qual nicho você quer melhorar?</h3><div class="chips">${NICHES.map(n=>`<button class="chip ${focus===n?'on':''}" data-action="focus" data-id="${esc(n)}" aria-pressed="${focus===n}">${n}</button>`).join('')}</div></div>
+  const P=S.profile,have=P.have||[],focus=Array.isArray(P.focus)?P.focus:[];
+  const p1done=(focus.length?1:0)+(have.length?1:0)+AVAN_P1.filter(t=>S.journey[t.id]).length;
+  const diag=`<div class="panel"><div class="sec-head"><h3>Quais nichos você quer melhorar?</h3><span class="note">${focus.length}/5</span></div><div class="chips">${NICHES.map(n=>`<button class="chip ${focus.includes(n)?'on':''}" data-action="focus" data-id="${esc(n)}" aria-pressed="${focus.includes(n)}" ${!focus.includes(n)&&focus.length>=5?'disabled':''}>${n}</button>`).join('')}</div><p class="note">Escolha até 5.</p></div>
     <div class="panel"><div class="sec-head"><h3>Quais formatos você já tem no portfólio?</h3><span class="note">${have.length}/${FORMATS_ADV.length}</span></div>
     <div class="chips">${FORMATS_ADV.map(f=>`<button class="chip ${have.includes(f)?'on':''}" data-action="have" data-id="${f}" aria-pressed="${have.includes(f)}">${f}</button>`).join('')}</div>
     <p class="note">Os formatos que faltarem viram tarefas na Fase 2.</p></div>`;
   const missing=FORMATS_ADV.filter(f=>!have.includes(f));
-  const p2=[...missing.map(f=>({id:'fmt-'+f,t:`Gravar ${f.toLowerCase()}${focus?' de '+focus.toLowerCase():''}`,d:'Formato que falta no seu portfólio',g:4})),
+  const p2=[...missing.map(f=>({id:'fmt-'+f,t:`Gravar ${f.toLowerCase()}`,d:focus.length?'Formato que falta · pra '+focus.join(', ').toLowerCase():'Formato que falta no seu portfólio',g:4})),
     {id:'a-regravar',t:'Regravar seus 3 vídeos mais antigos',d:'Com a qualidade que você tem hoje',g:5}];
   const p2done=p2.filter(t=>S.journey[t.id]).length,p3done=AVAN_P3.filter(t=>S.journey[t.id]).length,wd=WINS_AVAN.filter(t=>S.wins[t.id]).length;
   const p2body=have.length?`<div class="list">${p2.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div>`:'<div class="locked">Marque na Fase 1 os formatos que você já tem.</div>';
@@ -760,8 +794,29 @@ function viewJornadaAvan(){
   <section class="phase">${phaseHead(1,'Diagnóstico',p1done,4)}${diag}<div class="list">${AVAN_P1.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div></section>
   <section class="phase">${phaseHead(2,'Portfólio de outro nível',p2done,p2.length)}${S.plus?p2body:plusLock('Vídeos dos formatos que faltam no seu portfólio')}</section>
   <section class="phase">${phaseHead(3,'Crescimento',p3done,AVAN_P3.length)}${S.plus?`<div class="list">${AVAN_P3.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div>`:plusLock('Depoimentos, marcas dos sonhos, pacote mensal e preço novo')}</section>
+  ${ideasSec()}${checklistSec()}
   <section class="sec"><div class="sec-head"><h2>Conquistas</h2><span class="meta">${wd}/${WINS_AVAN.length}</span></div>
     <div class="list">${WINS_AVAN.map(t=>taskRow(t,S.wins[t.id],'win')).join('')}</div></section>`;
+}
+/* ideias por nicho + checklist do portfólio (todos os níveis) */
+function ideasSec(){
+  const niches=(lvl()==='avan'?(S.profile.focus||[]):S.niches).filter(n=>IDEAS[n]);
+  if(!niches.length)return `<section class="sec"><div class="sec-head"><h2>Ideias de vídeo</h2></div><div class="locked">${lvl()==='avan'?'Escolha no Diagnóstico os nichos que quer melhorar':'Escolha seus 4 nichos na Fase 1'} pra ver ideias de vídeo com gancho.</div></section>`;
+  const open=niches.includes(ideasOpen)?ideasOpen:niches[0];
+  const list=(IDEAS[open]||[]).map(([t,g],i)=>{const locked=!S.plus&&i>0;
+    return `<div class="idea ${locked?'idea-lock':''}"><strong>${locked?lockIcon+' ':''}${t}</strong>${locked?'<small>Libere com o Plus</small>':`<small>Gancho: “${g}”</small>`}</div>`;}).join('');
+  return `<section class="sec"><div class="sec-head"><h2>Ideias de vídeo</h2><span class="meta">3 por nicho</span></div>
+    <div class="panel"><div class="chips">${niches.map(n=>`<button class="chip ${n===open?'on':''}" data-action="ideas-open" data-id="${esc(n)}" aria-pressed="${n===open}">${esc(n)}</button>`).join('')}</div>
+    <div class="ideas">${list}</div>${S.plus?'':'<p class="note">No Plus você vê as 3 ideias de cada nicho.</p>'}</div></section>`;
+}
+function checklistSec(){
+  const total=CHECKLIST.reduce((s,x)=>s+x.i.length,0),done=CHECKLIST.reduce((s,x)=>s+x.i.filter(([id])=>S.ck[id]).length,0);
+  return `<section class="sec"><div class="sec-head"><h2>Checklist do portfólio</h2><span class="meta">${done}/${total}</span></div>
+    <div class="track thin"><div class="fill grow" style="width:${Math.round(done/total*100)}%"></div></div>
+    ${CHECKLIST.map(s=>{const d=s.i.filter(([id])=>S.ck[id]).length;
+      return `<div class="panel ck-sec"><div class="sec-head"><h3>${s.n}</h3><span class="note">${d}/${s.i.length}</span></div><p class="note">${s.d}</p>
+      <div class="list">${s.i.map(([id,t])=>`<button class="task ${S.ck[id]?'done':''}" data-action="ck" data-id="${id}" aria-pressed="${!!S.ck[id]}"><span class="check">${check}</span><span class="task-text"><strong>${t}</strong></span></button>`).join('')}</div></div>`;}).join('')}
+    <p class="note">Confira o seu portfólio item por item. Isso não vale gotas: é só pra você ter certeza de que não falta nada.</p></section>`;
 }
 function viewJornadaBase(){
   // fase 1
@@ -802,6 +857,7 @@ function viewJornadaBase(){
   <section class="phase">${phaseHead(1,lvl()==='cres'?'Ajustes':'Fundação',p1done,phase1().length)}${nichosBlock}${bioBlock}<div class="list">${p1rest}</div></section>
   <section class="phase">${phaseHead(2,'Portfólio: 16 vídeos',pDone,16)}${S.plus?grid:plusLock('A grade dos 16 vídeos, com roteiro e gancho pra cada um')}</section>
   <section class="phase">${phaseHead(3,'Vitrine',p3done,PHASE3.length)}${S.plus?`<div class="list">${PHASE3.map(t=>taskRow(t,S.journey[t.id],'journey')).join('')}</div>`:plusLock('Portfólio no ar, mídia kit e cadastro em plataformas')}</section>
+  ${ideasSec()}${checklistSec()}
   <section class="sec"><div class="sec-head"><h2>Conquistas</h2><span class="meta">${winsDone}/${WINS.length}</span></div>
     <div class="list">${WINS.map(t=>taskRow(t,S.wins[t.id],'win')).join('')}</div></section>`;
 }
@@ -830,7 +886,7 @@ function viewCacto(){
     </ul></div></section>
   <section class="sec"><div class="sec-head"><h2>Evolução</h2><span class="meta">${S.drops} gotas</span></div><div class="stage-list">${rows}</div></section>
   <section class="sec"><div class="sec-head"><h2>Expressões</h2></div><div class="expr-grid">${expr}</div></section>
-  <section class="demo"><span class="eyebrow">Modo teste do protótipo</span>
+  ${window.cactoAuth?'':`<section class="demo"><span class="eyebrow">Modo teste do protótipo</span>
     <p class="note">Use pra ver o cacto crescer, murchar e acordar sem esperar dias de verdade.</p>
     <div class="row-btns">
       <button class="btn small" data-action="demo-drops">+20 gotas</button>
@@ -838,7 +894,7 @@ function viewCacto(){
       <button class="btn ghost small" data-action="demo-day" data-n="1">Pular 1 dia</button>
       <button class="btn ghost small" data-action="demo-day" data-n="3">Pular 3 dias</button>
       <button class="btn danger small" data-action="reset">${resetArmed?'Toque de novo pra apagar tudo':'Começar do zero'}</button>
-    </div></section>`;
+    </div></section>`}`;
 }
 
 const lockIcon=`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`;
@@ -853,10 +909,10 @@ function plusTools(){
     <div class="brand-stats"><span><b>${cnt[0]}</b> abordadas</span><span><b>${cnt[1]}</b> responderam</span><span><b>${cnt[2]}</b> fecharam</span></div>
     <div class="list">${S.brands.length?S.brands.map((b,i)=>`<div class="brand-row"><span class="bn">${esc(b.n)}</span><button class="status s${b.s}" data-action="brand-status" data-id="${i}">${STATUS[b.s]}</button><button class="x" data-action="brand-del" data-id="${i}" aria-label="Remover ${esc(b.n)}">×</button></div>`).join(''):'<p class="note">Adicione a primeira marca que você abordou.</p>'}</div>
     <p class="note">Toque no status pra mudar: Abordada, Respondeu, Fechou.</p></div>
-  <div class="panel"><h3>Roteiros e ganchos</h3><p class="note">Um roteiro pra cada um dos 16 vídeos do portfólio, com 3 opções de gancho. Eles aparecem dentro da grade da Jornada.</p></div>`;
+  <div class="panel"><h3>Roteiros e ganchos</h3><p class="note">Aparecem na Jornada, junto das ideias de vídeo dos seus nichos.</p></div>`;
 }
 function viewLoja(){
-  const perks=PERKS.map(([t,d,soon])=>`<li><b>${check}</b><span><strong>${t}</strong>${soon?'<span class="soon">em breve</span>':''}<br><small>${d}</small></span></li>`).join('');
+  const perks=PERKS.map(([t,d,soon])=>`<li><b>${check}</b><span><strong>${t}</strong>${soon?'<span class="soon">em breve</span>':''}${d?`<br><small>${d}</small>`:''}</span></li>`).join('');
   const buy=S.plus?`<span class="done-chip" style="align-self:flex-start">Você é assinante Plus</span>`:`<div class="plans">
       <button class="plan" data-action="plan" data-id="mes" aria-pressed="${planSel==='mes'}"><small>Mensal</small><strong>R$ 14,90</strong><small>por mês</small></button>
       <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 45%</small><strong>R$ 97</strong><small>sai R$ 8,08 por mês</small></button></div>
@@ -869,10 +925,10 @@ function viewLoja(){
   const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   return `
   <section class="plus-card"><span class="eyebrow">Assinatura</span><h2>Cacto Plus</h2><p>Tudo pra sair do zero e fechar seus primeiros trabalhos.</p><ul class="perks">${perks}</ul>${buy}</section>
-  <section class="sec"><div class="sec-head"><h2>Recursos Plus</h2>${S.plus?'':`<span class="meta">${lockIcon} bloqueado</span>`}</div>
-    ${S.plus?plusTools():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${plusTools()}</div><div class="lock-over"><button class="btn plus" data-action="plus-sub">${lockIcon} Liberar com o Plus</button></div></div>`}</section>
   <section class="sec"><div class="sec-head"><h2>Itens fofos</h2><span class="meta">R$ 2,50 a R$ 9,90</span></div><div class="shop-grid">${items}</div>
     <p class="note">Tudo que você compra fica guardado no Closet, na aba Cacto, pra trocar quando quiser. Os itens são só enfeite: gotas e crescimento nunca são vendidos.</p></section>
+  <section class="sec"><div class="sec-head"><h2>Recursos Plus</h2>${S.plus?'':`<span class="meta">${lockIcon} bloqueado</span>`}</div>
+    ${S.plus?plusTools():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${plusTools()}</div><div class="lock-over"><button class="btn plus" data-action="plus-sub">${lockIcon} Liberar com o Plus</button></div></div>`}</section>
   <section class="sec"><div class="sec-head"><h2>Templates editáveis</h2><span class="meta">feitos no Canva</span></div><div class="list">${tpls}</div></section>
   <section class="sec"><div class="sec-head"><h2>Kit de gravação</h2></div><p class="note">Links de afiliada: você paga o mesmo preço e ajuda o app a crescer.</p><div class="list">${kit}</div></section>`;
 }
@@ -1037,7 +1093,9 @@ view.addEventListener('click',e=>{
     case 'set-level':S.profile.level=id;save();render();toast('Tarefas do nível '+LEVELS[id].n);break;
     case 'marcas':{const P=S.profile;P.marcas=Math.min(10,Math.max(3,(P.marcas||LEVELS[lvl()].marcas)+Number(id)));save();render();break;}
     case 'goal':{const g=S.profile.goals=S.profile.goals||[];const i=g.indexOf(id);if(i>=0)g.splice(i,1);else if(g.length<3)g.push(id);else{toast('Escolha até 3 focos');break;}save();render();break;}
-    case 'focus':S.profile.focus=S.profile.focus===id?'':id;save();render();break;
+    case 'focus':{const f=S.profile.focus=Array.isArray(S.profile.focus)?S.profile.focus:[];const i=f.indexOf(id);if(i>=0)f.splice(i,1);else if(f.length<5)f.push(id);save();render();break;}
+    case 'ck':S.ck[id]=!S.ck[id];if(!S.ck[id])delete S.ck[id];save();render();break;
+    case 'ideas-open':ideasOpen=ideasOpen===id?'':id;render();break;
     case 'have':{const h=S.profile.have=S.profile.have||[];const i=h.indexOf(id);if(i>=0)h.splice(i,1);else h.push(id);save();render();break;}
     case 'go-loja':tab='loja';render();window.scrollTo(0,0);break;
     case 'plan':planSel=id;render();break;
