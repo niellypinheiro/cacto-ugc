@@ -300,6 +300,39 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .sim-line span{font-size:14px;font-weight:600}
 .sim-line small{display:block;color:var(--muted);font-size:12px;font-weight:600}
 
+/* calendário de conteúdo */
+.cal-row{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px}
+.cal-row.done{background:var(--surface-2)}
+.cal-row.done strong{text-decoration:line-through;text-decoration-color:var(--muted)}
+.cal-day{flex:none;width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--tab-on)}
+.cal-row.done .cal-day{background:var(--cactus);color:#fff}
+.cal-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cal-body strong{font-size:15px;line-height:1.3}
+.cal-body small{font-size:13px;color:var(--muted)}
+.cal-body small b{color:var(--ink)}
+.cal-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
+.tag.tv{background:var(--water-soft);color:var(--water)}
+.tag.tc{background:var(--sun-soft);color:var(--ink)}
+.tag.tr{background:var(--lilac-soft);color:var(--plus-ink)}
+.cal-row .btn{flex:none;align-self:center}
+.tag.tp{background:var(--petal-soft,#FFE3EA);color:#B83A64}
+.plat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.plat summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;cursor:pointer;list-style:none}
+.plat summary::-webkit-details-marker{display:none}
+.plat summary::after{content:'›';margin-left:auto;font-size:20px;color:var(--muted);transition:transform .2s}
+.plat[open] summary::after{transform:rotate(90deg)}
+.plat-n{font-weight:800;font-size:15px;margin-right:4px}
+.plat-body{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:14px;line-height:1.45}
+.plat-body p{margin:0}
+.plat-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:10px}
+.plat-grid>span:nth-child(odd){color:var(--muted);font-size:13px}
+.gv{justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+.gv.y{background:#DDF3E2;color:#2E7A44}.gv.n{background:#F3E1E1;color:#A33}.gv.m{background:var(--sun-soft);color:var(--ink)}.gv.q{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.cal-day{line-height:1.05;text-align:center;font-size:11px;height:44px}
+.link-btn{align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--water);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#calSec input[type=text]{width:100%;margin:4px 0 10px}
+
 /* notificação */
 .notif{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));max-width:440px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px var(--shadow);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;animation:slide .45s cubic-bezier(.2,1.3,.5,1)}
 .notif-icon{width:38px;height:38px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;flex:none}
@@ -322,7 +355,16 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .anim-orgulhoso,.anim-saudade{animation:hop 1.3s ease-in-out infinite}
 .anim-feliz{animation:sway 3.2s ease-in-out infinite}
 .anim-tranquilo,.anim-triste{animation:breathe 4s ease-in-out infinite}
-.anim-dormindo{animation:breathe 5.5s ease-in-out infinite}
+.anim-dormindo,.anim-murcha{animation:breathe 5.5s ease-in-out infinite}
+.rescue{border:2px dashed var(--water);background:color-mix(in srgb,var(--water) 9%,var(--card,#fff))}
+.rescue h3{margin:2px 0 4px}
+.rescue .rescue-task{display:block;font-weight:600;font-size:16px;margin:10px 0 12px}
+.g-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.g-chips::-webkit-scrollbar{display:none}.g-chips .chip{flex:none}
+.g-row{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line)}
+.g-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.g-body{flex:1;min-width:0}.g-body p{margin:0;line-height:1.4}.g-body small{color:var(--muted)}
+mark{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.som-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
 .twinkle path{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}
 .twinkle path:nth-child(2){animation-delay:.4s}.twinkle path:nth-child(3){animation-delay:.8s}.twinkle path:nth-child(4){animation-delay:1.2s}
@@ -438,7 +480,7 @@ const MSGS=[
 const MOODS={
   festa:{l:'Festa',w:'100% e meta do dia'},feliz:{l:'Feliz',w:'70 a 99%'},tranquilo:{l:'Tranquila',w:'40 a 69%'},
   triste:{l:'Tristinha',w:'10 a 39%'},dormindo:{l:'Dormindo',w:'0 a 9%'},orgulhoso:{l:'Orgulhosa',w:'marca respondeu'},
-  saudade:{l:'Saudade',w:'quando você volta'}};
+  saudade:{l:'Saudade',w:'quando você volta'},murcha:{l:'Murchinha',w:'3 dias sem regar'}};
 const SPEECH={
   festa:'Bati a meta com você! Tô radiante!',
   feliz:'Que água boa! Bora mais uma tarefinha?',
@@ -446,7 +488,17 @@ const SPEECH={
   triste:'Tô com sedinha... uma tarefa me anima.',
   dormindo:'Zzz... me acorda com uma gotinha?',
   orgulhoso:'Eu sabia que você ia conseguir!',
-  saudade:'Senti sua falta! Bora recomeçar juntas?'};
+  saudade:'Senti sua falta! Bora recomeçar juntas?',
+  murcha:'Senti sua falta 🥺 Me ajuda a voltar a sorrir?'};
+/* tarefinhas de resgate: uma por dia, rápidas, pra Cactilda voltar a sorrir */
+const RESGATE=[
+  'Escreva 1 gancho pro seu próximo vídeo',
+  'Salve 1 ideia de vídeo no seu bloco de notas',
+  'Siga 1 marca do seu nicho e veja os últimos posts dela',
+  'Assista 1 vídeo UGC e anote o gancho que ele usou',
+  'Grave 10 segundos mostrando um produto da sua casa',
+  'Responda 1 comentário ou mensagem no seu perfil',
+  'Separe 1 roupa ou cenário pro próximo vídeo'];
 const KEY='broto-ugc-v1';
 /* ---------- níveis ---------- */
 const LEVELS={
@@ -517,14 +569,178 @@ function dailyList(P){
   (P.goals||[]).map(k=>GOAL_TASKS[k]).filter(Boolean).forEach(t=>{if(!list.some(x=>x.id===t.id))list.push(t);});
   return list;
 }
+/* Calendário de conteúdo (Plus): modelo de 30 dias, personalizado pelas respostas da criadora.
+   Cada dia tem um formato (v vídeo | c carrossel) e um tipo de post. Quem não usa um tipo
+   (produto, marca, afiliada) recebe conteúdo do nicho no lugar. Ideia: [título, gancho, dica] */
+const CAL_T=[['v','nicho'],['c','pessoal'],['v','pessoal'],['c','prod2'],['v','nicho'],['v','marca'],['c','prod1'],['v','prod1'],['c','nicho'],['v','nicho'],
+  ['c','creator'],['v','prod2'],['v','afil'],['c','prod2'],['v','nicho'],['c','pessoal'],['v','prod1'],['c','prod1'],['v','creator'],['v','marca'],
+  ['c','creator'],['v','nicho'],['c','prod2'],['v','prod1'],['c','prod1'],['v','creator'],['v','afil'],['c','creator'],['v','prod2'],['v','prod1']];
+const CAL_G={
+  nicho:{v:[
+    ['Minha rotina real de {t}','"Do jeitinho que acontece aqui em casa."','Sem roteiro: grave o que você faz de verdade, com cortes rápidos.'],
+    ['3 erros que eu cometia com {t}','"Eu fazia tudo errado e não sabia."','Um erro por cena e o jeito certo logo depois.'],
+    ['Meus favoritos de {t} do mês','"Os que eu mais usei esse mês."','Mostre cada um em uso por 2 ou 3 segundos.'],
+    ['Testei um viral de {t}','"Vale a pena ou é só hype?"','Dê uma nota de 0 a 10 no final. Sinceridade gera confiança.'],
+    ['Um dia comum comigo','"Um dia normal, do jeitinho que é."','Vlog de 30 a 45 segundos com cenas espontâneas.'],
+    ['O que eu compraria de novo em {t}','"Coisas que eu compraria de novo sem pensar."','Fale do motivo de cada um, não só do produto.'],
+    ['Antes e depois em {t}','"Olha como estava. Agora olha."','Grave o antes no mesmo ângulo e na mesma luz do depois.'],
+    ['Dica rápida de {t} que pouca gente sabe','"Pouca gente sabe disso."','Até 20 segundos: a dica e o resultado.'],
+    ['Expectativa x realidade em {t}','"O que eu imaginava e o que aconteceu."','Duas cenas seguidas, uma de cada.'],
+    ['Comprinhas de {t}: o que valeu e o que não','"Gastei, testei e vou contar."','Mostre o que gostou e o que não gostou. Honestidade vende.'],
+    ['Reset de domingo','"Domingo é dia de resetar a semana."','Cenas calmas, música suave e texto na tela.'],
+    ['Respondendo dúvidas sobre {t}','"Vocês perguntaram, eu respondi."','Use perguntas reais dos stories ou dos comentários.']],
+   c:[
+    ['5 dicas de {t} que custam pouco ou nada','"Não precisa gastar muito."','Uma dica por slide, com foto sua.'],
+    ['Checklist de {t} pra salvar','"Salva pra usar depois."','Peça pra salvar logo na capa. Carrossel salvo vai longe.'],
+    ['Erros comuns em {t}','"Você também faz isso?"','O erro num slide, o jeito certo no próximo.'],
+    ['Meus favoritos de {t} por faixa de preço','"Tem pra todo bolso."','Separe: até R$ 30, até R$ 60 e até R$ 100.'],
+    ['O que ninguém te conta sobre {t}','"Ninguém fala disso."','Comece pelo ponto mais surpreendente.'],
+    ['Mitos e verdades de {t}','"Verdade ou mito?"','O mito num slide, a explicação no próximo.'],
+    ['Guia rápido de {t} pra iniciantes','"Se você está começando, começa por aqui."','Passos numerados, uma frase por slide.'],
+    ['Meu mês em fotos','"Resumo do mês, sem filtro."','Fotos do mês e um aprendizado no último slide.']]},
+  pessoal:{v:[
+    ['Rotina real: descanso e família','"Um pouco da vida fora das câmeras."','Cenas soltas do dia, sem produção.'],
+    ['Começando uma nova fase','"Esse mês começa diferente."','Cenas do dia a dia com uma frase de conexão na tela.'],
+    ['Coisas pequenas que me deixaram feliz','"Pequenas alegrias da semana."','5 momentos curtinhos, tipo diário.']],
+   c:[
+    ['5 coisas que quero priorizar esse mês','"Esse mês eu escolho…"','Uma prioridade por slide, com foto sua.'],
+    ['Coisas sobre mim que você talvez não saiba','"Aposto que você não sabia dessa."','Misture fatos engraçados e sérios. Fixe no perfil depois.'],
+    ['O que aprendi esse mês','"Os aprendizados do mês."','Uma lição por slide.'],
+    ['Prazer, eu sou a [seu nome]: 7 fatos sobre mim','"Você me vê todo dia, mas sabe quem eu sou?"','Fotos pessoais em cada slide.']]},
+  creator:{v:[
+    ['Expectativa x realidade de quem cria conteúdo','"Ninguém imagina como isso é gravado."','Mostre a bagunça fora do quadro. O público ama.'],
+    ['Como nasce um vídeo meu, da ideia à edição','"Da ideia ao post em 1 minuto."','Acelere as etapas e mostre o resultado no fim.'],
+    ['Bastidores: como eu gravo em casa','"Meu estúdio é a minha casa."','Mostre o tripé, a luz e os truques que você usa.'],
+    ['Minha semana de criadora em 30 segundos','"Uma semana de criadora, sem filtro."','Um corte por dia, do planejamento à postagem.']],
+   c:[
+    ['5 coisas que aprendi criando conteúdo','"O que ninguém me contou quando comecei."','Uma lição por slide, com um exemplo seu.'],
+    ['6 ideias pra gravar quando falta criatividade','"Salva pro dia sem ideia."','Uma ideia por slide, bem curtinha.'],
+    ['5 coisas que deixam um vídeo de produto mais convincente','"Isso muda tudo num vídeo de produto."','Mostre um exemplo em cada slide.'],
+    ['Como eu organizo meus conteúdos da semana','"Minha organização de criadora."','Coloque um print do seu planejamento em um dos slides.']]},
+  marca:{v:[
+    ['Conteúdo de marca: demonstração com experiência pessoal','"Eu uso isso de verdade, olha."','Mostre o uso real, sem chamada forçada. Identifique como publi.'],
+    ['Conteúdo de marca: produto em uso no dia a dia','"Faz parte da minha rotina agora."','Mostre o momento em que você usa. Identifique como publi.'],
+    ['Conteúdo de marca: resultado visual do produto','"Olha o resultado."','Close no resultado, com boa luz. Identifique como publi.'],
+    ['Conteúdo de marca: depoimento olho no olho','"Vou ser sincera com você."','Fale como numa conversa, com o produto do lado do rosto. Identifique como publi.']]},
+  afil:{v:[
+    ['Achadinho que vale cada centavo','"Achei e precisava mostrar."','Preço na tela e "link na bio" no final.'],
+    ['3 produtos que mudaram minha rotina','"Se eu tivesse que escolher só 3…"','Mostre cada um em uso e diga onde comprar.'],
+    ['Barato x caro: qual vale mais?','"Será que o caro é melhor?"','Compare lado a lado e dê seu veredito.'],
+    ['Review honesto depois de 7 dias','"Usei por uma semana e preciso falar."','O problema, o dia 1 e o resultado no dia 7.']]},
+  prod:{v:[
+    ['Por que eu criei o {p}','"Eu criei isso porque vivia esse problema."','Conte o problema que você vivia antes. O produto entra no fim.'],
+    ['Bastidores do {p}','"Ninguém vê essa parte."','Mostre uma etapa da criação ou do dia a dia do produto.'],
+    ['Usando o {p} na vida real','"Olha como eu uso no meu dia a dia."','Mostre na prática, em até 30 segundos.'],
+    ['O que vem por aí no {p}','"Tenho uma novidade pra contar."','Dê um spoiler e peça pra pessoa comentar o que quer ver.'],
+    ['Dúvidas sobre o {p}, respondidas','"Vocês perguntaram, eu respondi."','Use perguntas reais das mensagens.'],
+    ['Um problema que o {p} resolve','"Eu errava isso toda semana."','Mostre o problema e depois a solução com o produto.']],
+   c:[
+    ['Conheça o {p}','"Criei uma coisa pra você."','O que é, pra quem é e como conseguir, um por slide.'],
+    ['5 coisas que o {p} faz por você','"Você vai querer isso."','Um benefício por slide, com print ou foto.'],
+    ['Antes e depois de usar o {p}','"Como era e como ficou."','O antes num slide, o depois no outro.'],
+    ['Perguntas frequentes sobre o {p}','"Tudo que você queria saber."','Uma pergunta por slide e a chamada no último.'],
+    ['O que as pessoas estão achando do {p}','"Olha o que me mandaram."','Prints de mensagens reais, com permissão.'],
+    ['Como começar a usar o {p}','"Passo a passo pra começar hoje."','Passos numerados e o link no último slide.']]}};
+/* nicho: [palavra que entra no lugar de {t}, vídeos próprios, carrosséis próprios] */
+const CAL_N={
+  'Beleza e skincare':['skincare',[
+    ['Minha rotina de skincare da noite','"Esse é o momento mais sagrado do meu dia."','Luz baixinha, som ambiente e cortes de 2 segundos.'],
+    ['Só texturas: produtos em uso','"Só a textura já vende."','Close nas mãos, sem rosto, estilo ASMR.'],
+    ['Pele real, sem filtro','"Essa é a minha pele de verdade."','Luz natural de janela. Nada de filtro.']],[
+    ['A ordem certa de passar os produtos','"Você passa na ordem certa?"','Um passo por slide.'],
+    ['Protetor solar: mitos e verdades','"Você reaplica de verdade?"','O mito num slide, a verdade no próximo.']]],
+  'Maquiagem':['maquiagem',[
+    ['Maquiagem de 5 minutos pro dia a dia','"Pronta em 5 minutos."','Coloque um cronômetro na tela.'],
+    ['Testando a make no calor','"Será que aguenta o dia todo?"','Mostre de manhã e à noite.'],
+    ['Arrume-se comigo pra sair','"Vem se arrumar comigo."','Converse com a câmera como se fosse uma amiga.']],[
+    ['Make barata que parece cara','"Ninguém diz que foi barato."','O preço em cada slide.'],
+    ['Erros de make que pesam no rosto','"Eu fazia isso e não sabia."','Antes e depois em cada slide.']]],
+  'Cabelo':['cabelo',[
+    ['Minha rotina de cabelo da semana','"O que eu faço pro meu cabelo ficar assim."','Mostre o dia de lavar e o resultado.'],
+    ['Finalização em 3 passos','"Só 3 passos."','Passos numerados na tela.'],
+    ['Cabelo real no dia 2 e no dia 3','"Como fica depois de dias sem lavar."','Mesmo ângulo e mesma luz todos os dias.']],[
+    ['Cronograma capilar simples','"Hidratação, nutrição ou reconstrução?"','Um tipo por slide.'],
+    ['O que estraga o cabelo sem a gente perceber','"Você faz isso todo dia."','O hábito num slide, a solução no próximo.']]],
+  'Moda e acessórios':['looks',[
+    ['3 looks com a mesma peça','"Uma peça, três looks."','Transições rápidas entre os looks.'],
+    ['Arrume-se comigo pro fim de semana','"Sexta pede um look especial."','Mostre a escolha das peças.'],
+    ['Provador: o que comprei e o que devolvi','"Comprei, provei e vou contar."','Mostre o caimento de frente e de lado.']],[
+    ['Peças básicas que salvam qualquer look','"Se você tiver só essas…"','Uma peça por slide.'],
+    ['Como combinar acessórios sem exagerar','"Menos é mais, mas nem sempre."','Antes e depois do look.']]],
+  'Casa e decoração':['casa',[
+    ['Transformei um cantinho gastando pouco','"Esse canto era assim."','Antes e depois no mesmo ângulo.'],
+    ['Tour pelo meu cantinho favorito','"Meu lugar preferido da casa."','Movimentos lentos de câmera.'],
+    ['Organizando uma gaveta comigo','"Pode abrir a sua aí também."','Acelere o meio e mostre o final.']],[
+    ['Decoração por menos de R$ 50','"Barato e faz diferença."','O preço em cada slide.'],
+    ['Ideias pra deixar a casa mais aconchegante','"Casa com cara de abraço."','Uma ideia por slide, com foto.']]],
+  'Limpeza':['limpeza',[
+    ['Limpa comigo em 10 minutos','"10 minutos e pronto."','Coloque um cronômetro na tela.'],
+    ['Antes e depois da limpeza pesada','"Olha o estado disso."','O antes bem de perto, o depois brilhando.'],
+    ['O produto que mais rendeu aqui em casa','"Esse aqui dura meses."','Mostre o rendimento na prática.']],[
+    ['Cronograma de limpeza da semana','"Um cômodo por dia."','Um dia por slide.'],
+    ['Erros de limpeza que dão mais trabalho','"Você limpa assim?"','O erro e o jeito certo.']]],
+  'Comida e bebida':['cozinha',[
+    ['Receita rápida pra quem não tem tempo','"Pronto em 15 minutos."','Mostre só os passos principais.'],
+    ['O que eu como num dia','"Um dia de comida real."','Café, almoço, lanche e jantar.'],
+    ['Testei uma receita viral','"Será que dá certo?"','Mostre o resultado e prove na câmera.']],[
+    ['5 lanches práticos pra semana','"Salva pra montar sua semana."','Uma receita por slide.'],
+    ['Lista de compras inteligente','"Gaste menos no mercado."','Separe por seções do mercado.']]],
+  'Fitness e saúde':['treino',[
+    ['Treino de 20 minutos em casa','"Sem desculpa: 20 minutos."','O nome de cada exercício na tela.'],
+    ['O que eu como antes e depois de treinar','"Meu combustível do treino."','Mostre o prato e o horário.'],
+    ['Minha evolução em 30 dias','"Dia 1 x dia 30."','Mesmo ângulo e mesma roupa.']],[
+    ['Exercícios sem equipamento','"Só precisa do seu corpo."','Um exercício por slide.'],
+    ['Hábitos que me ajudaram a ter constância','"Não é força de vontade."','Um hábito por slide.']]],
+  'Bem-estar':['autocuidado',[
+    ['Minha rotina de autocuidado da noite','"Esse é o momento mais sagrado do meu dia."','Cortes de 2 segundos, som ambiente e luz baixinha.'],
+    ['Unboxing sensorial de um produto de banho','"Olha a textura disso."','Close nas mãos, sem fala.'],
+    ['Meu domingo perfeito custa menos de R$ 20','"Banho, chá e série: o combo da paz."','Vídeo calmo e música suave.']],[
+    ['5 hábitos de autocuidado que custam R$ 0','"Autocuidado não precisa ser caro."','Um hábito por slide, com foto sua.'],
+    ['Monte um spa em casa gastando pouco','"Spa em casa por menos de R$ 100."','Um produto por slide, com o preço.']]],
+  'Pet':['cuidados com o pet',[
+    ['Um dia na vida do meu pet','"Ele manda aqui em casa."','Cenas do ponto de vista dele.'],
+    ['Testei um brinquedo viral com meu pet','"Será que ele vai gostar?"','Mostre a primeira reação.'],
+    ['Banho em casa sem estresse','"Banho sem drama, é possível."','Mostre os passos e os truques.']],[
+    ['Itens que facilitam a vida com pet','"O que não pode faltar."','Um item por slide.'],
+    ['Sinais de que seu pet está feliz','"Ele está te dizendo isso."','Um sinal por slide, com foto.']]],
+  'Maternidade e infantil':['maternidade',[
+    ['Rotina da manhã com criança','"Manhã de mãe, sem filtro."','Mostre o caos com bom humor.'],
+    ['O que tem na minha bolsa de mãe','"Tudo isso cabe aqui."','Tire um item por vez.'],
+    ['Brincadeira fácil pra fazer em casa','"Entretém por uma hora, juro."','Cuide da imagem da criança: mostre mais as mãos e o brinquedo.']],[
+    ['Itens que eu compraria de novo como mãe','"Salvaram minha vida."','Um item por slide.'],
+    ['Ideias de lanche pra lancheira','"Lancheira da semana resolvida."','Um dia por slide.']]],
+  'Serviços e tecnologia':['tecnologia',[
+    ['Um app que mudou minha rotina','"Esse app me salva todo dia."','Grave a tela mostrando o uso.'],
+    ['Configurações do celular que todo mundo deveria saber','"Muda isso agora no seu celular."','Grave a tela, passo a passo.'],
+    ['Meu setup de trabalho','"Onde a mágica acontece."','Mostre cada item com o nome na tela.']],[
+    ['Apps gratuitos que valem a pena','"Tudo de graça."','Um app por slide, com print.'],
+    ['Atalhos que economizam tempo','"Ganhe 1 hora por semana."','Um atalho por slide.']]],
+  'Papelaria':['papelaria',[
+    ['Organize a semana comigo no planner','"Domingo é dia de planejar."','Close nas canetas e nas páginas.'],
+    ['Unboxing de papelaria','"Olha que fofura."','Som ambiente e close nos detalhes.'],
+    ['Testando canetas novas','"Será que borra?"','Escreva e passe o dedo na frente da câmera.']],[
+    ['Ideias pra decorar o planner','"Planner bonito dá vontade de usar."','Uma ideia por slide, com foto.'],
+    ['Papelaria essencial pra estudar','"O kit que eu levo pra todo lugar."','Um item por slide.']]],
+  'Viagem':['viagem',[
+    ['Arrume a mala comigo','"Tudo isso numa mala só."','Acelere e mostre a mala fechando.'],
+    ['Um dia de viagem em 30 segundos','"Vem viajar comigo."','Um corte por momento do dia.'],
+    ['O que eu levaria de novo numa viagem','"Itens que salvaram minha viagem."','Mostre cada um em uso.']],[
+    ['Dicas que poderiam ter salvo minha viagem','"Se eu soubesse antes…"','Uma dica por slide.'],
+    ['Roteiro de 3 dias gastando pouco','"Dá pra viajar sem gastar muito."','Um dia por slide, com os valores.']]]};
+const CAL_TIPO={nicho:'Nicho',pessoal:'Pessoal',creator:'Creator life',marca:'Conteúdo de marca',afil:'Afiliada'};
 const weeklyList=()=>WEEKLY_BY[lvl()];
 const phase1=()=>lvl()==='cres'?PHASE1_CRES:PHASE1_INI;
 const allJourney=()=>[...PHASE1_INI,...PHASE1_CRES,...PHASE3,...AVAN_P1,...AVAN_P3,{id:'a-regravar',g:5},...FORMATS_ADV.map(f=>({id:'fmt-'+f,g:4}))];
 /* loja */
 const PERKS=[
   ['Jornada completa','Fases de portfólio e vitrine com passo a passo'],
+  ['Mensagens de candidatura','3 modelos que já foram aprovados em 19 campanhas'],
   ['Modelos prontos','Mensagem de abordagem, bio e e-mail de follow-up'],
-  ['Roteiros e ganchos',''],
+  ['Pack 100 ganchos','Frases prontas pra abrir seus vídeos, já incluso no Plus'],
+  ['Roteiros e ideias de vídeo',''],
+  ['Calendário de conteúdo','30 dias de vídeos e carrosséis montados pro seu nicho e pros seus produtos'],
+  ['Guia de plataformas','18 plataformas de UGC, influência e afiliada: o que é, se paga e se tem permuta'],
+  ['Simulador de faturamento','Quantos trabalhos fechar pra bater sua meta do mês'],
   ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou'],
   ['Presente no 8º dia','Vaso Plus exclusivo pra sua cactinha. No anual, ganha também 1 portfólio do Canva']];
 const SHOP=[
@@ -567,9 +783,112 @@ const TEMPLATES=[
   {id:'port-minimalista',t:'Portfólio · Minimalista',d:'Site limpo e elegante, com vitrine de vídeos',p:19.9,c:'var(--petal)',url:'https://canva.link/6bxl24op3q2n5hr',buy:'https://pay.kiwify.com.br/hdLPHsL'},
   {id:'port-criativo',t:'Portfólio · Criativo',d:'Polaroids, fitas e enfeites fofos',p:19.9,c:'var(--sun)',url:'https://canva.link/tpsp14adhm6d916',buy:'https://pay.kiwify.com.br/T2XlFKt'},
   {id:'port-futuristico',t:'Portfólio · Futurístico',d:'Fundo escuro com luz neon e vidro',p:19.9,c:'var(--lilac)',url:'https://canva.link/yqq2t8w7ai47mt5',buy:'https://pay.kiwify.com.br/Mn2BeZf'},
-  {t:'Mídia kit + tabela de preços',d:'Quem você é, formatos e valores',p:14.9,c:'var(--lilac)'},
+  {id:'pack-ganchos',t:'Pack 100 ganchos',d:'Frases prontas pra abrir seus vídeos, separadas por tipo. Grátis no Plus',p:14.9,c:'var(--lilac)',pack:true,buy:'https://pay.kiwify.com.br/APvZpyZ'},
   {t:'Pack de carrosséis',d:'Carrosséis editáveis sobre UGC',p:12.9,c:'var(--water)'},
   {t:'Capas de destaque',d:'Ícones pros destaques do Instagram',p:7.9,c:'var(--sun)'}];
+/* ---------- Pack 100 ganchos (lista oficial em ganchos-nielly.md) ---------- */
+const GCAT=[['conf','Confissão e história'],['cur','Curiosidade e segredo'],['opi','Opinião forte'],['desc','Descoberta e indicação'],['res','Teste e resultado'],['dor','Dor e identificação'],['ens','Rotina e dicas'],['conv','Conversa com quem assiste']];
+const GANCHOS=[
+['conf','Eu achei que era normal acordar várias vezes durante a noite… até perceber que eu simplesmente não estava descansando.'],
+['conf','Eu já tinha aceitado que consulta era caro mesmo… até descobrir que não era.'],
+['conf','Sei que vão me criticar, mas foi isso aqui que combateu a queda do meu cabelo.'],
+['conf','Cuidar do cabelo depois que a gente vira mãe é tipo missão secreta.'],
+['conf','Eu tentando explicar pra minha mãe que não é golpe.'],
+['conf','Que meu marido não me ouça, mas…'],
+['conf','Eu tinha certeza que isso era golpe.'],
+['conf','Tenho vergonha de admitir quanto tempo eu demorei pra descobrir isso.'],
+['conf','Eu gastei [valor] tentando resolver [problema] antes de entender uma coisa.'],
+['conf','Confesso que comprei [produto] só pra provar que não funcionava.'],
+['conf','Isso aqui é meio constrangedor, mas preciso contar.'],
+['cur','Vocês vão me odiar quando eu contar isso, mas já vou me desculpando, porque só descobri agora.'],
+['cur','Eu não anoto mais nada nas reuniões que faço, mas também não deixo nenhum ponto importante passar…'],
+['cur','O que aconteceria com seu [x] se você fizesse [y]?'],
+['cur','Não sei se você ficou sabendo, mas…'],
+['cur','Sabe aquela comida boa do dia, que ainda tá excelente no fim do expediente?'],
+['cur','Decidi revelar todos os segredos de…'],
+['cur','Eu esperei três semanas por isso aqui.'],
+['cur','Essa é a coisa mais estranha que já funcionou pra mim.'],
+['opi','Sua coceira não é frescura. É pele desnutrida.'],
+['opi','Depois dos 30 eu entendi que pele bonita não é sorte… é tratamento.'],
+['opi','Este [produto] não tinha o direito de ser tão bom.'],
+['opi','Estou tão obcecada por esse produto que eu quis mostrar pra você.'],
+['opi','E não é que o [produto] da [marca] é tudo isso mesmo? Eu não sei vocês, mas eu paguei com a língua, tá?'],
+['opi','Hoje eu te convenço a fazer [x] do jeito correto.'],
+['opi','O conselho mais repetido sobre [tema] é o pior que eu já segui.'],
+['desc','Descobri simplesmente a melhor…'],
+['desc','Encontrei uma espuma que limpa tudo e mais um pouco.'],
+['desc','Eu descobri um jeito de comer bem, experimentar coisas gostosas e ainda pagar mais barato.'],
+['desc','Fiz uma versão de [serviço] de arrepiar os cabelos.'],
+['desc','Minhas amigas não paravam de falar disso [produto] e eu resolvi testar.'],
+['desc','Eu achava que estava só comprando [produto], mas foi a melhor decisão de todas.'],
+['desc','Minha amiga me mandou isso e eu ignorei por [tempo].'],
+['desc','Minha mãe usa isso há anos e eu nunca dei bola.'],
+['desc','Isso aqui tava esquecido na minha gaveta e olha.'],
+['res','Se cada progressiva no salão custa R$ 300, em um ano eu gastava quase R$ 1.200.'],
+['res','Você consegue ver a diferença? Porque eu ainda estou chocada!'],
+['res','Parei de ser uma pessoa desorganizada depois…'],
+['res','Será que encontrei o sofá perfeito pra noite de cinema?'],
+['res','Menos de [valor] num [produto], será que funciona?'],
+['res','Esse revestimento vai te surpreender tanto quanto me surpreendeu.'],
+['res','Testei o [produto] que viralizou nas redes sociais.'],
+['res','Testei [produto] por [tempo] e vou ser honesta.'],
+['res','Barato vs caro: qual vale a pena pra [uso]?'],
+['res','Testei os [número] mais famosos de [categoria] pra você não precisar.'],
+['res','Dia 1 vs dia [X] usando [produto].'],
+['res','Fiz o teste que ninguém faz antes de comprar [categoria].'],
+['res','Um lado com, um lado sem. Olha a diferença.'],
+['res','Coloquei [produto] à prova no pior cenário possível.'],
+['res','Comprei a versão que todo mundo recomenda e a que ninguém conhece.'],
+['res','Avaliação sincera depois de [tempo]: prós e contras.'],
+['res','Isso foi o que mudou em [tempo].'],
+['res','Não acredito que essa sou eu [tempo] atrás.'],
+['res','O resultado que eu não esperava de [ação simples].'],
+['res','Meu marido notou a diferença antes de mim.'],
+['res','Eu não ia postar, mas o resultado me convenceu.'],
+['res','[Tempo] depois e ainda tô chocada.'],
+['res','Foi isso que finalmente fez [resultado] acontecer.'],
+['res','Atualização: lembra quando eu mostrei [X]? Então.'],
+['dor','Eu não aguentava mais lavar salada desse jeito.'],
+['dor','Se tem uma coisa que me incomoda no quarto dos meninos no inverno é o chão gelado.'],
+['dor','Tem dia que parece combinado, né? O gás acaba, a gente adoece, as fraldas acabam…'],
+['dor','Se tem uma coisa que eu não gosto na mudança de estação é organizar as minhas mantas de inverno.'],
+['dor','Depois do [tarefa], a última coisa que eu quero é perder tempo [ação].'],
+['dor','Se você tem [problema], esse vídeo é pra você.'],
+['dor','Isso aqui me deixava louca todo santo dia.'],
+['dor','Se você já [situação comum do nicho], você me entende.'],
+['dor','A parte mais chata de [tema] finalmente tem solução.'],
+['dor','Quem mais sofre com [problema] e acha que é normal?'],
+['dor','Eu tentei de tudo pra [resultado]. Literalmente tudo.'],
+['dor','Ninguém me avisou que [fase ou situação] ia ser assim.'],
+['dor','Esse era meu maior problema com [tema].'],
+['ens','Dica de cuidados capilares que eu te daria se você fosse minha melhor amiga.'],
+['ens','5 coisas que só acontecem quando faz frio de verdade…'],
+['ens','5 perfumes que eu te indicaria pra ser seu perfume assinatura.'],
+['ens','Crie o hábito de…'],
+['ens','Quando alguém te pedir [x], faça isso antes.'],
+['ens','Coisas que eu gostaria que tivessem me contado sobre…'],
+['ens','Eu levei [tempo] pra entender isso, mas vou te ensinar em [x] segundos.'],
+['ens','Dicas que poderiam ter salvo minha viagem se eu soubesse disso antes.'],
+['ens','Minha rotina de [tema] que eu juro que é preguiçosa.'],
+['ens','Como eu faço [tarefa] em [tempo curto] quando tô sem tempo.'],
+['ens','O que eu faço antes de [situação] que ninguém vê.'],
+['ens','Isso eu conto pra todas as minhas amigas.'],
+['ens','Se você vai [ação], não faz sem ver isso.'],
+['ens','Três erros que eu cometi com [tema] pra você não cometer.'],
+['ens','Se você tá começando em [tema], começa por aqui.'],
+['ens','O que eu teria feito diferente com [tema].'],
+['ens','Não compra [categoria] antes de assistir isso.'],
+['conv','Será que sou uma má mãe por perguntar isso sobre meu filho?'],
+['conv','Quando foi que você descobriu que…'],
+['conv','O que você faz pra economizar na hora de pedir um delivery?'],
+['conv','Qual é o seu segredo pra comer bem sem gastar tanto?'],
+['conv','Respondendo quem me perguntou o que eu uso pra [resultado].'],
+['conv','Alguém me perguntou nos comentários: "isso funciona mesmo?"'],
+['conv','Minha reação sincera usando [produto] pela primeira vez.'],
+['conv','Me falaram que eu tava fazendo errado. Vamos testar.'],
+['conv','Eu preciso de opinião: isso é normal?'],
+['conv','Mostrei pra minha [pessoa próxima] e a reação foi essa.'],
+['conv','Me conta se eu sou a única que [hábito do nicho].']];
 /* Cole aqui os links de afiliada (Shopee / TikTok Shop) no campo url */
 const KIT=[
   {t:'Tripé',d:'Grava sozinha, sem tremer',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGkvXBAyQh-PNx0G/'},
@@ -582,6 +901,14 @@ const MODELS=[
   {t:'Abordagem por DM',x:'Oi, [marca]! Sou a [seu nome], criadora UGC de [nicho]. Amo o [produto] e tenho uma ideia de vídeo que mostra [benefício] de um jeito real. Posso te mandar meu portfólio?'},
   {t:'E-mail de follow-up',x:'Oi, [nome]! Passando pra saber se você viu minha mensagem sobre conteúdo UGC pra [marca]. Separei 2 ideias de vídeo pro [produto]. Quer que eu envie?'},
   {t:'Bio pronta',x:'Criadora UGC de [nicho 1] e [nicho 2] | Vídeos que fazem você querer comprar | Parcerias: [e-mail]'}];
+/* Mensagens de candidatura em campanhas (modelos da Nielly, aprovados em 19 campanhas no Seu Influencer) */
+const CANDIDATURA=[
+  {t:'Apresentação rápida',q:'Quando a campanha pede uma mensagem curta ou você está começando a se candidatar.',
+   x:'Criadora de conteúdo com presença em câmera e olhar estratégico ✨\n\nOlá, equipe! 🎬 Sou criadora de conteúdo UGC, crio conteúdos para marcas há [tempo] e já trabalhei com [número] marcas.\n\nFicarei feliz em contribuir com essa campanha! Deixo aqui meu portfólio atualizado para que conheçam mais sobre meu trabalho. Espero que possamos criar algo incrível juntos!'},
+  {t:'Com ideia de vídeo',q:'Quando a campanha tem um tema e produtos definidos. É a que mais chama atenção, porque a marca já enxerga o vídeo pronto.',
+   x:'Olá, equipe [marca]! ✨\n\nMe identifiquei muito com a proposta da campanha "[nome da campanha]", porque já crio conteúdos mostrando [o que você mostra, ex.: momentos reais da rotina da casa e da cozinha]. Gosto de trazer cenas naturais do dia a dia, que geram identificação com quem também vive [a rotina do público, ex.: essa correria entre cozinhar e manter tudo organizado].\n\nPosso criar um vídeo vertical mostrando [a experiência], começando com [cena do problema, ex.: cortando alho ou cebola e comentando sobre o cheiro que fica nas mãos]. Em seguida mostro o uso do [produto 1] [onde ou como], depois [produto 2], destacando [o principal benefício]. Para finalizar, mostro [produto 3], deixando [o resultado final].\n\nEmito nota fiscal por CNPJ.'},
+  {t:'Seu estilo de conteúdo',q:'Quando a marca quer conhecer seu jeito de criar, ou a campanha não dá muitos detalhes.',
+   x:'Oie! Meu conteúdo é focado em representar [seu público, ex.: a mulher comum e sua rotina], com uma comunicação leve, próxima e que traz identificação.\n\nMe destaco por criar vídeos mais orgânicos que unem [3 qualidades, ex.: estética, conforto e praticidade], valorizando o produto de forma natural e conectando com o dia a dia do público.\n\nAcredito muito em conteúdos que geram identificação e confiança.\nConvido você a conhecer meu portfólio para ver meu estilo de criação.'}];
 const STATUS=['Abordada','Respondeu','Fechou'];
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const brl0=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
@@ -628,14 +955,22 @@ function migrate(){
 migrate();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-let planSel='ano', toastTimer, quiz=null, ideasOpen='';
+let planSel='ano', toastTimer, quiz=null, ideasOpen='', ganchosOpen=false, gCat='todos';
 let tab='hoje', temp=null, tempTimer=null, pick=[], editBio=false, bioErr='', resetArmed=false;
 
 function rollover(){
   const k=dkey(today());
   if(S.day!==k){
     const n=daysBetween(S.day,k);
-    if(n>0){S.hyd=Math.max(0,S.hyd-25*n); if(n>=2)S.missed=true;}
+    if(n>0){
+      S.hyd=Math.max(0,S.hyd-25*n); if(n>=2)S.missed=true;
+      /* conta os dias sem regar (domingo é folga e não conta) */
+      let sem=0;
+      for(let i=0;i<n;i++){const d=new Date(S.day+'T12:00:00');d.setDate(d.getDate()+i);
+        if((i===0?S.todayDrops:0)===0&&d.getDay()!==0)sem++;}
+      if(sem>0){const total=(S.wilt?S.wilt.dias:0)+sem;
+        S.wilt={dias:total,lvl:total>=3?2:1,task:Math.floor(new Date(k+'T12:00:00').getTime()/864e5)%RESGATE.length};}
+    }
     S.day=k;S.daily={};S.todayDrops=0;
   }
   const w=dkey(weekStart(today()));
@@ -645,6 +980,7 @@ function rollover(){
 function stageIdx(){let s=0;STAGES.forEach((st,i)=>{if(S.drops>=st.min)s=i});if(s===5&&!S.wins.job&&!(S.profile&&S.profile.jobs&&S.profile.jobs!=='nao'))s=4;return s;}
 function mood(){
   if(temp&&temp.until>Date.now())return temp.m;
+  if(S.wilt)return S.wilt.lvl===2?'murcha':'triste';
   if(S.hyd>=100&&S.todayDrops>=dg())return'festa';
   if(S.hyd>=70)return'feliz';
   if(S.hyd>=40)return'tranquilo';
@@ -660,6 +996,29 @@ function addDrops(g,el){
   save();flyDrops(g,el);render();bump();
   const after=stageIdx();
   if(after>before)setTimeout(()=>showEvolve(after),750);
+  else if(!el||!el.dataset||el.dataset.action!=='rescue')sfx('gota');
+}
+
+/* ---------- sons fofinhos (feitos no próprio app, sem arquivo) ---------- */
+let actx=null;
+function sfx(kind){
+  if(S.som===false)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const notas={gota:[[988,0,.09],[1480,.07,.14]],
+      sorriso:[[523,0,.12],[659,.1,.12],[784,.2,.12],[1047,.3,.3]],
+      fase:[[523,0,.14],[659,.12,.14],[784,.24,.14],[1047,.36,.2],[1319,.5,.2],[1568,.62,.45]]}[kind];
+    if(!notas)return;
+    const t0=actx.currentTime+.01,master=actx.createGain();master.gain.value=.22;master.connect(actx.destination);
+    notas.forEach(([f,t,d])=>{
+      const o=actx.createOscillator(),g=actx.createGain();
+      o.type=kind==='gota'?'sine':'triangle';o.frequency.setValueAtTime(f,t0+t);
+      if(kind==='gota')o.frequency.exponentialRampToValueAtTime(f*1.25,t0+t+d);
+      g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(1,t0+t+.012);g.gain.exponentialRampToValueAtTime(.001,t0+t+d);
+      o.connect(g);g.connect(master);o.start(t0+t);o.stop(t0+t+d+.05);
+    });
+  }catch(e){}
 }
 function removeDrops(g){S.drops=Math.max(0,S.drops-g);S.hyd=Math.max(0,S.hyd-10*g);S.todayDrops=Math.max(0,S.todayDrops-g);save();render();}
 
@@ -677,7 +1036,7 @@ function flowerCrown(cx,top,R,wilt){
 }
 function faceSVG(m,ex,glasses,mustache){
   const c='var(--face)',L=-ex,R=ex;let s='';
-  const bo=(m==='festa'||m==='orgulhoso'||m==='saudade')?.95:(m==='triste'||m==='dormindo')?.35:.6;
+  const bo=(m==='festa'||m==='orgulhoso'||m==='saudade')?.95:(m==='triste'||m==='dormindo'||m==='murcha')?.35:.6;
   s+=`<ellipse cx="${L-5}" cy="9" rx="5" ry="3" fill="var(--blush)" opacity="${bo}"/><ellipse cx="${R+5}" cy="9" rx="5" ry="3" fill="var(--blush)" opacity="${bo}"/>`;
   const dot=(x,r=4)=>`<circle cx="${x}" cy="0" r="${r}" fill="${c}"/><circle cx="${x+1.3}" cy="-1.4" r="${(r*.35).toFixed(2)}" fill="#fff"/>`;
   const arcUp=x=>`<path d="M${x-4.5} 1.5 Q${x} -5 ${x+4.5} 1.5" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
@@ -689,6 +1048,8 @@ function faceSVG(m,ex,glasses,mustache){
     case 'tranquilo':s+=`<g class="blink">${dot(L,3.6)+dot(R,3.6)}</g>`+line('M-4 7 Q0 10 4 7');break;
     case 'triste':s+=line(`M${L-4} -8 L${L+3} -6`,2)+line(`M${R+4} -8 L${R-3} -6`,2)+dot(L,3.4)+dot(R,3.4)+line('M-5 11 Q0 6 5 11')+`<path d="M${R+1} 4 Q${R-2} 9 ${R+1} 10.5 Q${R+4} 9 ${R+1} 4Z" fill="var(--water)"/>`;break;
     case 'dormindo':s+=arcDown(L)+arcDown(R)+`<ellipse cx="0" cy="8" rx="2.4" ry="2.8" fill="${c}"/>`;break;
+    case 'murcha':s+=line(`M${L-4} -7 L${L+3} -4`,2)+line(`M${R+4} -7 L${R-3} -4`,2)+arcDown(L)+arcDown(R)+line('M-5 12 Q0 7 5 12')
+      +`<path d="M${L} 3 Q${L-3} 8 ${L} 9.5 Q${L+3} 8 ${L} 3Z" fill="var(--water)"/><path d="M${R} 3 Q${R-3} 8 ${R} 9.5 Q${R+3} 8 ${R} 3Z" fill="var(--water)"/>`;break;
     case 'orgulhoso':s+=`<path d="${star(L,0,5.5)}" fill="${c}"/><path d="${star(R,0,5.5)}" fill="${c}"/>`+line('M-7 5 Q0 13 7 5',2.6);break;
     case 'saudade':s+=arcUp(L)+arcUp(R)+line('M-6 6 Q0 12 6 6')+`<path d="M${L-1} 3 Q${L-4} 8 ${L-1} 9.5 Q${L+2} 8 ${L-1} 3Z" fill="var(--water)"/>`;break;
   }
@@ -705,7 +1066,7 @@ function faceSVG(m,ex,glasses,mustache){
 }
 function cactusSVG(st,m,anim,eq){
   eq=eq||S.equip||{};
-  const cx=100,base=164,wilt=(m==='triste'||m==='dormindo'),body=wilt?'var(--cactus-wilt)':'var(--cactus)';
+  const cx=100,base=164,wilt=(m==='triste'||m==='dormindo'||m==='murcha'),body=wilt?'var(--cactus-wilt)':'var(--cactus)';
   const dims=[null,[30,36],[44,64],[58,96],[60,104],[62,110]];
   let plant='',fy,ex,fs=1,top,w,h;
   if(st===0){
@@ -761,7 +1122,7 @@ function cactusSVG(st,m,anim,eq){
     const bx=st===0?cx+13:st===5?cx+w/2-3:cx+w*.3, by=st===0?base-27:st===5?top+w/2+8:top+Math.max(7,w*.14);
     plant+=`<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(15)"><path d="M0 0 L-11 -7 Q-13 0 -11 7Z" fill="var(--petal)"/><path d="M0 0 L11 -7 Q13 0 11 7Z" fill="var(--petal)"/><circle r="3.5" fill="var(--pot-rim)"/></g>`;
   }
-  const wiltT=wilt?`translate(${cx} ${base}) rotate(${m==='dormindo'?-8:-5}) scale(1 ${m==='dormindo'?.9:.94}) translate(${-cx} ${-base})`:'';
+  const wiltT=wilt?`translate(${cx} ${base}) rotate(${m==='murcha'?-11:m==='dormindo'?-8:-5}) scale(1 ${m==='murcha'?.86:m==='dormindo'?.9:.94}) translate(${-cx} ${-base})`:'';
   let extra='';
   if(m==='festa'||m==='orgulhoso')extra+=`<g class="twinkle"><path d="${star(34,64,7)}" fill="var(--sun)"/><path d="${star(166,52,6)}" fill="var(--sun)"/><path d="${star(28,124,5)}" fill="var(--petal)"/><path d="${star(172,116,6)}" fill="var(--water)"/></g>`;
   if(m==='dormindo')extra+=`<text class="zzz" x="${cx+w/2+6}" y="${Math.max(top-2,24)}" font-family="Fredoka, sans-serif" font-weight="600" font-size="17" fill="var(--muted)">z<tspan dx="1" dy="-9" font-size="12">z</tspan></text>`;
@@ -803,7 +1164,7 @@ function viewHoje(){
   if(st===5){growTxt='Fase máxima. Ela floresceu!';growPct=100;}
   else if(st===4&&S.drops>=1200){growTxt='Gotas completas! Feche seu 1º trabalho pra florir';growPct=100;}
   else{growTxt=`Faltam ${next.min-S.drops} pra virar ${next.n}`;growPct=Math.round((S.drops-cur.min)/(next.min-cur.min)*100);}
-  const speech=S.missed&&m!=='saudade'?'Zzz... senti sua falta. Me rega?':SPEECH[m];
+  const speech=S.wilt&&m==='triste'?'Acordei murchinha... faz uma tarefinha comigo?':S.missed&&m!=='saudade'&&m!=='murcha'?'Zzz... senti sua falta. Me rega?':SPEECH[m];
   let goal='';for(let i=0;i<dg();i++)goal+=`<span class="${i<S.todayDrops?'on':''}">${drop(15)}</span>`;
   return `
   <section class="stage-card" data-mood="${m}">
@@ -816,7 +1177,7 @@ function viewHoje(){
       <div><div class="meter-top"><span>Crescimento</span><span>${growTxt}</span></div>
         <div class="track"><div class="fill grow" style="width:${growPct}%"></div></div></div>
     </div>
-  </section>
+  </section>${rescueCard()}
   <section class="msg-card"><span class="eyebrow">Mensagem do dia</span><p>${msgToday()}</p></section>
   <section class="sec">
     <div class="sec-head"><h2>Tarefas de hoje</h2><span class="meta">${Math.min(S.todayDrops,dg())}/${dg()} da meta</span></div>
@@ -824,6 +1185,15 @@ function viewHoje(){
     <div class="goal" aria-label="Meta diária: ${S.todayDrops} de ${dg()} gotas">${goal}</div>
     <div class="list">${dailyList().map(t=>taskRow(t,S.daily[t.id],'daily')).join('')}</div>
   </section>${surveyCard()}`;
+}
+function rescueCard(){
+  if(!S.wilt)return '';
+  const muito=S.wilt.lvl===2;
+  return `<section class="panel rescue"><span class="eyebrow">${S.wilt.dias>1?S.wilt.dias+' dias sem rega':'Ontem ela ficou sem rega'}</span>
+    <h3>${esc(S.name)} acordou ${muito?'bem murchinha':'meio murchinha'}</h3>
+    <p class="note">Faça essa tarefinha rápida pra ela voltar a sorrir. Suas gotas e sua fase continuam todas aí.</p>
+    <span class="rescue-task">${RESGATE[S.wilt.task]||RESGATE[0]}</span>
+    <button class="btn" data-action="rescue" style="width:100%">Fiz! Regar ${esc(S.name)} ${drop(14)}</button></section>`;
 }
 function surveyCard(){
   let feito=false;try{feito=!!localStorage.getItem('cacto-pesquisa-ok')}catch(e){}
@@ -850,14 +1220,147 @@ function viewSemana(){
     <div class="sec-head"><h2>Metas da semana</h2><span class="meta">${fmt(ws)} a ${fmt(we)}</span></div>
     ${cards}
     <p class="note">Reels e carrosséis valem pra todos os níveis: constância no perfil é o que faz você crescer como criadora e como influenciadora. As metas zeram toda segunda-feira.</p>
+  </section>
+  <section class="sec" id="calSec"><div class="sec-head"><h2>Calendário de conteúdo</h2>${S.plus?'<span class="meta">o que postar</span>':`<span class="meta">${lockIcon} Plus</span>`}</div>
+    ${S.plus?calHTML():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${calHTML()}</div><div class="lock-over"><button class="btn plus" data-action="go-loja">${lockIcon} Liberar com o Plus</button></div></div>`}
   </section>`;
+}
+let calNiche='',calWeek=null,calEdit=false,calForm=null;
+function calKey(){
+  if(calNiche&&CAL_N[calNiche])return calNiche;
+  if(S.calCfg&&CAL_N[S.calCfg.n])return S.calCfg.n;
+  const mine=[...((S.profile&&S.profile.focus)||[]),...(S.niches||[])].find(n=>CAL_N[n]);
+  return mine||'Bem-estar';
+}
+const CAL_DEMO={p1:'',p2:'',marca:true,afil:true};
+function calMes(){
+  const t=today(),mes=dkey(t).slice(0,7);
+  if(!S.calDone||S.calDone.mes!==mes)S.calDone={mes,d:{}};
+  if(!S.calSwap||S.calSwap.mes!==mes)S.calSwap={mes,d:{}};
+  return {mes,y:t.getFullYear(),m:t.getMonth(),dias:new Date(t.getFullYear(),t.getMonth()+1,0).getDate()};
+}
+const calWeekNow=()=>Math.min(4,Math.floor((today().getDate()-1)/7));
+/* monta os 30 dias: troca os tipos que a pessoa não usa e escolhe a ideia de cada dia */
+function calPlano(cfg,nk){
+  const N=CAL_N[nk],tema=N[0],cont={},usados={};
+  const pool=(tipo,f)=>tipo==='nicho'?(f==='v'?N[1].concat(CAL_G.nicho.v):N[2].concat(CAL_G.nicho.c)):tipo.startsWith('prod')?CAL_G.prod[f]:(CAL_G[tipo][f]||CAL_G[tipo].v);
+  return CAL_T.map(([f,tipo],i)=>{
+    let t=tipo;
+    if(t==='prod2'&&!cfg.p2)t='nicho';
+    if(t==='prod1'&&!cfg.p1)t='nicho';
+    if(t==='marca'&&!cfg.marca)t=cfg.afil?'afil':'nicho';
+    if(t==='afil'&&!cfg.afil)t=cfg.marca?'marca':'nicho';
+    const base=t.startsWith('prod')?'prod':t,ck=t+f,p=pool(base,f);
+    const start=t==='prod2'?(f==='v'?4:0):0;
+    const n=(cont[ck]=(cont[ck]||0)+1)-1,swap=(S.calSwap&&S.calSwap.d[i+1])||0;
+    const used=usados[ck]=usados[ck]||{};
+    let k=(start+n+swap)%p.length,tries=0;
+    while(used[k]&&tries<p.length){k=(k+1)%p.length;tries++;}
+    used[k]=true;
+    const [ti,g,tip]=p[k];
+    const nome=t==='prod1'?cfg.p1:t==='prod2'?cfg.p2:'';
+    const fill=s=>esc(s.replace(/\{t\}/g,tema).replace(/\{p\}/g,nome));
+    return {d:i+1,f,t,tag:nome?esc(nome):t==='nicho'?esc(nk):CAL_TIPO[t],ti:fill(ti),g:fill(g),tip:fill(tip)};
+  });
+}
+function calFormRead(){
+  calForm=calForm||Object.assign({p1:'',p2:'',marca:false,afil:false},S.calCfg||{});
+  const a=document.getElementById('calP1'),b=document.getElementById('calP2');
+  if(a)calForm.p1=a.value;if(b)calForm.p2=b.value;
+}
+function calSetupHTML(){
+  const c=calForm||(calForm=Object.assign({p1:'',p2:'',marca:false,afil:false},S.calCfg||{}));
+  const tg=(k,l)=>`<button class="chip ${c[k]?'on':''}" data-action="cal-tg" data-id="${k}" aria-pressed="${!!c[k]}">${l}</button>`;
+  return `<div class="panel"><span class="eyebrow">Monte o seu mês</span><h3 style="margin:2px 0 4px">3 perguntinhas e o calendário fica com a sua cara</h3>
+    <label class="note" for="calP1"><b>1.</b> Você tem um produto ou serviço seu pra divulgar? Escreva o nome. Se não tiver, deixe em branco.</label>
+    <input type="text" id="calP1" maxlength="30" placeholder="Ex.: meu e-book de receitas" value="${esc(c.p1)}">
+    <label class="note" for="calP2">Tem um segundo produto? (opcional)</label>
+    <input type="text" id="calP2" maxlength="30" placeholder="Ex.: minha mentoria" value="${esc(c.p2)}">
+    <span class="note"><b>2.</b> Você trabalha com:</span>
+    <div class="chips">${tg('marca','Marcas e publi (UGC)')}${tg('afil','Afiliados')}</div>
+    <span class="note"><b>3.</b> Seu nicho é escolhido logo abaixo, e dá pra trocar quando quiser.</span>
+    <button class="btn" data-action="cal-save" style="width:100%">Montar meu mês</button></div>`;
+}
+function calHTML(){
+  const nk=calKey(),M=calMes();
+  if(S.plus&&(!S.calCfg||calEdit))return calSetupHTML()+calNichoChips(nk);
+  const cfg=S.calCfg||CAL_DEMO,plano=calPlano(cfg,nk),wk=calWeek===null?calWeekNow():calWeek;
+  const SEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const ini=wk*7+1,fim=Math.min(M.dias,ini+6);
+  let rows='';
+  for(let d=ini;d<=fim;d++){
+    const dia=SEM[new Date(M.y,M.m,d).getDay()]+'<br>'+pad(d);
+    if(d>30){rows+=`<div class="cal-row"><span class="cal-day">${dia}</span><div class="cal-body"><strong>Dia livre</strong><small>Descanso, repost, interação ou recuperar um post que ficou pra trás.</small></div></div>`;continue;}
+    const x=plano[d-1],key=M.mes+'|'+d,done=!!S.calDone.d[key];
+    rows+=`<div class="cal-row ${done?'done':''}"><span class="cal-day">${dia}</span><div class="cal-body">
+      <div class="cal-tags"><span class="tag ${x.f==='v'?'tv':'tc'}">${x.f==='v'?'Vídeo':'Carrossel'}</span><span class="tag ${x.t.startsWith('prod')?'tp':'tr'}">${x.tag}</span></div>
+      <strong>${x.ti}</strong><small><b>Gancho:</b> ${x.g}</small><small>${x.tip}</small>
+      ${done?'':`<button class="link-btn" data-action="cal-swap" data-id="${d}">↻ Trocar ideia</button>`}</div>
+      <button class="btn small ${done?'ghost':''}" data-action="cal-done" data-id="${esc(key)}" aria-pressed="${done}">${done?'Postado':'Postei'}</button></div>`;
+  }
+  const semanas=Math.ceil(M.dias/7);
+  return `<div class="panel">
+    ${calNichoChips(nk,true)}
+    <span class="eyebrow">Semana do mês</span>
+    <div class="chips">${Array.from({length:semanas},(_,i)=>`<button class="chip ${i===wk?'on':''}" data-action="cal-week" data-id="${i}" aria-pressed="${i===wk}">${i*7+1} a ${Math.min(M.dias,i*7+7)}${i===calWeekNow()?' · agora':''}</button>`).join('')}</div>
+    <p class="note">30 posts no mês: 18 vídeos e 12 carrosséis.${cfg.p1?` Com <b>${esc(cfg.p1)}</b>${cfg.p2?` e <b>${esc(cfg.p2)}</b>`:''} no meio.`:''}</p>
+    ${S.plus?'<button class="link-btn" data-action="cal-edit">Mudar minhas respostas</button>':''}</div>
+  <div class="list">${rows}</div>
+  <p class="note">Tocou em "Postei", conta na meta da semana e rega o cacto. Não gostou de uma ideia? Toque em "Trocar ideia".</p>`;
+}
+function calNichoChips(nk,inline){
+  const chips=NICHES.filter(n=>CAL_N[n]).map(n=>`<button class="chip ${n===nk?'on':''}" data-action="cal-niche" data-id="${esc(n)}" aria-pressed="${n===nk}">${esc(n)}</button>`).join('');
+  return inline?`<span class="eyebrow">Nicho</span><div class="chips g-chips">${chips}</div>`:`<div class="panel"><span class="eyebrow">Nicho</span><div class="chips g-chips">${chips}</div></div>`;
 }
 function phaseHead(n,title,done,total){
   return `<div class="phase-head"><span class="num">${n}</span><h2>${title}</h2><span class="count">${done}/${total}</span></div>
   <div class="track thin"><div class="fill grow" style="width:${Math.round(done/total*100)}%"></div></div>`;
 }
 function viewJornada(){
-  return `<p class="note">Jornada do nível <b>${LEVELS[lvl()].n}</b>. Você muda o nível na aba Cacto.</p>`+(lvl()==='avan'?viewJornadaAvan():viewJornadaBase());
+  return `<p class="note">Jornada do nível <b>${LEVELS[lvl()].n}</b>. Você muda o nível na aba Cacto.</p>`+(lvl()==='avan'?viewJornadaAvan():viewJornadaBase())+guiaSec();
+}
+/* ---------- Guia de plataformas (Plus) ----------
+   [nome, instagram, nível, tipos, permuta, trabalho pago, pra entrar, o que é, pra que serve, dica]
+   Conferido em nov/2026. "?" = não encontramos a informação oficial. */
+const PLAT=[
+  ['Squid','squid.creators','Iniciante',['Influencer'],'Sim','Sim','Grátis','Uma das plataformas de influência mais antigas do Brasil, com uma base enorme de criadores e campanhas de marcas grandes.','Você cadastra suas redes, a plataforma valida o perfil e você se candidata às campanhas que combinam com você. O pagamento cai na sua conta pela própria plataforma.','Bom pra pegar volume de oportunidades. Mantenha o perfil e as métricas sempre atualizados.'],
+  ['MIS','miscreators','Iniciante',['Influencer'],'Sim','Sim','Grátis','App da BR Media focado em nano e micro influenciadoras, com centenas de milhares de perfis cadastrados.','Tem campanhas pagas e campanhas de permuta, com envio de kit pra sua casa. Ótimo pra fazer os primeiros trabalhos mesmo com poucos seguidores.','Cadastre o endereço certinho no app, porque muitas campanhas mandam produto.'],
+  ['Hype App','hypeappbrasil','Iniciante',['Influencer'],'?','Sim','Grátis','App da agência Você no Hype. Seu perfil entra num catálogo que as marcas consultam pra contratar divulgações pagas.','Você não precisa ficar procurando: as propostas chegam por notificação, você aceita e segue as instruções dentro do app.','Deixe rodando em segundo plano enquanto foca nas outras. Atualize suas métricas sempre que crescer.'],
+  ['Playnest','',  'Intermediário',['Influencer','UGC'],'?','Sim','Grátis','Plataforma da Play9 pra criadoras com até uns 100 mil seguidores, com campanhas de várias marcas, cursos e comunidade.','Além das campanhas pagas, gera seu mídia kit atualizado automaticamente e relatórios de resultado pra mandar pras marcas.','Use o mídia kit automático dela mesmo quando for negociar fora da plataforma.'],
+  ['Spark Hub','','Intermediário',['Influencer','UGC'],'?','Sim','Grátis','Plataforma de campanhas pagas sem mínimo de seguidores.','Você preenche o perfil com cuidado e recebe as campanhas que combinam com ele.','Funciona melhor pra quem já tem o perfil arrumado: bio clara, destaques e bons posts fixados.'],
+  ['CoCreators','cocreatorsbrasil','Intermediário',['UGC'],'Às vezes','Sim','Grátis','Plataforma de "missões de conteúdo": as marcas pedem vídeos e você produz e envia por lá. Tem curadoria, aulas e pontuação por desempenho.','Ganhar com UGC seguindo briefings claros. O pagamento pode ser em dinheiro ou em benefícios, depende da campanha. Também tem uma versão pra mães, em parceria com a B2Mamy.','Quem entrega no prazo e capricha sobe de pontuação e recebe mais missões.'],
+  ['Creator Ads','creatorads.br','Intermediário',['Influencer','UGC'],'Às vezes','Sim','Grátis','A antiga BrandLovers. Conecta marcas grandes a muitos criadores ao mesmo tempo, com campanhas por convite.','Tem carteira digital no app pra acompanhar o que você ganhou. O prazo de pagamento varia por campanha e dá pra antecipar. Algumas campanhas são com recebimento de produto.','Como funciona por convite, deixe o perfil completo e responda rápido quando chegar uma campanha.'],
+  ['Seu Influencer UGC','seuinfluencer','Avançado',['UGC','Influencer'],'?','Sim','Tem custo','Plataforma brasileira com dezenas de milhares de criadoras, que junta trabalhos de UGC e de influência, comunidade e uma parte de estudos.','Achar trabalhos pagos e aprender ao mesmo tempo. Os trabalhos costumam começar na faixa de R$ 250.','Confira o valor atual pra criadoras antes de entrar e veja se cabe no seu momento.'],
+  ['Unfy','unfybr','Avançado',['UGC','Influencer'],'Não','Sim','?','Plataforma onde você manda propostas pras marcas com o valor que você mesma define.','O pagamento fica protegido pela plataforma até a entrega. Ideal pra quem já sabe quanto cobrar.','Use a calculadora "Quanto cobrar" do Cacto antes de mandar suas propostas.'],
+  ['Pikko','pikko.creators','Avançado',['UGC'],'Não','Sim','?','Plataforma brasileira de UGC sem mínimo de seguidores. Você recebe por vídeo entregue, sempre em dinheiro.','As marcas mandam "missões" e a inteligência artificial da plataforma ajuda com roteiro, luz, som e enquadramento antes de você gravar.','Exige entrega rápida e caprichada. Bom pra quem já tem um portfólio.'],
+  ['Noovid','noovid.ugc','Avançado',['UGC'],'Não','Sim','?','Plataforma de UGC com seleção rigorosa de criadoras e valor fixo por vídeo, definido antes de você se candidatar.','Trabalhos pagos sem precisar negociar preço: você já sabe quanto vai ganhar. Os valores começam por volta de R$ 100 por vídeo.','Monte um portfólio bem organizado antes de se inscrever, porque a seleção é exigente.'],
+  ['Creatify','creatify_oficial','Avançado',['UGC'],'?','Sim','?','Hub de talentos de UGC onde você monta seu perfil e define seu preço por projeto.','Fechar projetos pagos com marcas que procuram criadoras pelo hub.','Melhor pra quem já sabe precificar e negociar sem medo.'],
+  ['Influee','','Intermediário',['UGC','Influencer'],'Não','Sim','Grátis','Plataforma internacional de UGC e influência, com marcas do Brasil e de fora.','A marca paga antes e o dinheiro fica guardado até ela aprovar seu vídeo. Depois de pedir o saque, você recebe em 5 a 10 dias úteis.','Bom pra conseguir trabalhos com marcas de fora. Capriche no vídeo de apresentação do perfil.'],
+  ['Insense','','Intermediário',['UGC','Afiliada'],'Não','Sim','Grátis','Plataforma internacional de UGC. Tem vídeos que você não precisa postar no seu perfil e também divulgação de TikTok Shop.','Ganhar com UGC e anúncios. Pede um mínimo de seguidores ou de visualizações e um portfólio de vídeos.','Os pagamentos costumam ser em dólar. Veja o valor de cada proposta antes de aceitar.'],
+  ['Conty','','Intermediário',['Influencer','UGC','Afiliada'],'?','Sim','Grátis','Marketplace brasileiro de campanhas, com negociação direta com as marcas e links rastreáveis.','Fechar campanhas pagas e acompanhar os resultados pelos links, o que também ajuda em campanhas de venda.','Use os resultados dos links pra mostrar pras marcas que seu conteúdo vende.'],
+  ['Bfluence','','Intermediário',['Influencer'],'?','Sim','?','Plataforma de campanhas pagas com influenciadoras.','Conseguir campanhas pagas de influência.','Não encontramos detalhes oficiais: leia os termos antes de se cadastrar.'],
+  ['Flipnet','','Iniciante',['Afiliada'],'Não','Comissão','Grátis','Plataforma que lojas virtuais usam pra montar seus programas de afiliadas e revendedoras.','Você divulga com seu link ou cupom e ganha comissão por venda. Bom pra quem quer crescer como afiliada.','Escolha lojas do seu nicho: fica mais natural recomendar e vende mais.'],
+  ['Upwork','','Avançado',['UGC'],'Não','Sim','Tem custo','Site internacional de freelas, onde marcas do mundo todo contratam UGC, edição e outros serviços.','Pegar trabalhos de fora e ganhar em dólar. Você manda propostas usando "Connects": ganha alguns por mês e compra mais se precisar.','A plataforma fica com cerca de 10% do que você recebe. Comece com propostas pequenas pra ganhar avaliações.']];
+let guiaF='todas';
+function guiaHTML(){
+  const F=[['todas','Todas'],['UGC','UGC'],['Influencer','Influencer'],['Afiliada','Afiliada'],['gratis','Grátis pra entrar'],['permuta','Tem permuta']];
+  const ok=p=>guiaF==='todas'||(guiaF==='gratis'?p[6]==='Grátis':guiaF==='permuta'?(p[4]==='Sim'||p[4]==='Às vezes'):p[3].includes(guiaF));
+  const ordem={Iniciante:0,'Intermediário':1,'Avançado':2};
+  const list=PLAT.filter(ok).sort((a,b)=>ordem[a[2]]-ordem[b[2]]);
+  const val=v=>v==='?'?'<span class="gv q">Não informado</span>':`<span class="gv ${v==='Sim'||v==='Grátis'||v==='Comissão'?'y':v==='Às vezes'?'m':'n'}">${v}</span>`;
+  const rows=list.map(p=>`<details class="plat"><summary><span class="plat-n">${esc(p[0])}</span><span class="tag tr">${p[2]}</span>${p[3].map(t=>`<span class="tag ${t==='UGC'?'tv':t==='Afiliada'?'tc':'tp'}">${t}</span>`).join('')}</summary>
+    <div class="plat-body"><p>${p[7]}</p>
+      <div class="plat-grid"><span>Trabalho pago</span>${val(p[5])}<span>Permuta</span>${val(p[4])}<span>Pra entrar</span>${val(p[6])}</div>
+      <p><b>Pra que serve:</b> ${p[8]}</p><p><b>Dica:</b> ${p[9]}</p>
+      ${p[1]?`<a class="btn ghost small" href="https://www.instagram.com/${p[1]}/" target="_blank" rel="noopener">Ver no Instagram</a>`:`<span class="note">Procure pelo nome no Google pra achar o site oficial.</span>`}</div></details>`).join('');
+  return `<div class="panel"><p class="note" style="margin:0">Onde achar trabalhos de UGC, de influência e de afiliada. Toque numa plataforma pra ver o que é, se paga, se tem permuta e se você precisa pagar pra entrar.</p></div>
+    <div class="chips g-chips">${F.map(([k,l])=>`<button class="chip ${guiaF===k?'on':''}" data-action="guia-f" data-id="${k}" aria-pressed="${guiaF===k}">${l}</button>`).join('')}</div>
+    <div class="list">${rows||'<p class="note">Nenhuma plataforma nesse filtro.</p>'}</div>
+    <p class="note">Ordem: das mais fáceis de entrar pras mais exigentes. Informações conferidas em novembro de 2026. As plataformas mudam as regras, então confira no site antes de se cadastrar.</p>`;
+}
+function guiaSec(){
+  return `<section class="sec" id="guiaSec"><div class="sec-head"><h2>Guia de plataformas</h2><span class="meta">${S.plus?PLAT.length+' plataformas':lockIcon+' Plus'}</span></div>
+    ${S.plus?guiaHTML():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${guiaHTML()}</div><div class="lock-over"><button class="btn plus" data-action="go-loja">${lockIcon} Liberar com o Plus</button></div></div>`}</section>`;
 }
 function viewJornadaAvan(){
   const P=S.profile,have=P.have||[],focus=Array.isArray(P.focus)?P.focus:[];
@@ -958,11 +1461,15 @@ function viewCacto(){
     <div class="panel"><label class="note" for="cname">Como ela vai se chamar?</label>
     <input type="text" id="cname" maxlength="16" value="${esc(S.name)}">
     <div class="field-foot"><span></span><button class="btn small" data-action="rename">Salvar nome</button></div></div></section>
+  <section class="sec"><div class="sec-head"><h2>Sons</h2></div>
+    <div class="panel som-row"><span class="note" style="margin:0">Sons fofinhos quando você rega, quando ela volta a sorrir e quando sobe de fase</span>
+    <button class="btn small ${S.som===false?'ghost':''}" data-action="som" aria-pressed="${S.som!==false}">${S.som===false?'Desligado':'Ligado'}</button></div></section>
   <section class="sec"><div class="sec-head"><h2>Como funciona</h2></div>
     <div class="panel"><ul class="rules">
       <li><b>${drop(15)}</b><span>Cada tarefa dá de 1 a 5 gotas. Quanto mais difícil, mais gotas.</span></li>
       <li><b>${drop(15)}</b><span>Cada gota enche 10% da hidratação. A meta é ${dg()} gotas por dia.</span></li>
       <li><b>${drop(15)}</b><span>Sem tarefas, ela perde 25% por dia e fica tristinha, mas nunca morre.</span></li>
+      <li><b>${drop(15)}</b><span>Se passar um dia sem regar, ela acorda murchinha. Uma tarefinha rápida faz ela voltar a sorrir. Domingo é folga.</span></li>
       <li><b>${drop(15)}</b><span>As gotas totais nunca somem. Elas fazem o cacto crescer.</span></li>
     </ul></div></section>
   <section class="sec"><div class="sec-head"><h2>Evolução</h2><span class="meta">${S.drops} gotas</span></div><div class="stage-list">${rows}</div></section>
@@ -1006,13 +1513,32 @@ function plusLock(txt){
 }
 function plusTools(){
   const cnt=[0,1,2].map(i=>S.brands.filter(b=>b.s>=i).length);
-  return `<div class="panel"><h3>Modelos prontos</h3>${MODELS.map((m,i)=>`<div class="model-box"><div class="sec-head"><strong>${m.t}</strong><button class="btn ghost small" data-action="copy" data-id="${i}">Copiar</button></div><p class="model" id="model${i}">${m.x}</p></div>`).join('')}</div>
+  const cand=CANDIDATURA.map((m,i)=>`<div class="model-box"><div class="sec-head"><strong>${i+1}. ${m.t}</strong><button class="btn ghost small" data-action="copy-cand" data-id="${i}">Copiar</button></div>
+    <small class="note">${m.q}</small><p class="model" id="cand${i}" style="white-space:pre-line">${esc(m.x).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>')}</p></div>`).join('');
+  return `<div class="panel"><h3>Mensagens pra se candidatar em campanhas</h3>
+    <p class="note">Com essas 3 mensagens a Nielly foi aprovada em 19 campanhas no Seu Influencer. Troque o que está <mark>[entre colchetes]</mark>, use o nome da marca e da campanha, e sempre mande o link do seu portfólio.</p>${cand}
+    <ul class="lista-cand note"><li>Leia o briefing antes e use as palavras da própria campanha.</li><li>Na mensagem com ideia de vídeo, cite os produtos na ordem em que vão aparecer.</li><li>Só escreva "Emito nota fiscal por CNPJ" se você tiver MEI ou CNPJ. Se tiver, escreva: marcas preferem.</li></ul></div>
+  <div class="panel"><h3>Modelos prontos</h3>${MODELS.map((m,i)=>`<div class="model-box"><div class="sec-head"><strong>${m.t}</strong><button class="btn ghost small" data-action="copy" data-id="${i}">Copiar</button></div><p class="model" id="model${i}">${m.x}</p></div>`).join('')}</div>
   <div class="panel"><h3>Controle de marcas</h3>
     <div class="brand-add"><label class="sr" for="brandIn">Nome da marca</label><input type="text" id="brandIn" maxlength="40" placeholder="Nome da marca"><button class="btn small" data-action="brand-add">Adicionar</button></div>
     <div class="brand-stats"><span><b>${cnt[0]}</b> abordadas</span><span><b>${cnt[1]}</b> responderam</span><span><b>${cnt[2]}</b> fecharam</span></div>
     <div class="list">${S.brands.length?S.brands.map((b,i)=>`<div class="brand-row"><span class="bn">${esc(b.n)}</span><button class="status s${b.s}" data-action="brand-status" data-id="${i}">${STATUS[b.s]}</button><button class="x" data-action="brand-del" data-id="${i}" aria-label="Remover ${esc(b.n)}">×</button></div>`).join(''):'<p class="note">Adicione a primeira marca que você abordou.</p>'}</div>
     <p class="note">Toque no status pra mudar: Abordada, Respondeu, Fechou.</p></div>
   <div class="panel"><h3>Roteiros e ganchos</h3><p class="note">Aparecem na Jornada, junto das ideias de vídeo dos seus nichos.</p></div>`;
+}
+function viewGanchos(){
+  const list=GANCHOS.map((g,i)=>[g,i]).filter(([g])=>gCat==='todos'||g[0]===gCat);
+  const chips=[['todos','Todos ('+GANCHOS.length+')'],...GCAT.map(([k,l])=>[k,l+' ('+GANCHOS.filter(g=>g[0]===k).length+')'])]
+    .map(([k,l])=>`<button class="chip ${gCat===k?'on':''}" data-action="g-cat" data-id="${k}" aria-pressed="${gCat===k}">${l}</button>`).join('');
+  const nome=k=>(GCAT.find(c=>c[0]===k)||['',''])[1];
+  const rows=list.map(([g,i])=>`<div class="g-row"><span class="g-n">${i+1}</span><div class="g-body"><p>${esc(g[1]).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>')}</p>${gCat==='todos'?`<small>${nome(g[0])}</small>`:''}</div>
+    <button class="btn ghost small" data-action="g-copy" data-id="${i}" aria-label="Copiar gancho ${i+1}">Copiar</button></div>`).join('');
+  return `<section class="sec">
+    <button class="btn ghost small" data-action="ganchos-close" style="align-self:flex-start">‹ Voltar pra loja</button>
+    <div class="sec-head"><h2>Pack 100 ganchos</h2><span class="meta">${S.plus?'incluso no Plus':'comprado'}</span></div>
+    <div class="panel"><p class="note" style="margin:0">A primeira frase decide se a pessoa fica. Troque o que está <mark>[entre colchetes]</mark> pelo seu produto, nicho ou tempo, e fale do seu jeito, como se fosse pra uma amiga. O produto entra depois, como resposta.</p></div>
+    <div class="chips g-chips">${chips}</div>
+    <div class="list g-list">${rows}</div></section>`;
 }
 function viewLoja(){
   const perks=PERKS.map(([t,d,soon])=>`<li><b>${check}</b><span><strong>${t}</strong>${soon?'<span class="soon">em breve</span>':''}${d?`<br><small>${d}</small>`:''}</span></li>`).join('');
@@ -1031,7 +1557,7 @@ function viewLoja(){
   const packOf=id=>(PACKS.find(pk=>pk.items!=='all'&&pk.items.includes(id))||{}).t;
   const items=SHOP.filter(it=>!it.ex).map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
     return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<span class="note">Pacote ${packOf(it.id)||''}</span>`}</div>`;}).join('');
-  const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${brl(t.p)}</span></span>${!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
+  const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${t.pack&&S.plus?'Incluso no Plus':brl(t.p)}</span></span>${t.pack?((S.owned[t.id]||S.plus)?'<button class="btn small" data-action="ganchos-open">Abrir</button>':`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`):!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   return `
   <section class="plus-card"><span class="eyebrow">Assinatura</span><h2>Cacto Plus</h2><p>Tudo pra sair do zero e fechar seus primeiros trabalhos.</p><ul class="perks">${perks}</ul>${buy}</section>
@@ -1259,7 +1785,8 @@ function render(){
   if(quiz){nav.hidden=true;view.innerHTML=viewQuiz();return;}
   nav.hidden=false;
   tabsEl.innerHTML=TABS.map(t=>`<button class="tab" data-tab="${t.id}" ${tab===t.id?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${t.i}</svg>${t.l}</button>`).join('');
-  view.innerHTML=tab==='hoje'?viewHoje():tab==='semana'?viewSemana():tab==='jornada'?viewJornada():tab==='dinheiro'?viewDinheiro():tab==='loja'?viewLoja():viewCacto();
+  if(ganchosOpen&&!(S.plus||S.owned['pack-ganchos']))ganchosOpen=false;
+  view.innerHTML=tab==='loja'&&ganchosOpen?viewGanchos():tab==='hoje'?viewHoje():tab==='semana'?viewSemana():tab==='jornada'?viewJornada():tab==='dinheiro'?viewDinheiro():tab==='loja'?viewLoja():viewCacto();
 }
 function bump(){
   const p=document.getElementById('dropPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');
@@ -1286,7 +1813,7 @@ function showEvolve(st){
   o.innerHTML=`<div class="evolve" role="dialog" aria-modal="true" aria-labelledby="evT"><span class="eyebrow">Nova fase</span>
     <h2 id="evT">${esc(S.name)} virou ${STAGES[st].n}!</h2>${cactusSVG(st,'festa',true)}<p>${EVOLVE_MSG[st]}</p>
     <button class="btn" id="evOk">Que lindo!</button></div>`;
-  o.hidden=false;document.getElementById('evOk').focus();
+  o.hidden=false;document.getElementById('evOk').focus();sfx('fase');
 }
 document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='evOk'||e.target.id==='overlay')e.currentTarget.hidden=true;});
 let notifTimer;
@@ -1300,7 +1827,7 @@ function showNotif(){
 document.getElementById('notif').addEventListener('click',e=>{e.currentTarget.hidden=true});
 
 /* ---------- ações ---------- */
-tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;resetArmed=false;render();window.scrollTo(0,0);});
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;resetArmed=false;ganchosOpen=false;render();window.scrollTo(0,0);});
 view.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.k){moneyInput(e.target);return;}if(e.target.id==='bio'){const c=document.getElementById('bioCount');if(c)c.textContent=e.target.value.length+'/150';}});
 view.addEventListener('click',e=>{
   const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
@@ -1359,6 +1886,20 @@ view.addEventListener('click',e=>{
     case 'wear':{const it=SHOP.find(x=>x.id===id);S.equip[it.slot]=id;save();render();break;}
     case 'unwear':delete S.equip[id];save();render();break;
     case 'equip':{const it=SHOP.find(x=>x.id===id);if(S.equip[it.slot]===id)delete S.equip[it.slot];else S.equip[it.slot]=id;save();render();break;}
+    case 'cal-niche':calNiche=id;if(S.calCfg&&S.calCfg.n!==id){S.calCfg.n=id;calMes();S.calSwap.d={};save();}if(calForm)calFormRead();render();break;
+    case 'cal-week':calWeek=+id;render();break;
+    case 'guia-f':guiaF=id;render();break;
+    case 'cal-tg':calFormRead();calForm[id]=!calForm[id];render();break;
+    case 'cal-save':{calFormRead();S.calCfg={p1:calForm.p1.trim().slice(0,30),p2:calForm.p2.trim().slice(0,30),marca:!!calForm.marca,afil:!!calForm.afil,n:calKey()};
+      if(!S.calCfg.p1&&S.calCfg.p2){S.calCfg.p1=S.calCfg.p2;S.calCfg.p2='';}
+      calEdit=false;calForm=null;calMes();S.calSwap.d={};save();render();toast('Seu mês está pronto!');document.getElementById('calSec').scrollIntoView();break;}
+    case 'cal-edit':calEdit=true;calForm=null;render();document.getElementById('calSec').scrollIntoView();break;
+    case 'cal-swap':{calMes();S.calSwap.d[id]=(S.calSwap.d[id]||0)+1;save();render();break;}
+    case 'cal-done':{const d=+id.split('|')[1],it=CAL_T[d-1];if(!it)break;calMes();
+      const wid=it[0]==='v'?'reels':'carrossel',w=weeklyList().find(x=>x.id===wid),n=S.weekly[wid]||0;
+      if(S.calDone.d[id]){delete S.calDone.d[id];if(w&&n>0){S.weekly[wid]=n-1;removeDrops(w.g);}else{save();render();}}
+      else{S.calDone.d[id]=true;if(w&&n<w.target){S.weekly[wid]=n+1;addDrops(w.g,b);toast(it[0]==='v'?'Reels da semana contado!':'Carrossel da semana contado!');}else{save();render();}}
+      break;}
     case 'survey-hide':S.surveyHide=true;save();render();toast('Tudo bem! A pesquisa fica no link cactougc.com.br/pesquisa.html');break;
     case 'c-set':{const [k,v]=id.split(':');S.calc[k]=v;save();render();break;}
     case 'c-tog':if(id==='forte')S.calc.forte=!S.calc.forte;else{const k=id.slice(3);if(S.calc.ex[k])delete S.calc.ex[k];else S.calc.ex[k]=true;}save();render();break;
@@ -1370,7 +1911,17 @@ view.addEventListener('click',e=>{
     case 'buy-pack':{const pk=PACKS.find(x=>x.id===id);if(!pk)break;
       if(window.cactoAuth){window.open(pk.url,'_blank','noopener');payOpened=true;render();break;}
       packItems(pk).forEach(i=>S.owned[i]=true);save();render();toast('Compra simulada: pacote '+pk.t+'. Os itens estão no seu Closet!');break;}
-    case 'buy-tpl':{const t=TEMPLATES.find(x=>x.id===id);if(window.cactoAuth&&t&&t.buy){window.open(t.buy,'_blank','noopener');payOpened=true;render();break;}S.owned[id]=true;save();render();toast('Compra simulada: '+t.t+'. Toque em "Abrir no Canva" e use o modelo: o Canva cria uma cópia só sua.');break;}
+    case 'ganchos-open':ganchosOpen=true;render();window.scrollTo(0,0);break;
+    case 'ganchos-close':ganchosOpen=false;render();window.scrollTo(0,0);break;
+    case 'g-cat':gCat=id;render();break;
+    case 'g-copy':{const g=GANCHOS[+id];if(!g)break;const fail=()=>toast('Não deu pra copiar. Segure o texto pra copiar.');
+      try{navigator.clipboard.writeText(g[1]).then(()=>toast('Gancho copiado'),fail);}catch(err){fail();}break;}
+    case 'buy-tpl':{const t=TEMPLATES.find(x=>x.id===id);
+      if(t&&t.pack&&!window.cactoAuth){S.owned[id]=true;save();render();toast('Compra simulada: Pack 100 ganchos. Toque em "Abrir".');break;}
+      if(window.cactoAuth&&t&&!t.buy){toast('Disponível em breve');break;}
+      if(window.cactoAuth&&t&&t.buy){window.open(t.buy,'_blank','noopener');payOpened=true;render();break;}S.owned[id]=true;save();render();toast('Compra simulada: '+t.t+'. Toque em "Abrir no Canva" e use o modelo: o Canva cria uma cópia só sua.');break;}
+    case 'copy-cand':{const m=CANDIDATURA[+id];if(!m)break;const fail=()=>toast('Não deu pra copiar. Segure o texto pra copiar.');
+      try{navigator.clipboard.writeText(m.x).then(()=>toast('Mensagem copiada'),fail);}catch(err){fail();}break;}
     case 'copy':{
       const txt=MODELS[+id].x;
       const fail=()=>{const p=document.getElementById('model'+id);if(p){const r=document.createRange();r.selectNodeContents(p);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}toast('Texto selecionado. Copie pelo menu.');};
@@ -1379,6 +1930,8 @@ view.addEventListener('click',e=>{
     case 'brand-add':{const inp=document.getElementById('brandIn');const v=inp.value.trim();if(!v){toast('Escreva o nome da marca');inp.focus();break;}S.brands.unshift({n:v.slice(0,40),s:0});save();render();break;}
     case 'brand-status':{const br=S.brands[+id];br.s=(br.s+1)%3;save();render();if(br.s===2)toast('Trabalho fechado! Que orgulho!');break;}
     case 'brand-del':S.brands.splice(+id,1);save();render();break;
+    case 'rescue':if(!S.wilt)break;S.wilt=null;S.missed=false;setTemp('saudade',5000);addDrops(1,b);sfx('sorriso');toast(S.name+' voltou a sorrir!');break;
+    case 'som':S.som=S.som===false;save();render();if(S.som)sfx('sorriso');break;
     case 'demo-drops':addDrops(20,b);break;
     case 'demo-day':S.offset=(S.offset||0)+Number(b.dataset.n);rollover();temp=null;render();showNotif();break;
     case 'reset':

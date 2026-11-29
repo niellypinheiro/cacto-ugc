@@ -161,7 +161,8 @@
     '978571c0-eb1d-11f1-b9be-77acdc14b65e': TODOS,
     'a7feab20-eb1d-11f1-adcf-23a632811098': ['port-minimalista'],
     'b868f060-eb1d-11f1-ac7b-abfe8acf6727': ['port-criativo'],
-    'c905b750-eb1d-11f1-9ff7-2fcc74286a9e': ['port-futuristico']
+    'c905b750-eb1d-11f1-9ff7-2fcc74286a9e': ['port-futuristico'],
+    '9a46fa50-ebef-11f1-a4e9-31b51c224603': ['pack-ganchos']
   };
   async function lerCompras(){
     var r = await sb.from('compras').select('produto').eq('email', String(user.email || '').toLowerCase());
