@@ -323,6 +323,9 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .plat summary::after{content:'›';margin-left:auto;font-size:20px;color:var(--muted);transition:transform .2s}
 .plat[open] summary::after{transform:rotate(90deg)}
 .plat-n{font-weight:800;font-size:15px;margin-right:4px}
+.plat-logo{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;margin-right:4px}
+.plat-logo img{width:24px;height:24px;object-fit:contain}
+.plat-ini{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
 .plat-body{display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:14px;line-height:1.45}
 .plat-body p{margin:0}
 .plat-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:10px}
@@ -1342,6 +1345,15 @@ const PLAT=[
   ['Bfluence','','Intermediário',['Influencer'],'?','Sim','?','Plataforma de campanhas pagas com influenciadoras.','Conseguir campanhas pagas de influência.','Não encontramos detalhes oficiais: leia os termos antes de se cadastrar.'],
   ['Flipnet','','Iniciante',['Afiliada'],'Não','Comissão','Grátis','Plataforma que lojas virtuais usam pra montar seus programas de afiliadas e revendedoras.','Você divulga com seu link ou cupom e ganha comissão por venda. Bom pra quem quer crescer como afiliada.','Escolha lojas do seu nicho: fica mais natural recomendar e vende mais.'],
   ['Upwork','','Avançado',['UGC'],'Não','Sim','Tem custo','Site internacional de freelas, onde marcas do mundo todo contratam UGC, edição e outros serviços.','Pegar trabalhos de fora e ganhar em dólar. Você manda propostas usando "Connects": ganha alguns por mês e compra mais se precisar.','A plataforma fica com cerca de 10% do que você recebe. Comece com propostas pequenas pra ganhar avaliações.']];
+/* logo de cada plataforma: ícone do site oficial (via Google). Sem site confirmado = bolinha com a inicial. */
+const PLOGO={'Squid':'squidit.com.br','Hype App':'vocenohype.com.br','Playnest':'playnest.com.br','CoCreators':'cocreators.com.br','Seu Influencer UGC':'seuinfluencer.com.br','Unfy':'unfy.com.br','Pikko':'pikko.com.br','Noovid':'noovid.com.br','Creatify':'creatify.com.br','Influee':'influee.co','Insense':'insense.pro','Bfluence':'bfluence.com.br','Upwork':'upwork.com'};
+const PCOR=['#E86A92','#8E6BD8','#3D7F4C','#E39B2D','#3A8FD6','#C2577A'];
+function platLogo(n){
+  const cor=PCOR[[...n].reduce((s,c)=>s+c.charCodeAt(0),0)%PCOR.length];
+  const ini=`<span class="plat-ini" style="background:${cor}">${esc(n[0])}</span>`;
+  const d=PLOGO[n];
+  return `<span class="plat-logo">${d?`<img src="https://www.google.com/s2/favicons?domain=${d}&sz=64" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'plat-ini',textContent:'${esc(n[0])}',style:'background:${cor}'}))">`:ini}</span>`;
+}
 let guiaF='todas';
 function guiaHTML(){
   const F=[['todas','Todas'],['UGC','UGC'],['Influencer','Influencer'],['Afiliada','Afiliada'],['gratis','Grátis pra entrar'],['permuta','Tem permuta']];
@@ -1349,7 +1361,7 @@ function guiaHTML(){
   const ordem={Iniciante:0,'Intermediário':1,'Avançado':2};
   const list=PLAT.filter(ok).sort((a,b)=>ordem[a[2]]-ordem[b[2]]);
   const val=v=>v==='?'?'<span class="gv q">Não informado</span>':`<span class="gv ${v==='Sim'||v==='Grátis'||v==='Comissão'?'y':v==='Às vezes'?'m':'n'}">${v}</span>`;
-  const rows=list.map(p=>`<details class="plat"><summary><span class="plat-n">${esc(p[0])}</span><span class="tag tr">${p[2]}</span>${p[3].map(t=>`<span class="tag ${t==='UGC'?'tv':t==='Afiliada'?'tc':'tp'}">${t}</span>`).join('')}</summary>
+  const rows=list.map(p=>`<details class="plat"><summary>${platLogo(p[0])}<span class="plat-n">${esc(p[0])}</span><span class="tag tr">${p[2]}</span>${p[3].map(t=>`<span class="tag ${t==='UGC'?'tv':t==='Afiliada'?'tc':'tp'}">${t}</span>`).join('')}</summary>
     <div class="plat-body"><p>${p[7]}</p>
       <div class="plat-grid"><span>Trabalho pago</span>${val(p[5])}<span>Permuta</span>${val(p[4])}<span>Pra entrar</span>${val(p[6])}</div>
       <p><b>Pra que serve:</b> ${p[8]}</p><p><b>Dica:</b> ${p[9]}</p>
