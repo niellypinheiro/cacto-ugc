@@ -902,9 +902,12 @@ const KIT=[
   {t:'Softbox',d:'Luz suave e uniforme, sem sombra dura',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGBjwXNWAk-BqVld/'},
   {t:'Luz de LED para fotografia',d:'Ilumina fotos e vídeos de produto',store:'TikTok Shop',url:'https://vt.tiktok.com/ZS9PGBDn5HGBk-6hASA/'}];
 const MODELS=[
-  {t:'Abordagem por DM',x:'Oi, [marca]! Sou a [seu nome], criadora UGC de [nicho]. Amo o [produto] e tenho uma ideia de vídeo que mostra [benefício] de um jeito real. Posso te mandar meu portfólio?'},
-  {t:'E-mail de follow-up',x:'Oi, [nome]! Passando pra saber se você viu minha mensagem sobre conteúdo UGC pra [marca]. Separei 2 ideias de vídeo pro [produto]. Quer que eu envie?'},
-  {t:'Bio pronta',x:'Criadora UGC de [nicho 1] e [nicho 2] | Vídeos que fazem você querer comprar | Parcerias: [e-mail]'}];
+  {t:'Abordagem por DM do Instagram',x:'Oiê! Sou [seu nome], criadora de conteúdo UGC. Já trabalhei com mais de [número] marcas de vários segmentos e nichos.\n\nGostaria de enviar uma proposta para a marca. Poderia me passar o contato do marketing?',
+    dica:'Curta de propósito: na DM, o objetivo é só conseguir o contato de quem decide. Se você ainda está começando, troque a segunda frase por "Crio vídeos de [nicho] que mostram o produto na rotina real".'},
+  {t:'E-mail de follow-up',x:'Oieee, tudo bem?\n\nPassando rapidinho pra saber se vocês conseguiram dar uma olhadinha no último e-mail e se a ideia faz sentido pra vocês.\n\nSe for melhor, fico à disposição para conversarmos e entender o momento do lado de vocês! Tenho certeza de que a parceria vai ser incrível.\n\nVocês teriam um segundo meio de contato? Se preferir, pode me chamar no [seu WhatsApp].\n\nObrigada, fico aguardando\n[seu nome]',
+    dica:'Mande de 3 a 5 dias depois do primeiro e-mail, respondendo na mesma conversa.'},
+  {t:'Bio do Instagram',x:'Nome: [Seu nome] | UGC Creator\n\n[Frase de ação: como você ajuda quem te segue]\n[Nicho 1] | [Nicho 2] | [Nicho 3]\n📍 [Cidade/UF]\n🔗 [Seu link: portfólio, cupons e contato]',
+    dica:'O nome (a letra mais larga do perfil) também aparece na busca, por isso vale colocar "UGC Creator" nele. Exemplo:\nNielly Pinheiro | UGC Creator\nA amiga que te ajuda a se sentir bonita e produtiva, mesmo na rotina caótica\nBeleza | Autocuidado | Rotina\n📍 Cascavel/PR'}];
 /* Mensagens de candidatura em campanhas (modelos da Nielly, aprovados em 19 campanhas no Seu Influencer) */
 const CANDIDATURA=[
   {t:'Apresentação rápida',q:'Quando a campanha pede uma mensagem curta ou você está começando a se candidatar.',
@@ -1531,7 +1534,7 @@ function plusTools(){
   return `<div class="panel"><h3>Mensagens pra se candidatar em campanhas</h3>
     <p class="note">Com essas 3 mensagens a Nielly foi aprovada em 19 campanhas no Seu Influencer. Troque o que está <mark>[entre colchetes]</mark>, use o nome da marca e da campanha, e sempre mande o link do seu portfólio.</p>${cand}
     <ul class="lista-cand note"><li>Leia o briefing antes e use as palavras da própria campanha.</li><li>Na mensagem com ideia de vídeo, cite os produtos na ordem em que vão aparecer.</li><li>Só escreva "Emito nota fiscal por CNPJ" se você tiver MEI ou CNPJ. Se tiver, escreva: marcas preferem.</li></ul></div>
-  <div class="panel"><h3>Modelos prontos</h3>${MODELS.map((m,i)=>`<div class="model-box"><div class="sec-head"><strong>${m.t}</strong><button class="btn ghost small" data-action="copy" data-id="${i}">Copiar</button></div><p class="model" id="model${i}">${m.x}</p></div>`).join('')}</div>
+  <div class="panel"><h3>Modelos prontos</h3>${MODELS.map((m,i)=>`<div class="model-box"><div class="sec-head"><strong>${m.t}</strong><button class="btn ghost small" data-action="copy" data-id="${i}">Copiar</button></div><p class="model" id="model${i}" style="white-space:pre-line">${esc(m.x).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>')}</p>${m.dica?`<small class="note" style="white-space:pre-line">💡 ${esc(m.dica)}</small>`:''}</div>`).join('')}</div>
   <div class="panel"><h3>Controle de marcas</h3>
     <div class="brand-add"><label class="sr" for="brandIn">Nome da marca</label><input type="text" id="brandIn" maxlength="40" placeholder="Nome da marca"><button class="btn small" data-action="brand-add">Adicionar</button></div>
     <div class="brand-stats"><span><b>${cnt[0]}</b> abordadas</span><span><b>${cnt[1]}</b> responderam</span><span><b>${cnt[2]}</b> fecharam</span></div>
