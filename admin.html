@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · Cacto UGC</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EEF4EC">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Painel da dona do Cacto: só totais (nunca dados de uma pessoa). Os números vêm da função cacto_admin_stats no Supabase. */
+:root{--bg:#EEF4EC;--card:#fff;--line:#D4E0D1;--ink:#1D2921;--muted:#5D6D61;--verde:#3D7F4C;--cacto:#5DAA6B;--rosa:#EC8399;--lilas:#8E6BD8;--agua:#1F8FE0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(980px,100% - 32px);margin:0 auto;padding:28px 0 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{margin:0;font:600 28px Fredoka,sans-serif;color:var(--verde);display:flex;align-items:center;gap:10px}
+h1 img{width:42px;height:42px}
+h2{margin:30px 0 12px;font:800 13px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta{color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:999px;background:var(--verde);color:#fff;font:800 15px Nunito,sans-serif;padding:12px 22px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--verde);border:2px solid var(--line);padding:9px 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.tile small{display:block;font-weight:800;font-size:13px;color:var(--muted)}
+.tile strong{display:block;font:600 40px/1.1 Fredoka,sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.tile.verde strong{color:var(--verde)}.tile.rosa strong{color:var(--rosa)}.tile.lilas strong{color:var(--lilas)}.tile.agua strong{color:var(--agua)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;width:70px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.note{color:var(--muted);font-size:13px;margin:10px 2px 0}
+/* login */
+.login{max-width:380px;margin:8vh auto 0;background:var(--card);border-radius:28px;padding:28px 22px;box-shadow:0 10px 30px rgba(30,60,40,.13);text-align:center}
+.login h1{justify-content:center;margin-bottom:6px}
+.login p{color:var(--muted);margin:0 0 16px}
+.login label{display:block;text-align:left;font-weight:800;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.login input{width:100%;border:2px solid var(--line);background:#F7FAF6;border-radius:16px;padding:13px 15px;font:600 16px Nunito,sans-serif}
+.login .btn{width:100%;margin-top:18px}
+.erro{color:#C2414B;font-weight:700;min-height:20px;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login" class="login" hidden>
+    <h1><img src="icon.svg" alt="">Admin do Cacto</h1>
+    <p>Entre com a sua conta do Cacto.</p>
+    <form id="fLogin">
+      <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+      <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="erro" id="erroLogin" role="status"></p>
+    </form>
+  </section>
+
+  <main id="painel" hidden>
+    <header>
+      <h1><img src="icon.svg" alt="">Admin do Cacto</h1>
+      <div><span class="meta" id="atualizado"></span> <button class="btn ghost" id="recarregar">Atualizar</button> <button class="btn ghost" id="sair">Sair</button></div>
+    </header>
+
+    <h2>Pessoas</h2>
+    <div class="grid">
+      <div class="tile verde"><small>Contas criadas</small><strong id="contas">–</strong><span id="contasNovas"></span></div>
+      <div class="tile agua"><small>Usaram hoje</small><strong id="ativasHoje">–</strong><span id="ativasHojePct"></span></div>
+      <div class="tile agua"><small>Usaram nos últimos 7 dias</small><strong id="ativas7">–</strong><span id="ativas30"></span></div>
+      <div class="tile rosa"><small>Instalaram no celular</small><strong id="instaladas">–</strong><span id="instPct"></span></div>
+    </div>
+
+    <h2>Dinheiro</h2>
+    <div class="grid">
+      <div class="tile lilas"><small>Assinantes Plus</small><strong id="plus">–</strong><span id="plusDet"></span></div>
+      <div class="tile lilas"><small>Compras avulsas</small><strong id="compras">–</strong><span>pacotes, portfólios, ganchos e calculadora</span></div>
+      <div class="tile verde"><small>Respostas da pesquisa</small><strong id="pesquisa">–</strong><span>cactougc.com.br/pesquisa.html</span></div>
+    </div>
+
+    <div class="two">
+      <div><h2>Contas novas por dia</h2><div class="card"><table id="tDias"></table></div></div>
+      <div>
+        <h2>Compras por produto</h2><div class="card"><table id="tCompras"></table></div>
+        <h2>Nível das criadoras</h2><div class="card"><table id="tNiveis"></table></div>
+      </div>
+    </div>
+    <p class="note">"Usaram" conta quem abriu o app e mexeu em alguma coisa. "Instalaram no celular" conta quem abriu o Cacto pelo ícone da tela inicial (a contagem começou em 01/12/2026).</p>
+  </main>
+  <p class="erro" id="erroGeral" role="status"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var sb = window.supabase.createClient('https://qpbqiclywkrxaxpejzxg.supabase.co', 'sb_publishable_K6QLauTD179fkW-j80lXYg_HlDbQ4Ex',
+    { auth: { persistSession: true, autoRefreshToken: true } });
+  var PRODUTOS = {
+    '2e346280-eb1d-11f1-b9be-77acdc14b65e':'Pacote Vasinhos','53c081a0-eb1d-11f1-9d6b-bf5e0402ae38':'Pacote Óculos',
+    '64795c10-eb1d-11f1-adcf-23a632811098':'Pacote Cabecinha','75269dc0-eb1d-11f1-9b79-35763e1ad7d2':'Pacote Creator',
+    '851d87c0-eb1d-11f1-adcf-23a632811098':'Pacote Chique','978571c0-eb1d-11f1-b9be-77acdc14b65e':'Closet completo',
+    'a7feab20-eb1d-11f1-adcf-23a632811098':'Portfólio Minimalista','b868f060-eb1d-11f1-ac7b-abfe8acf6727':'Portfólio Criativo',
+    'c905b750-eb1d-11f1-9ff7-2fcc74286a9e':'Portfólio Futurístico','9a46fa50-ebef-11f1-a4e9-31b51c224603':'Pack 100 ganchos',
+    '4ba788d0-edaa-11f1-aec7-af54f1d2576b':'Calculadora Quanto cobrar','973a8a70-edac-11f1-aec7-af54f1d2576b':'Pacote Som'
+  };
+  var NIVEIS = { ini:'Iniciante', cres:'Em crescimento', avan:'Avançada', sem:'Ainda no questionário' };
+  var $ = function(id){ return document.getElementById(id); };
+  var n = function(v){ return Number(v || 0).toLocaleString('pt-BR'); };
+  var pct = function(a, b){ return b ? Math.round(a / b * 100) + '%' : '0%'; };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function linhas(pares){ return pares.length ? pares.map(function(p){ return '<tr><td>' + esc(p[0]) + '</td><td class="n">' + n(p[1]) + '</td></tr>'; }).join('') : '<tr><td>Nada ainda</td><td class="n">0</td></tr>'; }
+
+  async function carregar(){
+    $('erroGeral').textContent = '';
+    var r = await sb.rpc('cacto_admin_stats');
+    if (r.error){
+      $('painel').hidden = true;
+      $('erroGeral').textContent = /permiss/i.test(r.error.message) ? 'Essa conta não tem acesso ao admin.' : 'Não consegui carregar os números: ' + r.error.message;
+      return;
+    }
+    var d = r.data; $('painel').hidden = false; $('login').hidden = true;
+    $('contas').textContent = n(d.contas);
+    $('contasNovas').textContent = '+' + n(d.contas_hoje) + ' hoje · +' + n(d.contas_7d) + ' em 7 dias · +' + n(d.contas_30d) + ' em 30 dias';
+    $('ativasHoje').textContent = n(d.ativas_hoje); $('ativasHojePct').textContent = pct(d.ativas_hoje, d.contas) + ' das contas';
+    $('ativas7').textContent = n(d.ativas_7d); $('ativas30').textContent = n(d.ativas_30d) + ' nos últimos 30 dias';
+    $('instaladas').textContent = n(d.instaladas); $('instPct').textContent = pct(d.instaladas, d.contas) + ' das contas';
+    $('plus').textContent = n(d.plus); $('plusDet').textContent = n(d.plus_mes) + ' mensal · ' + n(d.plus_ano) + ' anual';
+    $('compras').textContent = n(d.compras); $('pesquisa').textContent = n(d.pesquisa);
+    $('tDias').innerHTML = linhas((d.novas_por_dia || []).slice().reverse().map(function(x){
+      var p = String(x.dia).split('-'); return [p[2] + '/' + p[1], x.n]; }));
+    $('tCompras').innerHTML = linhas(Object.keys(d.compras_produto || {}).map(function(k){ return [PRODUTOS[k] || k, d.compras_produto[k]]; })
+      .sort(function(a, b){ return b[1] - a[1]; }));
+    $('tNiveis').innerHTML = linhas(Object.keys(d.niveis || {}).map(function(k){ return [NIVEIS[k] || k, d.niveis[k]]; })
+      .sort(function(a, b){ return b[1] - a[1]; }));
+    $('atualizado').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  $('fLogin').addEventListener('submit', async function(e){
+    e.preventDefault(); $('erroLogin').textContent = '';
+    var r = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    if (r.error){ $('erroLogin').textContent = 'E-mail ou senha não conferem.'; return; }
+    carregar();
+  });
+  $('recarregar').addEventListener('click', carregar);
+  $('sair').addEventListener('click', async function(){ await sb.auth.signOut(); location.reload(); });
+
+  sb.auth.getSession().then(function(s){ if (s.data.session) carregar(); else $('login').hidden = false; });
+})();
+</script>
+</body>
+</html>

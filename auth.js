@@ -151,7 +151,7 @@
     return r.error ? undefined : (r.data || null);
   }
   /* compras avulsas: id do produto na Kiwify -> itens que ele libera no app */
-  var TODOS = ['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche','vaso-ouro','oculos-rosa','oculos-azul','oculos-preto','laco','chapeu','bone','tiara','bigode','fone','celular','ringlight','estudio'];
+  var TODOS = ['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche','vaso-ouro','oculos-rosa','oculos-azul','oculos-preto','laco','chapeu','bone','tiara','bigode','fone','celular','ringlight','estudio','fone-pelinho','fone-preto','fone-prata','fone-gatinho','microfone'];
   var PRODUTOS = {
     '2e346280-eb1d-11f1-b9be-77acdc14b65e': ['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche'],
     '53c081a0-eb1d-11f1-9d6b-bf5e0402ae38': ['oculos-rosa','oculos-azul','oculos-preto'],
@@ -162,7 +162,8 @@
     'a7feab20-eb1d-11f1-adcf-23a632811098': ['port-minimalista'],
     'b868f060-eb1d-11f1-ac7b-abfe8acf6727': ['port-criativo'],
     'c905b750-eb1d-11f1-9ff7-2fcc74286a9e': ['port-futuristico'],
-    '9a46fa50-ebef-11f1-a4e9-31b51c224603': ['pack-ganchos']
+    '9a46fa50-ebef-11f1-a4e9-31b51c224603': ['pack-ganchos'],
+    '973a8a70-edac-11f1-aec7-af54f1d2576b': ['fone-pelinho','fone-preto','fone-prata','fone-gatinho','microfone']
   };
   /* calculadora avulsa: vale 1 ano a partir da compra (criado_em). Coloque aqui o id do produto na Kiwify. */
   var CALC_PRODUTO = '4ba788d0-edaa-11f1-aec7-af54f1d2576b';

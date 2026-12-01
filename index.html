@@ -333,6 +333,8 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .gv{justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
 .gv.y{background:#DDF3E2;color:#2E7A44}.gv.n{background:#F3E1E1;color:#A33}.gv.m{background:var(--sun-soft);color:var(--ink)}.gv.q{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 .cal-day{line-height:1.05;text-align:center;font-size:11px;height:44px}
+.install-card{border:2px dashed var(--cactus);background:linear-gradient(135deg,#F3FAF2,var(--surface))}
+.install-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .link-btn{align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--water);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 #calSec input[type=text]{width:100%;margin:4px 0 10px}
 
@@ -762,6 +764,11 @@ const SHOP=[
   {id:'tiara',t:'Tiara de florzinha',s:'Tiara',slot:'head',p:2.9,c:'#FFC24A'},
   {id:'bigode',t:'Bigode',s:'Bigode',slot:'mouth',p:2.9,c:'#4A3328'},
   {id:'fone',t:'Fone de ouvido',s:'Fone',slot:'ears',p:4.9,c:'#8E6BD8'},
+  {id:'fone-pelinho',t:'Fone de pelinho rosa',s:'Pelinho rosa',slot:'ears',p:4.9,c:'#FFB3CB'},
+  {id:'fone-preto',t:'Fone preto',s:'Preto',slot:'ears',p:4.9,c:'#2B2B2B'},
+  {id:'fone-prata',t:'Fone prata',s:'Prata',slot:'ears',p:4.9,c:'#C9CED6'},
+  {id:'fone-gatinho',t:'Fone de gatinho',s:'Gatinho',slot:'ears',p:4.9,c:'#FF9FB2'},
+  {id:'microfone',t:'Microfone',s:'Microfone',slot:'mic',p:4.9,c:'#5B5F6B'},
   {id:'celular',t:'Celular gravando',s:'Celular',slot:'hand',p:4.9,c:'#2B2B2B'},
   {id:'ringlight',t:'Mini ring light',s:'Ring light',slot:'side',p:5.9,c:'#FFE7A3'},
   {id:'estudio',t:'Cenário estúdio',s:'Estúdio',slot:'bg',p:7.9,c:'#FCE9F0'},
@@ -774,13 +781,14 @@ const PACKS=[
   {id:'pk-oculos',t:'Óculos',d:'Coração rosa, coração azul e redondo',p:5.9,items:['oculos-rosa','oculos-azul','oculos-preto'],url:'https://pay.kiwify.com.br/IunI95g'},
   {id:'pk-cabecinha',t:'Cabecinha',d:'Lacinho, chapéu, boné e tiara',p:6.9,items:['laco','chapeu','bone','tiara'],url:'https://pay.kiwify.com.br/1mLVbx1'},
   {id:'pk-creator',t:'Creator',d:'Fone, celular, ring light e estúdio',p:9.9,items:['fone','celular','ringlight','estudio'],url:'https://pay.kiwify.com.br/17eMxFQ'},
+  {id:'pk-som',t:'Som',d:'Fones de pelinho, preto, prata, gatinho e microfone',p:7.9,items:['fone-pelinho','fone-preto','fone-prata','fone-gatinho','microfone'],url:'https://pay.kiwify.com.br/KS4JKU1'},
   {id:'pk-chique',t:'Chique',d:'Vaso dourado e bigode',p:7.9,items:['vaso-ouro','bigode'],url:'https://pay.kiwify.com.br/ySmTFEx'},
-  {id:'pk-closet',t:'Closet completo',d:'Todos os 17 itens de uma vez',p:19.9,items:'all',url:'https://pay.kiwify.com.br/MFFNt7k',best:true}];
+  {id:'pk-closet',t:'Closet completo',d:'Todos os 22 itens de uma vez',p:19.9,items:'all',url:'https://pay.kiwify.com.br/MFFNt7k',best:true}];
 const packItems=pk=>pk.items==='all'?SHOP.filter(i=>!i.ex).map(i=>i.id):pk.items;
 /* checkout do Cacto Plus na Kiwify (no site de verdade; no protótipo a assinatura é simulada) */
 const CHECKOUT={mes:'https://pay.kiwify.com.br/dsLNayT',ano:'https://pay.kiwify.com.br/SaD3hfz'}; /* planos de dez/2026: R$ 19,90 e R$ 127 (os antigos ByvyYOd e kFaheuX seguem só pra quem já assina) */
 let payOpened=false;
-const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
+const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'mic',t:'Microfone'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
 const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
 /* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
 const TEMPLATES=[
@@ -933,7 +941,7 @@ const hojeReal=()=>dkey(new Date());
 function calcPago(){return !!S.owned['calculadora']&&(!S.calcAte||hojeReal()<=S.calcAte);}
 function calcAcesso(){return S.plus||calcPago()||S.calcTeste===hojeReal();}
 const dataBR=k=>k?k.split('-').reverse().join('/'):'';
-function simDef(){return {meta:3000,fixo:100,ugc:{on:true,p:null,c:null,w:60},publi:{on:false,p:150,w:20},afil:{on:false,p:8,w:20}};}
+function simDef(){return {meta:3000,fixo:100,ugc:{on:true,p:null,c:null,w:60},publi:{on:false,p:350,w:20},afil:{on:false,p:8,w:20}};}
 
 /* ---------- datas ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -1078,6 +1086,13 @@ function faceSVG(m,ex,glasses,mustache){
   }
   return s;
 }
+/* fones: cor do arco e das conchinhas; pelo = conchinhas fofas, gato = orelhinhas */
+const FONES={
+  'fone':{arco:'#3B4A63',concha:'#8E6BD8'},
+  'fone-pelinho':{arco:'#FF9FB2',concha:'#FFB3CB',pelo:true},
+  'fone-preto':{arco:'#1E1E22',concha:'#2B2B2B',brilho:'#6B6F7A'},
+  'fone-prata':{arco:'#AEB4BE',concha:'#D3D8DF',brilho:'#fff'},
+  'fone-gatinho':{arco:'#FFB3CB',concha:'#FF8FAE',gato:true}};
 function cactusSVG(st,m,anim,eq){
   eq=eq||S.equip||{};
   const cx=100,base=164,wilt=(m==='triste'||m==='dormindo'||m==='murcha'),body=wilt?'var(--cactus-wilt)':'var(--cactus)';
@@ -1122,15 +1137,40 @@ function cactusSVG(st,m,anim,eq){
     const hw=st===0?36:w, hy=st===0?base-24:top+10;
     plant+=`<path d="M${(cx-hw*.46).toFixed(1)} ${hy+4} Q${cx} ${hy-17} ${(cx+hw*.46).toFixed(1)} ${hy+4}" stroke="#FFC24A" stroke-width="4" fill="none" stroke-linecap="round"/>`+flower(cx,hy-6,3.4,'var(--petal)');
   }
-  if(eq.ears==='fone'){
-    const e2=w/2+2;
-    plant+=`<path d="M${cx-e2} ${fy} Q${cx-e2} ${top-12} ${cx} ${top-12} Q${cx+e2} ${top-12} ${cx+e2} ${fy}" stroke="#3B4A63" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="${cx-e2-6}" y="${fy-9}" width="11" height="19" rx="5" fill="#8E6BD8"/><rect x="${cx+e2-5}" y="${fy-9}" width="11" height="19" rx="5" fill="#8E6BD8"/>`;
+  const FN=FONES[eq.ears];
+  if(FN){
+    const e2=w/2+2,by=top-12;
+    let f='';
+    if(FN.gato){ /* orelhinhas de gatinho em cima do arco */
+      [-1,1].forEach(sd=>{const ex2=cx+sd*e2*.52,ey=by+e2*.1;
+        f+=`<path d="M${ex2-8} ${ey+3} L${ex2+sd*2} ${ey-15} L${ex2+8} ${ey+3}Z" fill="${FN.arco}" stroke="${FN.arco}" stroke-width="3" stroke-linejoin="round"/><path d="M${ex2-4} ${ey+1} L${ex2+sd*1.5} ${ey-8} L${ex2+4} ${ey+1}Z" fill="#FFE3EA"/>`;});
+    }
+    f+=`<path d="M${cx-e2} ${fy} Q${cx-e2} ${by} ${cx} ${by} Q${cx+e2} ${by} ${cx+e2} ${fy}" stroke="${FN.arco}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    if(FN.pelo){ /* arco de pelinho: bolinhas ao longo da curva */
+      [-1,1].forEach(sd=>{for(let t=.08;t<1;t+=.14){const u=1-t,x=u*u*(cx+sd*e2)+2*u*t*(cx+sd*e2)+t*t*cx,y=u*u*fy+2*u*t*by+t*t*by;
+        f+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${FN.arco}"/>`;}});
+    }
+    [cx-e2-.5,cx+e2+.5].forEach(x=>{
+      if(FN.pelo){ /* pelinho: bolinhas fofas em volta da conchinha */
+        for(let k=0;k<10;k++){const a=k/10*Math.PI*2;f+=`<circle cx="${(x+6.5*Math.cos(a)).toFixed(1)}" cy="${(fy+10*Math.sin(a)).toFixed(1)}" r="4.2" fill="${FN.concha}"/>`;}
+        f+=`<ellipse cx="${x}" cy="${fy}" rx="6" ry="9" fill="#FFD3E0"/>`;
+      }else{
+        f+=`<rect x="${x-5.5}" y="${fy-9}" width="11" height="19" rx="5" fill="${FN.concha}"/>`;
+        if(FN.brilho)f+=`<rect x="${x-3}" y="${fy-6}" width="2.2" height="9" rx="1.1" fill="${FN.brilho}" opacity=".9"/>`;
+      }});
+    plant+=f;
   }
   if(eq.hand==='celular'){
     let px,py;
     if(st>=3){const y=top+h*.5,ah=m==='festa'?34:26;px=cx+w/2+7.5;py=wilt?y+24:y-ah-20;}
     else{px=cx+w/2-2;py=base-36;}
     plant+=`<g transform="rotate(${wilt?18:-10} ${px+7} ${py+12})"><rect x="${px}" y="${py}" width="14" height="24" rx="3.5" fill="#2B2B2B"/><rect x="${px+2}" y="${py+3}" width="10" height="16" rx="1.5" fill="#A7D8F8"/><circle cx="${px+7}" cy="${py+11}" r="2.6" fill="#F2545B"/></g>`;
+  }
+  if(eq.mic==='microfone'){ /* na mãozinha esquerda (o celular fica na direita) */
+    let mx,my;
+    if(st>=3){const y=top+h*.5,ah=m==='festa'?34:26;mx=cx-w/2-14.5;my=wilt?y+34:y-ah-2;}
+    else{mx=cx-w/2-6;my=base-30;}
+    plant+=`<g transform="translate(${mx} ${my}) rotate(${wilt?165:-12})"><rect x="-3.2" y="-4" width="6.4" height="20" rx="3.2" fill="#3A3D45"/><rect x="-4" y="-5" width="8" height="3.4" rx="1.5" fill="var(--petal)"/><circle cx="0" cy="-12" r="8" fill="#8A8F9B"/><path d="M-6 -14 H6 M-7 -10 H7 M-3 -18.5 V-5.5 M3 -18.5 V-5.5" stroke="#C9CED6" stroke-width="1.1" stroke-linecap="round"/><circle cx="-3" cy="-15" r="1.8" fill="#fff" opacity=".7"/></g>`;
   }
   if(eq.head==='laco'){
     const bx=st===0?cx+13:st===5?cx+w/2-3:cx+w*.3, by=st===0?base-27:st===5?top+w/2+8:top+Math.max(7,w*.14);
@@ -1191,7 +1231,7 @@ function viewHoje(){
       <div><div class="meter-top"><span>Crescimento</span><span>${growTxt}</span></div>
         <div class="track"><div class="fill grow" style="width:${growPct}%"></div></div></div>
     </div>
-  </section>${rescueCard()}
+  </section>${rescueCard()}${installCard()}
   <section class="msg-card"><span class="eyebrow">Mensagem do dia</span><p>${msgToday()}</p></section>
   <section class="sec">
     <div class="sec-head"><h2>Tarefas de hoje</h2><span class="meta">${Math.min(S.todayDrops,dg())}/${dg()} da meta</span></div>
@@ -1199,6 +1239,26 @@ function viewHoje(){
     <div class="goal" aria-label="Meta diária: ${S.todayDrops} de ${dg()} gotas">${goal}</div>
     <div class="list">${dailyList().map(t=>taskRow(t,S.daily[t.id],'daily')).join('')}</div>
   </section>${surveyCard()}`;
+}
+/* ---------- "Coloque o Cacto na tela do seu celular" (só no navegador do celular) ---------- */
+let installEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='hoje')render();});
+window.addEventListener('appinstalled',()=>{S.instalado=S.instalado||dkey(new Date());save();if(tab==='hoje')render();});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isMobile=()=>isIOS()||/android|mobile/i.test(navigator.userAgent);
+const shareIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function installCard(){
+  if(isStandalone()||!isMobile())return '';
+  if(S.instalFechado&&daysBetween(S.instalFechado,dkey(new Date()))<7)return '';
+  const passos=isIOS()
+    ?[`No Safari, toque no botão <b>Compartilhar</b> ${shareIcon} na barra de baixo`,'Role a lista e toque em <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b>. Pronto, a Cactilda vira um app no seu celular!']
+    :['Toque nos <b>3 pontinhos ⋮</b> no canto de cima do navegador','Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>','Confirme. Pronto, a Cactilda vira um app no seu celular!'];
+  return `<section class="panel install-card"><span class="eyebrow">📲 Dica rapidinha</span>
+    <h3>Coloque o Cacto na tela do seu celular</h3>
+    <p class="note" style="margin:0">Assim você abre com um toque, como um app, e não esquece de regar a ${esc(S.name)}.</p>
+    ${installEvt&&!isIOS()?`<button class="btn" data-action="install">Instalar agora</button>`:`<ol class="install-steps">${passos.map(p=>`<li>${p}</li>`).join('')}</ol>`}
+    <button class="link-btn" data-action="install-close">Agora não</button></section>`;
 }
 function rescueCard(){
   if(!S.wilt)return '';
@@ -1658,8 +1718,12 @@ function calcOut(){
   const expP=(EXP.find(x=>x[0]===c.exp)||EXP[0])[2]+(c.forte?.15:0);
   const usoP=(USO.find(x=>x[0]===c.uso)||USO[0])[2],exP=EXTRAS.filter(x=>c.ex[x[0]]).reduce((s,x)=>s+x[2],0);
   const valor=trab*(1+expP)*(1+usoP+exP);
-  return {horas,tempo,eqTot,eqVid,transp,direto,trab,expP,usoP,exP,
-    min:up5(trab+direto),justo:up5(valor+direto),premium:up5(valor*1.35+direto)};
+  /* piso do mercado: ninguém cobra menos de R$ 150 por vídeo; com 6 meses ou mais, R$ 250 (mínimo de plataformas como a Seu Influencer) */
+  const piso=c.exp==='0'?150:250;
+  const min0=up5(trab+direto),justo0=up5(valor+direto);
+  const min=Math.max(min0,piso),justo=Math.max(justo0,piso),premium=Math.max(up5(valor*1.35+direto),up5(justo*1.35));
+  return {horas,tempo,eqTot,eqVid,transp,direto,trab,expP,usoP,exP,piso,
+    pisoMin:min0<piso,pisoJusto:justo0<piso,min,justo,premium};
 }
 function mf(k,label,val,o={}){
   return `<label class="mf"><span>${label}</span><span class="mf-in">${o.pre?`<i>${o.pre}</i>`:''}<input type="number" inputmode="decimal" min="0" step="${o.step||'any'}" data-k="${k}" value="${val===null||val===undefined?'':val}" ${o.ph!==undefined?`placeholder="${o.ph}" data-auto="${k}"`:''} aria-label="${label}">${o.suf?`<i>${o.suf}</i>`:''}</span></label>`;
@@ -1670,7 +1734,7 @@ function calcResHTML(){
   const shown=Math.round(r.tempo)+Math.round(r.eqVid)+Math.round(num(c.edPago))+Math.round(num(c.compra))+Math.round(r.transp);
   const bonus=r.justo-shown,temBonus=r.expP+r.usoP+r.exP>0;
   return `<div class="money-res">
-      <div class="mr"><small>Mínimo</small><strong>${brl0(r.min)}</strong><span>só cobre os custos</span></div>
+      <div class="mr"><small>Mínimo</small><strong>${brl0(r.min)}</strong><span>${r.pisoMin?'piso do mercado':'só cobre os custos'}</span></div>
       <div class="mr main"><small>Justo</small><strong>${brl0(r.justo)}</strong><span>seu preço</span></div>
       <div class="mr"><small>Premium</small><strong>${brl0(r.premium)}</strong><span>marcas grandes</span></div></div>
     <ul class="breakdown">
@@ -1679,8 +1743,9 @@ function calcResHTML(){
       ${num(c.edPago)?row('Edição paga',num(c.edPago)):''}
       ${num(c.compra)?row('Compras pro vídeo',num(c.compra)):''}
       ${r.transp?row('Transporte e local',r.transp):''}
-      ${bonus>0?row(temBonus?'Experiência, direitos e extras':'Arredondamento',bonus):''}
+      ${bonus>0?row(r.pisoJusto?'Ajuste pro piso do mercado':temBonus?'Experiência, direitos e extras':'Arredondamento',bonus):''}
       <li class="tot"><span>Valor justo</span><b>${brl0(r.justo)}</b></li></ul>
+    ${r.pisoJusto?`<p class="note"><b>Não cobre menos de ${brl0(r.piso)} por vídeo.</b> ${c.exp==='0'?'Mesmo começando, R$ 150 é o piso. Com 6 meses de UGC, o piso sobe pra R$ 250, o mínimo de plataformas como a Seu Influencer.':'Com 6 meses ou mais de UGC, R$ 250 é o mínimo, o mesmo de plataformas como a Seu Influencer.'}</p>`:''}
     <p class="note">Abaixo do mínimo você paga pra trabalhar. Use o premium pra marcas grandes, pedidos com muitas cenas ou prazo apertado.</p>`;
 }
 function simOut(){
@@ -1936,6 +2001,8 @@ view.addEventListener('click',e=>{
     case 'c-eq':S.calc.eq[+id].on=!S.calc.eq[+id].on;save();render();break;
     case 'calc-copy':if(!calcAcesso()){render();toast('A calculadora é do Plus');break;}copyText(orcamentoTxt());break;
     case 'calc-teste':if(!S.calcTeste){S.calcTeste=hojeReal();save();render();sfx('sorriso');toast('Teste liberado até o fim de hoje');}break;
+    case 'install':if(installEvt){installEvt.prompt();installEvt.userChoice.then(r=>{if(r.outcome==='accepted'){S.instalado=S.instalado||dkey(new Date());save();}installEvt=null;render();});}break;
+    case 'install-close':S.instalFechado=dkey(new Date());save();render();break;
     case 'go-dinheiro':tab='dinheiro';render();window.scrollTo(0,0);break;
     case 'calc-reset':S.calc=calcDef();save();render();toast('Calculadora zerada');break;
     case 's-tog':S.sim[id].on=!S.sim[id].on;save();render();break;
@@ -1977,6 +2044,8 @@ view.addEventListener('click',e=>{
 });
 
 if(!S.profile)quiz={step:0,ans:{}};
+/* abriu pelo ícone na tela do celular: marca como instalado (o admin conta isso) */
+if(isStandalone()&&!S.instalado){S.instalado=dkey(new Date());save();}
 /* voltou da Kiwify depois de pagar: confere sozinho se o Plus já foi liberado */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&payOpened&&window.cactoAuth&&window.cactoAuth.atualizarPlano)window.cactoAuth.atualizarPlano();});
 document.getElementById('brandLogo').innerHTML=cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
