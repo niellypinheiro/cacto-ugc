@@ -164,9 +164,22 @@
     'c905b750-eb1d-11f1-9ff7-2fcc74286a9e': ['port-futuristico'],
     '9a46fa50-ebef-11f1-a4e9-31b51c224603': ['pack-ganchos']
   };
+  /* calculadora avulsa: vale 1 ano a partir da compra (criado_em). Coloque aqui o id do produto na Kiwify. */
+  var CALC_PRODUTO = '4ba788d0-edaa-11f1-aec7-af54f1d2576b';
+  if (CALC_PRODUTO) PRODUTOS[CALC_PRODUTO] = ['calculadora'];
+  var calcAte = null;
   async function lerCompras(){
-    var r = await sb.from('compras').select('produto').eq('email', String(user.email || '').toLowerCase());
-    return r.error ? undefined : (r.data || []).map(function(x){ return x.produto; }).filter(function(p){ return PRODUTOS[p]; });
+    var r = await sb.from('compras').select('produto, criado_em').eq('email', String(user.email || '').toLowerCase());
+    if (r.error) return undefined;
+    calcAte = null;
+    return (r.data || []).filter(function(x){
+      if (!PRODUTOS[x.produto]) return false;
+      if (x.produto !== CALC_PRODUTO) return true;
+      var ate = new Date(x.criado_em || Date.now()); ate.setFullYear(ate.getFullYear() + 1);
+      if (ate < new Date()) return false;               /* venceu: a calculadora volta a ficar travada */
+      calcAte = ate.toISOString().slice(0, 10);
+      return true;
+    }).map(function(x){ return x.produto; });
   }
   /* deixa o Plus e as compras do app iguais aos da conta; recarrega só se mudou alguma coisa */
   async function conferirPlano(){
@@ -191,6 +204,7 @@
         PRODUTOS[p].forEach(function(i){ if (!libera[i] && o.owned[i]){ delete o.owned[i]; if (o.equip){ Object.keys(o.equip).forEach(function(s){ if (o.equip[s] === i) delete o.equip[s]; }); } muda = true; } });
       });
       if (antes.slice().sort().join() !== compras.slice().sort().join()){ o.comprasPagas = compras; muda = true; }
+      if ((o.calcAte || null) !== calcAte){ if (calcAte) o.calcAte = calcAte; else delete o.calcAte; muda = true; }
     }
     if (!muda) return false;
     localStorage.setItem(KEY, JSON.stringify(o));

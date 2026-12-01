@@ -743,6 +743,7 @@ const PERKS=[
   ['Roteiros e ideias de vídeo',''],
   ['Calendário de conteúdo','30 dias de vídeos e carrosséis montados pro seu nicho e pros seus produtos'],
   ['Guia de plataformas','18 plataformas de UGC, influência e afiliada: o que é, se paga e se tem permuta'],
+  ['Calculadora "Quanto cobrar"','Seu valor justo por vídeo e o orçamento pronto pra mandar pra marca'],
   ['Simulador de faturamento','Quantos trabalhos fechar pra bater sua meta do mês'],
   ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou'],
   ['Presente no 8º dia','Vaso Plus exclusivo pra sua cactinha. No anual, ganha também 1 portfólio do Canva']];
@@ -777,7 +778,7 @@ const PACKS=[
   {id:'pk-closet',t:'Closet completo',d:'Todos os 17 itens de uma vez',p:19.9,items:'all',url:'https://pay.kiwify.com.br/MFFNt7k',best:true}];
 const packItems=pk=>pk.items==='all'?SHOP.filter(i=>!i.ex).map(i=>i.id):pk.items;
 /* checkout do Cacto Plus na Kiwify (no site de verdade; no protótipo a assinatura é simulada) */
-const CHECKOUT={mes:'https://pay.kiwify.com.br/ByvyYOd',ano:'https://pay.kiwify.com.br/kFaheuX'};
+const CHECKOUT={mes:'https://pay.kiwify.com.br/dsLNayT',ano:'https://pay.kiwify.com.br/SaD3hfz'}; /* planos de dez/2026: R$ 19,90 e R$ 127 (os antigos ByvyYOd e kFaheuX seguem só pra quem já assina) */
 let payOpened=false;
 const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
 const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
@@ -787,6 +788,7 @@ const TEMPLATES=[
   {id:'port-criativo',t:'Portfólio · Criativo',d:'Polaroids, fitas e enfeites fofos',p:19.9,c:'var(--sun)',url:'https://canva.link/tpsp14adhm6d916',buy:'https://pay.kiwify.com.br/T2XlFKt'},
   {id:'port-futuristico',t:'Portfólio · Futurístico',d:'Fundo escuro com luz neon e vidro',p:19.9,c:'var(--lilac)',url:'https://canva.link/yqq2t8w7ai47mt5',buy:'https://pay.kiwify.com.br/Mn2BeZf'},
   {id:'planner-2027',t:'Planner da Criadora 2027',d:'Planner no Notion: metas, conteúdos, marcas, finanças, treinos e TikTok Shop. Já vem com exemplos',p:39.9,c:'var(--sun)',ext:true,buy:'https://pay.kiwify.com.br/4OG8LAx'},
+  {id:'calculadora',t:'Calculadora "Quanto cobrar"',d:'Seu valor justo por vídeo e o orçamento pronto pra marca. Vale por 1 ano. Grátis no Plus',p:29.9,c:'var(--cactus)',calc:true,buy:'https://pay.kiwify.com.br/H81sOX4'},
   {id:'pack-ganchos',t:'Pack 100 ganchos',d:'Frases prontas pra abrir seus vídeos, separadas por tipo. Grátis no Plus',p:14.9,c:'var(--lilac)',pack:true,buy:'https://pay.kiwify.com.br/APvZpyZ'},
   {t:'Pack de carrosséis',d:'Carrosséis editáveis sobre UGC',p:12.9,c:'var(--water)'},
   {t:'Capas de destaque',d:'Ícones pros destaques do Instagram',p:7.9,c:'var(--sun)'}];
@@ -926,6 +928,11 @@ const EXP=[['0','Começando',0],['6m','6 meses a 1 ano',.1],['1a','1 a 2 anos',.
 const USO=[['org','Só orgânico',0,''],['30','Anúncio 30 dias',.3,'uso em anúncio por 30 dias'],['90','Anúncio 90 dias',.6,'uso em anúncio por 90 dias'],['180','6 meses ou mais',1,'uso em anúncio por 6 meses ou mais']];
 const EXTRAS=[['exc','Exclusividade',.25,'exclusividade no segmento'],['bruto','Arquivo bruto',.2,'arquivos brutos'],['rapido','Entrega em até 48h',.2,'entrega em até 48h'],['alt','Alteração extra',.15,'1 alteração extra']];
 function calcDef(){return {hora:30,rot:1,grav:1.5,ed:1.5,eq:EQ_DEF.map(([n,v],i)=>({n,v,on:i<3})),vm:8,edPago:0,compra:0,local:'casa',transp:30,exp:'0',forte:false,uso:'org',ex:{}};}
+/* acesso à calculadora: Plus, compra avulsa (vale 1 ano, até S.calcAte) ou o teste grátis de 1 dia (S.calcTeste) */
+const hojeReal=()=>dkey(new Date());
+function calcPago(){return !!S.owned['calculadora']&&(!S.calcAte||hojeReal()<=S.calcAte);}
+function calcAcesso(){return S.plus||calcPago()||S.calcTeste===hojeReal();}
+const dataBR=k=>k?k.split('-').reverse().join('/'):'';
 function simDef(){return {meta:3000,fixo:100,ugc:{on:true,p:null,c:null,w:60},publi:{on:false,p:150,w:20},afil:{on:false,p:8,w:20}};}
 
 /* ---------- datas ---------- */
@@ -1559,8 +1566,8 @@ function viewGanchos(){
 function viewLoja(){
   const perks=PERKS.map(([t,d,soon])=>`<li><b>${check}</b><span><strong>${t}</strong>${soon?'<span class="soon">em breve</span>':''}${d?`<br><small>${d}</small>`:''}</span></li>`).join('');
   const buy=S.plus?`<span class="done-chip" style="align-self:flex-start">Você é assinante Plus${S.plusPlan==='ano'?' anual':S.plusPlan==='mes'?' mensal':''}</span>${giftHTML()}`:`<div class="plans">
-      <button class="plan" data-action="plan" data-id="mes" aria-pressed="${planSel==='mes'}"><small>Mensal</small><strong>R$ 14,90</strong><small>por mês</small></button>
-      <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 45%</small><strong>R$ 97</strong><small>sai R$ 8,08 por mês</small><small class="plan-gift">🎁 + 1 portfólio do Canva</small></button></div>
+      <button class="plan" data-action="plan" data-id="mes" aria-pressed="${planSel==='mes'}"><small>Mensal</small><strong>R$ 19,90</strong><small>por mês</small></button>
+      <button class="plan" data-action="plan" data-id="ano" aria-pressed="${planSel==='ano'}"><small>Anual · economize 46%</small><strong>R$ 127</strong><small>sai R$ 10,58 por mês</small><small class="plan-gift">🎁 + 1 portfólio do Canva</small></button></div>
     <button class="btn plus" data-action="plus-sub">Assinar o Plus ${planSel==='ano'?'anual':'mensal'}</button>
     ${window.cactoAuth?`<p class="note">O pagamento abre na Kiwify (Pix, cartão ou boleto). Use o mesmo e-mail da sua conta${window.cactoAuth.email?': <b>'+esc(window.cactoAuth.email)+'</b>':''}. Garantia de 7 dias.</p>
     ${payOpened?`<button class="btn ghost small" data-action="plus-check">Já paguei, liberar meu Plus</button>`:''}`:'<p class="note">Protótipo: a assinatura é simulada e nada é cobrado.</p>'}`;
@@ -1573,7 +1580,7 @@ function viewLoja(){
   const packOf=id=>(PACKS.find(pk=>pk.items!=='all'&&pk.items.includes(id))||{}).t;
   const items=SHOP.filter(it=>!it.ex).map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
     return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<span class="note">Pacote ${packOf(it.id)||''}</span>`}</div>`;}).join('');
-  const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${t.pack&&S.plus?'Incluso no Plus':t.ext&&S.plus?`<s style="opacity:.6">${brl(t.p)}</s> ${brl(t.p*.75)} com o cupom CACTOPLUS`:brl(t.p)}</span></span>${t.ext?`<a class="btn small" href="${esc(t.buy+(S.plus?'?coupon=CACTOPLUS':''))}" target="_blank" rel="noopener">Comprar</a>`:t.pack?((S.owned[t.id]||S.plus)?'<button class="btn small" data-action="ganchos-open">Abrir</button>':`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`):!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
+  const tpls=TEMPLATES.map(t=>`<div class="tpl"><svg class="tpl-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="10" fill="var(--surface-2)"/><rect x="8" y="8" width="40" height="26" rx="5" fill="${t.c}"/><rect x="8" y="40" width="30" height="5" rx="2.5" fill="var(--line)"/><rect x="8" y="50" width="22" height="5" rx="2.5" fill="var(--line)"/></svg><span class="task-text"><strong>${t.t}</strong><small>${t.d}</small><span class="price">${(t.pack||t.calc)&&S.plus?'Incluso no Plus':t.calc&&calcPago()&&S.calcAte?'Sua até '+dataBR(S.calcAte):t.ext&&S.plus?`<s style="opacity:.6">${brl(t.p)}</s> ${brl(t.p*.75)} com o cupom CACTOPLUS`:brl(t.p)}</span></span>${t.ext?`<a class="btn small" href="${esc(t.buy+(S.plus?'?coupon=CACTOPLUS':''))}" target="_blank" rel="noopener">Comprar</a>`:t.calc?((S.plus||calcPago())?'<button class="btn small" data-action="go-dinheiro">Abrir</button>':`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`):t.pack?((S.owned[t.id]||S.plus)?'<button class="btn small" data-action="ganchos-open">Abrir</button>':`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`):!t.id?'<button class="btn ghost small" data-action="notify">Me avise</button>':!S.owned[t.id]?`<button class="btn small" data-action="buy-tpl" data-id="${t.id}">Comprar</button>`:t.url?`<a class="btn small" href="${esc(t.url)}" target="_blank" rel="noopener">Abrir no Canva</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   return `
   <section class="plus-card"><span class="eyebrow">Assinatura</span><h2>Cacto Plus</h2><p>Tudo pra sair do zero e fechar seus primeiros trabalhos.</p><ul class="perks">${perks}</ul>${buy}</section>
@@ -1718,7 +1725,7 @@ function viewDinheiro(){
   const c=S.calc;
   const eq=c.eq.map((e,i)=>`<div class="eq-row"><button class="chip ${e.on?'on':''}" data-action="c-eq" data-id="${i}" aria-pressed="${e.on}">${e.n}</button><span class="mf-in"><i>R$</i><input type="number" inputmode="decimal" min="0" data-k="c:eq.${i}.v" value="${e.v}" aria-label="Valor: ${e.n}"></span></div>`).join('');
   return `
-  <section class="sec"><div class="sec-head"><h2>Quanto cobrar</h2><span class="meta">por vídeo</span></div>
+  <section class="sec"><div class="sec-head"><h2>Quanto cobrar</h2><span class="meta">${calcAcesso()?'por vídeo':lockIcon+' Plus'}</span></div>
     <p class="note">Preencha com a sua realidade. O valor muda na hora.</p>
     <div class="panel"><h3>Seu tempo</h3>
       ${mf('c:hora','Quanto vale sua hora',c.hora,{pre:'R$',suf:'/h'})}
@@ -1739,9 +1746,16 @@ function viewDinheiro(){
       <span class="eyebrow">Onde o vídeo vai passar</span>${chipSet('c-set','uso',USO,c.uso)}
       <span class="eyebrow">Extras</span>
       <div class="chips">${EXTRAS.map(x=>`<button class="chip ${c.ex[x[0]]?'on':''}" data-action="c-tog" data-id="ex:${x[0]}" aria-pressed="${!!c.ex[x[0]]}">${x[1]} <small>+${Math.round(x[2]*100)}%</small></button>`).join('')}</div></div>
-    <div class="calc-bar" aria-live="polite"><small>Valor justo</small><strong id="calcBar">${brl0(calcOut().justo)}</strong></div>
+    ${calcAcesso()?`<div class="calc-bar" aria-live="polite"><small>Valor justo</small><strong id="calcBar">${brl0(calcOut().justo)}</strong></div>
     <div class="panel"><h3>Seu orçamento</h3><div id="calcRes">${calcResHTML()}</div>
-      <div class="row-btns"><button class="btn small" data-action="calc-copy" style="flex:1">Copiar orçamento</button><button class="btn ghost small" data-action="calc-reset">Zerar</button></div></div>
+      <div class="row-btns"><button class="btn small" data-action="calc-copy" style="flex:1">Copiar orçamento</button><button class="btn ghost small" data-action="calc-reset">Zerar</button></div>
+      ${!S.plus&&calcPago()&&S.calcAte?`<p class="note">Sua calculadora vale até ${dataBR(S.calcAte)}.</p>`:!S.plus&&!calcPago()?`<p class="note">Teste grátis até o fim de hoje. Pra continuar usando, <button class="link-btn" data-action="go-loja">assine o Plus</button> ou compre só a calculadora.</p>`:''}</div>`
+    :`<div class="panel calc-lock">${!S.calcTeste
+      ?`<h3>Seu valor justo está pronto 👀</h3><p class="note" style="margin:0">Você pode testar a calculadora de graça por 1 dia: veja seu valor e copie o orçamento pra mandar pra marca.</p>
+        <button class="btn" data-action="calc-teste">Ver meu valor (teste grátis)</button>`
+      :`<h3>Seu teste grátis acabou</h3><p class="note" style="margin:0">Continue descobrindo quanto cobrar em cada proposta, com o orçamento pronto pra mandar pra marca.</p>
+        <button class="btn plus" data-action="go-loja">${lockIcon} Liberar com o Plus</button>
+        <button class="btn ghost" data-action="buy-tpl" data-id="calculadora">Só a calculadora · R$ 29,90 por 1 ano</button>`}</div>`}
   </section>
   <section class="sec" id="simSec"><div class="sec-head"><h2>Simulador de faturamento</h2>${S.plus?'':`<span class="meta">${lockIcon} Plus</span>`}</div>
     <p class="note">Coloque sua meta e veja quantos trabalhos precisa fechar no mês.</p>
@@ -1920,7 +1934,9 @@ view.addEventListener('click',e=>{
     case 'c-set':{const [k,v]=id.split(':');S.calc[k]=v;save();render();break;}
     case 'c-tog':if(id==='forte')S.calc.forte=!S.calc.forte;else{const k=id.slice(3);if(S.calc.ex[k])delete S.calc.ex[k];else S.calc.ex[k]=true;}save();render();break;
     case 'c-eq':S.calc.eq[+id].on=!S.calc.eq[+id].on;save();render();break;
-    case 'calc-copy':copyText(orcamentoTxt());break;
+    case 'calc-copy':if(!calcAcesso()){render();toast('A calculadora é do Plus');break;}copyText(orcamentoTxt());break;
+    case 'calc-teste':if(!S.calcTeste){S.calcTeste=hojeReal();save();render();sfx('sorriso');toast('Teste liberado até o fim de hoje');}break;
+    case 'go-dinheiro':tab='dinheiro';render();window.scrollTo(0,0);break;
     case 'calc-reset':S.calc=calcDef();save();render();toast('Calculadora zerada');break;
     case 's-tog':S.sim[id].on=!S.sim[id].on;save();render();break;
     case 'notify':toast('Combinado! Você vai saber quando sair.');break;
@@ -1933,6 +1949,10 @@ view.addEventListener('click',e=>{
     case 'g-copy':{const g=GANCHOS[+id];if(!g)break;const fail=()=>toast('Não deu pra copiar. Segure o texto pra copiar.');
       try{navigator.clipboard.writeText(g[1]).then(()=>toast('Gancho copiado'),fail);}catch(err){fail();}break;}
     case 'buy-tpl':{const t=TEMPLATES.find(x=>x.id===id);
+      if(t&&t.calc){
+        if(!window.cactoAuth){const a=new Date();a.setFullYear(a.getFullYear()+1);S.owned.calculadora=true;S.calcAte=dkey(a);save();render();toast('Compra simulada: calculadora liberada até '+dataBR(S.calcAte));break;}
+        if(!t.buy){toast('A venda avulsa abre em breve. Ela já vem inclusa no Plus!');break;}
+        window.open(t.buy,'_blank','noopener');payOpened=true;render();break;}
       if(t&&t.pack&&!window.cactoAuth){S.owned[id]=true;save();render();toast('Compra simulada: Pack 100 ganchos. Toque em "Abrir".');break;}
       if(window.cactoAuth&&t&&!t.buy){toast('Disponível em breve');break;}
       if(window.cactoAuth&&t&&t.buy){window.open(t.buy,'_blank','noopener');payOpened=true;render();break;}S.owned[id]=true;save();render();toast('Compra simulada: '+t.t+'. Toque em "Abrir no Canva" e use o modelo: o Canva cria uma cópia só sua.');break;}
