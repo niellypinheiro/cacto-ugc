@@ -333,6 +333,10 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .gv{justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
 .gv.y{background:#DDF3E2;color:#2E7A44}.gv.n{background:#F3E1E1;color:#A33}.gv.m{background:var(--sun-soft);color:var(--ink)}.gv.q{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 .cal-day{line-height:1.05;text-align:center;font-size:11px;height:44px}
+.meta-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.meta-item .link-btn{align-self:center;color:var(--muted)}
+.meta-form input{width:100%}
+.add-meta{width:100%;border-style:dashed}
 .install-card{border:2px dashed var(--cactus);background:linear-gradient(135deg,#F3FAF2,var(--surface))}
 .install-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .link-btn{align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--water);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -567,12 +571,24 @@ const QUIZ=[
 const SCORE={years:{nao:0,'6m':1,'2a':2,'2+':3},portfolio:{nao:0,melhorar:1,pronto:2},jobs:{nao:0,alguns:1,varios:2},platforms:{nao:0,sim:1}};
 function calcLevel(a){const s=['years','portfolio','jobs','platforms'].reduce((t,k)=>t+((SCORE[k]||{})[a[k]]||0),0);return s<=2?'ini':s<=5?'cres':'avan';}
 function dailyList(P){
+  const minhas=!P;
   P=P||S.profile||{};
   const L=P.level||'ini',n=P.marcas||LEVELS[L].marcas;
   const list=[{id:'marcas',t:`Abordar ${n} marcas`,d:L==='avan'?'Mensagem personalizada pra cada uma':'Por DM ou e-mail, com seu modelo de mensagem',g:brandsG(n)}];
   (L==='ini'?DAILY.slice(1):L==='cres'?DAILY_CRES:DAILY_AVAN).forEach(t=>list.push(t));
   (P.goals||[]).map(k=>GOAL_TASKS[k]).filter(Boolean).forEach(t=>{if(!list.some(x=>x.id===t.id))list.push(t);});
+  if(minhas)minhasMetasHoje().forEach(t=>list.push(t));
   return list;
+}
+/* Metas que a própria criadora escolhe (aba Semana > Minhas metas): vídeos do TikTok Shop por dia
+   e metas livres, de todo dia ou de 1 dia da semana. Entram na lista de Hoje como tarefas. */
+const DIAS_SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const TTS_OPC=[[0,'Não posto'],[5,'5 por dia'],[10,'10 por dia'],[15,'15 por dia']];
+function minhasMetasHoje(){
+  const out=[],hoje=today().getDay();
+  if(S.tts)out.push({id:'tts',t:`Postar ${S.tts} vídeos no TikTok Shop`,d:'Sua meta de todo dia',g:S.tts>=15?5:S.tts>=10?4:3});
+  (S.metas||[]).forEach(m=>{if(m.freq==='dia'||m.dia===hoje)out.push({id:'meta-'+m.id,t:esc(m.t),d:m.freq==='dia'?'Sua meta de todo dia':'Sua meta de toda '+DIAS_SEM[m.dia],g:2});});
+  return out;
 }
 /* Calendário de conteúdo (Plus): modelo de 30 dias, personalizado pelas respostas da criadora.
    Cada dia tem um formato (v vídeo | c carrossel) e um tipo de post. Quem não usa um tipo
@@ -1295,9 +1311,28 @@ function viewSemana(){
     ${cards}
     <p class="note">Reels e carrosséis valem pra todos os níveis: constância no perfil é o que faz você crescer como criadora e como influenciadora. As metas zeram toda segunda-feira.</p>
   </section>
+  ${metasHTML()}
   <section class="sec" id="calSec"><div class="sec-head"><h2>Calendário de conteúdo</h2>${S.plus?'<span class="meta">o que postar</span>':`<span class="meta">${lockIcon} Plus</span>`}</div>
     ${S.plus?calHTML():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${calHTML()}</div><div class="lock-over"><button class="btn plus" data-action="go-loja">${lockIcon} Liberar com o Plus</button></div></div>`}
   </section>`;
+}
+let metaForm=null;
+function metasHTML(){
+  const tts=S.tts||0,metas=S.metas||[];
+  const ordem=[1,2,3,4,5,6,0];
+  const lista=metas.length?`<div class="list">${metas.map(m=>`<div class="meta-item"><span class="task-text"><strong>${esc(m.t)}</strong><small>${m.freq==='dia'?'Todo dia':'Toda '+DIAS_SEM[m.dia]}</small></span><button class="link-btn" data-action="meta-del" data-id="${m.id}" aria-label="Apagar a meta ${esc(m.t)}">Apagar</button></div>`).join('')}</div>`:'';
+  const form=metaForm?`<div class="panel meta-form">
+      <label class="mf"><span>Nome da meta</span><span class="mf-in"><input id="metaNome" type="text" maxlength="60" placeholder="Ex.: Gravar 3 vídeos pro portfólio" value="${esc(metaForm.t||'')}"></span></label>
+      <span class="eyebrow">Quando aparece pra você</span>
+      <div class="chips">${[['dia','Todo dia'],['semana','1 vez por semana']].map(([v,l])=>`<button class="chip ${metaForm.freq===v?'on':''}" data-action="meta-freq" data-id="${v}" aria-pressed="${metaForm.freq===v}">${l}</button>`).join('')}</div>
+      ${metaForm.freq==='semana'?`<span class="eyebrow">Qual dia</span><div class="chips">${ordem.map(d=>`<button class="chip ${metaForm.dia===d?'on':''}" data-action="meta-dia" data-id="${d}" aria-pressed="${metaForm.dia===d}">${DIAS_SEM[d].slice(0,3)}</button>`).join('')}</div>`:''}
+      <div class="row-btns"><button class="btn" data-action="meta-save" style="flex:1">Salvar meta</button><button class="btn ghost" data-action="meta-cancel">Cancelar</button></div></div>`
+    :`<button class="btn ghost add-meta" data-action="meta-open">+ Adicionar meta</button>`;
+  return `<section class="sec" id="minhasMetas"><div class="sec-head"><h2>Minhas metas</h2><span class="meta">aparecem em Hoje</span></div>
+    <div class="panel"><h3>Vídeos no TikTok Shop</h3><p class="note" style="margin:0">Quantos vídeos você quer postar por dia? A meta aparece todo dia nas suas tarefas.</p>
+      <div class="chips">${TTS_OPC.map(([v,l])=>`<button class="chip ${tts===v?'on':''}" data-action="tts-set" data-id="${v}" aria-pressed="${tts===v}">${l}</button>`).join('')}</div></div>
+    ${lista}${form}
+    <p class="note">Crie metas suas, de todo dia ou de um dia da semana. Cada uma vale 2 gotinhas quando você marca em Hoje.</p></section>`;
 }
 let calNiche='',calWeek=null,calEdit=false,calForm=null;
 function calKey(){
@@ -1931,6 +1966,15 @@ view.addEventListener('click',e=>{
   const toggle=(store,list)=>{const t=list.find(x=>x.id===id);if(store[id]){delete store[id];removeDrops(t.g);}else{store[id]=true;addDrops(t.g,b);}};
   switch(a){
     case 'daily':toggle(S.daily,dailyList());break;
+    case 'tts-set':S.tts=Number(id)||0;save();render();toast(S.tts?`Meta de ${S.tts} vídeos por dia no TikTok Shop salva. Ela aparece em Hoje.`:'Meta do TikTok Shop desligada');break;
+    case 'meta-open':metaForm={t:'',freq:'dia',dia:today().getDay()};render();setTimeout(()=>{const i=document.getElementById('metaNome');if(i)i.focus();},50);break;
+    case 'meta-freq':case 'meta-dia':{const i=document.getElementById('metaNome');if(metaForm){if(i)metaForm.t=i.value;if(a==='meta-freq')metaForm.freq=id;else metaForm.dia=Number(id);}render();break;}
+    case 'meta-cancel':metaForm=null;render();break;
+    case 'meta-save':{const i=document.getElementById('metaNome'),t=(i?i.value:'').trim();
+      if(!t){toast('Escreva o nome da meta');if(i)i.focus();break;}
+      S.metas=S.metas||[];S.metas.push({id:Date.now().toString(36),t:t.slice(0,60),freq:metaForm.freq,dia:metaForm.dia});
+      const f=metaForm;metaForm=null;save();render();toast(f.freq==='dia'?'Meta salva! Ela aparece em Hoje todo dia.':'Meta salva! Ela aparece em Hoje toda '+DIAS_SEM[f.dia]+'.');break;}
+    case 'meta-del':S.metas=(S.metas||[]).filter(m=>m.id!==id);save();render();toast('Meta apagada');break;
     case 'journey':toggle(S.journey,allJourney());break;
     case 'win':
       if(!S.wins[id])setTemp('orgulhoso',4500);
