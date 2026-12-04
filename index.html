@@ -333,6 +333,11 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .gv{justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
 .gv.y{background:#DDF3E2;color:#2E7A44}.gv.n{background:#F3E1E1;color:#A33}.gv.m{background:var(--sun-soft);color:var(--ink)}.gv.q{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 .cal-day{line-height:1.05;text-align:center;font-size:11px;height:44px}
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.fig{display:grid;place-items:center;background:var(--bg);border-radius:14px;padding:6px;aspect-ratio:1}
+.fig img{width:100%;height:100%;object-fit:contain}
+.fig-como summary{cursor:pointer;font-weight:800;color:var(--tab-on)}
+.fig-como ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .meta-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
 .meta-item .link-btn{align-self:center;color:var(--muted)}
 .meta-form input{width:100%}
@@ -1679,6 +1684,7 @@ function viewLoja(){
   const kit=KIT.map(k=>`<div class="tpl"><span class="task-text"><strong>${k.t}</strong><small>${k.d}</small><span class="store ${k.store==='Shopee'?'shopee':'tiktok'}">${k.store}</span></span>${k.url?`<a class="btn small" href="${esc(k.url)}" target="_blank" rel="noopener">Ver produto</a>`:'<span class="note">Link em breve</span>'}</div>`).join('');
   return `
   <section class="plus-card"><span class="eyebrow">Assinatura</span><h2>Cacto Plus</h2><p>Tudo pra sair do zero e fechar seus primeiros trabalhos.</p><ul class="perks">${perks}</ul>${buy}</section>
+  ${figurinhasHTML()}
   <section class="sec"><div class="sec-head"><h2>Itens fofos</h2><span class="meta">em pacotes</span></div><div class="packs">${packs}</div>
     ${window.cactoAuth?`<p class="note">O pagamento abre na Kiwify. Use o mesmo e-mail da sua conta. Depois de pagar, volte aqui: os itens aparecem sozinhos no seu Closet.</p>${payOpened?'<button class="btn ghost small" data-action="plus-check">Já paguei, atualizar</button>':''}`:''}
     <details class="all-items"><summary>Ver todos os itens</summary><div class="shop-grid">${items}</div></details>
@@ -1687,6 +1693,25 @@ function viewLoja(){
     ${S.plus?plusTools():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${plusTools()}</div><div class="lock-over"><button class="btn plus" data-action="plus-sub">${lockIcon} Liberar com o Plus</button></div></div>`}</section>
   <section class="sec"><div class="sec-head"><h2>Templates editáveis</h2><span class="meta">feitos no Canva</span></div><div class="list">${tpls}</div></section>
   <section class="sec"><div class="sec-head"><h2>Kit de gravação</h2></div><p class="note">Links de afiliada: você paga o mesmo preço e ajuda o app a crescer.</p><div class="list">${kit}</div></section>`;
+}
+/* ---------- Figurinhas da Cactilda (grátis): arquivos em cactougc.com.br/figurinhas ---------- */
+const FIG_URL='https://cactougc.com.br/figurinhas/';
+const FIG_WPP=['01-festa','02-feliz','03-tranquila','04-tristinha','05-dormindo','06-orgulhosa','07-saudade','08-murchinha','09-piscadinha','10-apaixonada','11-rindo','12-surpresa','13-pensativa','14-bravinha','15-tchau','16-gravando','17-regando','18-crescendo','19-brotinho'];
+const FIG_IG=['01-bora-gravar','02-fechei-com-a-marca','03-cade-meu-pix','04-roteiro-aprovado','05-publi-no-ar','06-me-rega','07-senti-sua-falta','08-hoje-eu-floresco','09-um-dia-de-cada-vez','10-plantando-sementes','11-to-crescendo','12-modo-soneca','13-bom-dia-criadora','14-amei','15-kkkkkk','16-pensando-no-gancho','17-obrigada','18-link-na-bio'];
+let figAba='wpp';
+function figurinhasHTML(){
+  const wpp=figAba==='wpp',lista=wpp?FIG_WPP:FIG_IG,ext=wpp?'.webp':'.png',pasta=wpp?'whatsapp/':'instagram/';
+  const grade=lista.map(n=>`<a class="fig" href="${FIG_URL+pasta+n+ext}" download target="_blank" rel="noopener" title="Baixar só esta"><img src="${FIG_URL+pasta+n+ext}" alt="Figurinha ${n.slice(3).replace(/-/g,' ')}" loading="lazy" width="96" height="96"></a>`).join('');
+  return `<section class="sec" id="figSec"><div class="sec-head"><h2>Figurinhas da Cactilda</h2><span class="meta">🎁 grátis</span></div>
+    <div class="panel">
+      <div class="chips">${[['wpp','WhatsApp · '+FIG_WPP.length],['ig','Instagram · '+FIG_IG.length]].map(([k,l])=>`<button class="chip ${figAba===k?'on':''}" data-action="fig-aba" data-id="${k}" aria-pressed="${figAba===k}">${l}</button>`).join('')}</div>
+      <div class="fig-grid">${grade}</div>
+      <a class="btn" href="${FIG_URL+(wpp?'figurinhas-whatsapp.zip':'figurinhas-instagram.zip')}" download>Baixar todas ${wpp?'do WhatsApp':'do Instagram'}</a>
+      <details class="fig-como"><summary>Como usar</summary>${wpp
+        ?`<ol><li>Toque em <b>Baixar todas</b> e salve o arquivo no celular.</li><li>Instale um app de criar figurinhas (procure "criador de figurinhas" na loja do celular).</li><li>No app, crie um pacote, escolha as figurinhas da pasta que você baixou e toque em <b>Adicionar ao WhatsApp</b>.</li></ol><p class="note">As figurinhas são animadinhas. Se o app pedir um ícone, use a Cactilda festa.</p>`
+        :`<ol><li>Toque numa figurinha pra baixar só ela, ou em <b>Baixar todas</b>.</li><li>No Instagram, abra os Stories, toque no ícone de figurinha e escolha <b>Foto</b>.</li><li>Escolha a figurinha da Cactilda na sua galeria. O fundo é transparente, então ela fica certinha em cima da sua foto.</li></ol>`}</details>
+      <p class="note" style="margin:0">Toque numa figurinha pra baixar só ela. Também tem as <a href="${FIG_URL}cactilda-expressoes-e-fases.zip" download>expressões e fases em PNG</a>.</p>
+    </div></section>`;
 }
 function stepper(act,n){
   return `<div class="stepper"><button class="btn ghost" data-action="${act}" data-id="-1" aria-label="Menos uma marca">−</button><strong>${n}</strong><button class="btn ghost" data-action="${act}" data-id="1" aria-label="Mais uma marca">+</button><span class="note">marcas por dia</span></div>`;
@@ -1964,6 +1989,7 @@ view.addEventListener('click',e=>{
   const toggle=(store,list)=>{const t=list.find(x=>x.id===id);if(store[id]){delete store[id];removeDrops(t.g);}else{store[id]=true;addDrops(t.g,b);}};
   switch(a){
     case 'daily':toggle(S.daily,dailyList());break;
+    case 'fig-aba':figAba=id;render();break;
     case 'tts-set':S.tts=Number(id)||0;save();render();toast(S.tts?`Meta de ${S.tts} vídeos por dia no TikTok Shop salva. Ela aparece em Hoje.`:'Meta do TikTok Shop desligada');break;
     case 'meta-open':metaForm={t:'',freq:'dia',dia:today().getDay()};render();setTimeout(()=>{const i=document.getElementById('metaNome');if(i)i.focus();},50);break;
     case 'meta-freq':case 'meta-dia':{const i=document.getElementById('metaNome');if(metaForm){if(i)metaForm.t=i.value;if(a==='meta-freq')metaForm.freq=id;else metaForm.dia=Number(id);}render();break;}
