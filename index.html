@@ -760,7 +760,6 @@ const PERKS=[
   ['Pack 100 ganchos','Frases prontas pra abrir seus vídeos, já incluso no Plus'],
   ['Roteiros e ideias de vídeo',''],
   ['Calendário de conteúdo','30 dias de vídeos e carrosséis montados pro seu nicho e pros seus produtos'],
-  ['Guia de plataformas','18 plataformas de UGC, influência e afiliada: o que é, se paga e se tem permuta'],
   ['Calculadora "Quanto cobrar"','Seu valor justo por vídeo e o orçamento pronto pra mandar pra marca'],
   ['Simulador de faturamento','Quantos trabalhos fechar pra bater sua meta do mês'],
   ['Controle de marcas','Quem você abordou, quem respondeu e quem fechou'],
@@ -952,10 +951,10 @@ const EXP=[['0','Começando',0],['6m','6 meses a 1 ano',.1],['1a','1 a 2 anos',.
 const USO=[['org','Só orgânico',0,''],['30','Anúncio 30 dias',.3,'uso em anúncio por 30 dias'],['90','Anúncio 90 dias',.6,'uso em anúncio por 90 dias'],['180','6 meses ou mais',1,'uso em anúncio por 6 meses ou mais']];
 const EXTRAS=[['exc','Exclusividade',.25,'exclusividade no segmento'],['bruto','Arquivo bruto',.2,'arquivos brutos'],['rapido','Entrega em até 48h',.2,'entrega em até 48h'],['alt','Alteração extra',.15,'1 alteração extra']];
 function calcDef(){return {hora:30,rot:1,grav:1.5,ed:1.5,eq:EQ_DEF.map(([n,v],i)=>({n,v,on:i<3})),vm:8,edPago:0,compra:0,local:'casa',transp:30,exp:'0',forte:false,uso:'org',ex:{}};}
-/* acesso à calculadora: Plus, compra avulsa (vale 1 ano, até S.calcAte) ou o teste grátis de 1 dia (S.calcTeste) */
+/* acesso à calculadora: Plus ou compra avulsa (vale 1 ano, até S.calcAte). Sem teste grátis desde 04/12/2026. */
 const hojeReal=()=>dkey(new Date());
 function calcPago(){return !!S.owned['calculadora']&&(!S.calcAte||hojeReal()<=S.calcAte);}
-function calcAcesso(){return S.plus||calcPago()||S.calcTeste===hojeReal();}
+function calcAcesso(){return S.plus||calcPago();}
 const dataBR=k=>k?k.split('-').reverse().join('/'):'';
 function simDef(){return {meta:3000,fixo:100,ugc:{on:true,p:null,c:null,w:60},publi:{on:false,p:350,w:20},afil:{on:false,p:8,w:20}};}
 
@@ -1428,7 +1427,7 @@ function phaseHead(n,title,done,total){
 function viewJornada(){
   return `<p class="note">Jornada do nível <b>${LEVELS[lvl()].n}</b>. Você muda o nível na aba Cacto.</p>`+(lvl()==='avan'?viewJornadaAvan():viewJornadaBase())+guiaSec();
 }
-/* ---------- Guia de plataformas (Plus) ----------
+/* ---------- Guia de plataformas (grátis) ----------
    [nome, instagram, nível, tipos, permuta, trabalho pago, pra entrar, o que é, pra que serve, dica]
    Conferido em nov/2026. "?" = não encontramos a informação oficial. */
 const PLAT=[
@@ -1477,8 +1476,9 @@ function guiaHTML(){
     <p class="note">Ordem: das mais fáceis de entrar pras mais exigentes. Informações conferidas em novembro de 2026. As plataformas mudam as regras, então confira no site antes de se cadastrar.</p>`;
 }
 function guiaSec(){
-  return `<section class="sec" id="guiaSec"><div class="sec-head"><h2>Guia de plataformas</h2><span class="meta">${S.plus?PLAT.length+' plataformas':lockIcon+' Plus'}</span></div>
-    ${S.plus?guiaHTML():`<div class="locked-wrap"><div class="locked-inner" aria-hidden="true" inert>${guiaHTML()}</div><div class="lock-over"><button class="btn plus" data-action="go-loja">${lockIcon} Liberar com o Plus</button></div></div>`}</section>`;
+  /* grátis pra todo mundo desde 04/12/2026 (a calculadora ficou só no Plus) */
+  return `<section class="sec" id="guiaSec"><div class="sec-head"><h2>Guia de plataformas</h2><span class="meta">${PLAT.length} plataformas</span></div>
+    ${guiaHTML()}</section>`;
 }
 function viewJornadaAvan(){
   const P=S.profile,have=P.have||[],focus=Array.isArray(P.focus)?P.focus:[];
@@ -1849,13 +1849,11 @@ function viewDinheiro(){
     ${calcAcesso()?`<div class="calc-bar" aria-live="polite"><small>Valor justo</small><strong id="calcBar">${brl0(calcOut().justo)}</strong></div>
     <div class="panel"><h3>Seu orçamento</h3><div id="calcRes">${calcResHTML()}</div>
       <div class="row-btns"><button class="btn small" data-action="calc-copy" style="flex:1">Copiar orçamento</button><button class="btn ghost small" data-action="calc-reset">Zerar</button></div>
-      ${!S.plus&&calcPago()&&S.calcAte?`<p class="note">Sua calculadora vale até ${dataBR(S.calcAte)}.</p>`:!S.plus&&!calcPago()?`<p class="note">Teste grátis até o fim de hoje. Pra continuar usando, <button class="link-btn" data-action="go-loja">assine o Plus</button> ou compre só a calculadora.</p>`:''}</div>`
-    :`<div class="panel calc-lock">${!S.calcTeste
-      ?`<h3>Seu valor justo está pronto 👀</h3><p class="note" style="margin:0">Você pode testar a calculadora de graça por 1 dia: veja seu valor e copie o orçamento pra mandar pra marca.</p>
-        <button class="btn" data-action="calc-teste">Ver meu valor (teste grátis)</button>`
-      :`<h3>Seu teste grátis acabou</h3><p class="note" style="margin:0">Continue descobrindo quanto cobrar em cada proposta, com o orçamento pronto pra mandar pra marca.</p>
+      ${!S.plus&&calcPago()&&S.calcAte?`<p class="note">Sua calculadora vale até ${dataBR(S.calcAte)}.</p>`:''}</div>`
+    :`<div class="panel calc-lock"><h3>Seu valor justo está pronto 👀</h3>
+        <p class="note" style="margin:0">Veja o mínimo, o justo e o premium de cada proposta, com o orçamento pronto pra mandar pra marca. A calculadora faz parte do Plus.</p>
         <button class="btn plus" data-action="go-loja">${lockIcon} Liberar com o Plus</button>
-        <button class="btn ghost" data-action="buy-tpl" data-id="calculadora">Só a calculadora · R$ 29,90 por 1 ano</button>`}</div>`}
+        <button class="btn ghost" data-action="buy-tpl" data-id="calculadora">Só a calculadora · R$ 29,90 por 1 ano</button></div>`}
   </section>
   <section class="sec" id="simSec"><div class="sec-head"><h2>Simulador de faturamento</h2>${S.plus?'':`<span class="meta">${lockIcon} Plus</span>`}</div>
     <p class="note">Coloque sua meta e veja quantos trabalhos precisa fechar no mês.</p>
@@ -2044,7 +2042,6 @@ view.addEventListener('click',e=>{
     case 'c-tog':if(id==='forte')S.calc.forte=!S.calc.forte;else{const k=id.slice(3);if(S.calc.ex[k])delete S.calc.ex[k];else S.calc.ex[k]=true;}save();render();break;
     case 'c-eq':S.calc.eq[+id].on=!S.calc.eq[+id].on;save();render();break;
     case 'calc-copy':if(!calcAcesso()){render();toast('A calculadora é do Plus');break;}copyText(orcamentoTxt());break;
-    case 'calc-teste':if(!S.calcTeste){S.calcTeste=hojeReal();save();render();sfx('sorriso');toast('Teste liberado até o fim de hoje');}break;
     case 'install':if(installEvt){installEvt.prompt();installEvt.userChoice.then(r=>{if(r.outcome==='accepted'){S.instalado=S.instalado||dkey(new Date());save();}installEvt=null;render();});}break;
     case 'install-close':S.instalFechado=dkey(new Date());save();render();break;
     case 'go-dinheiro':tab='dinheiro';render();window.scrollTo(0,0);break;
