@@ -333,6 +333,11 @@ a.btn{text-decoration:none;display:inline-block;flex:none}
 .gv{justify-self:start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
 .gv.y{background:#DDF3E2;color:#2E7A44}.gv.n{background:#F3E1E1;color:#A33}.gv.m{background:var(--sun-soft);color:var(--ink)}.gv.q{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 .cal-day{line-height:1.05;text-align:center;font-size:11px;height:44px}
+.task-line{display:flex;gap:6px;align-items:stretch}
+.task-line .task{flex:1;min-width:0}
+.t-pen{flex:0 0 auto;width:42px;border:1px solid var(--line);background:var(--surface);border-radius:14px;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.meta-item .t-pen{width:38px;height:38px}
+.t-editor input{width:100%}
 .fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
 .fig{display:grid;place-items:center;background:var(--bg);border-radius:14px;padding:6px;aspect-ratio:1}
 .fig img{width:100%;height:100%;object-fit:contain}
@@ -575,24 +580,57 @@ const QUIZ=[
   {k:'goals',q:'O que você mais quer agora?',multi:3,o:[['aprender','Aprender o básico'],['montar','Montar meu portfólio'],['melhorar','Melhorar meu portfólio'],['abordar','Abordar mais marcas'],['fechar','Fechar mais trabalhos'],['preco','Cobrar mais caro'],['constancia','Postar com constância']]}];
 const SCORE={years:{nao:0,'6m':1,'2a':2,'2+':3},portfolio:{nao:0,melhorar:1,pronto:2},jobs:{nao:0,alguns:1,varios:2},platforms:{nao:0,sim:1}};
 function calcLevel(a){const s=['years','portfolio','jobs','platforms'].reduce((t,k)=>t+((SCORE[k]||{})[a[k]]||0),0);return s<=2?'ini':s<=5?'cres':'avan';}
-function dailyList(P){
-  const minhas=!P;
+/* todas as tarefas do dia a dia do nível (sem olhar o dia da semana nem as edições) */
+function baseDaily(P){
   P=P||S.profile||{};
   const L=P.level||'ini',n=P.marcas||LEVELS[L].marcas;
   const list=[{id:'marcas',t:`Abordar ${n} marcas`,d:L==='avan'?'Mensagem personalizada pra cada uma':'Por DM ou e-mail, com seu modelo de mensagem',g:brandsG(n)}];
   (L==='ini'?DAILY.slice(1):L==='cres'?DAILY_CRES:DAILY_AVAN).forEach(t=>list.push(t));
   (P.goals||[]).map(k=>GOAL_TASKS[k]).filter(Boolean).forEach(t=>{if(!list.some(x=>x.id===t.id))list.push(t);});
-  if(minhas)minhasMetasHoje().forEach(t=>list.push(t));
   return list;
+}
+/* tarefas que, de saída, aparecem só 1 dia da semana (0 dom ... 6 sáb). A criadora pode mudar no lápis. */
+const DIA_PADRAO={'g-regravar':6,'g-preco':3,'vitoria':5,'followup':4,'followup2':4};
+/* como a tarefa está pra esta criadora: nome, detalhe e quando aparece (edições em S.tEdit) */
+function tarefaInfo(t){
+  const e=(S.tEdit||{})[t.id]||{},p=DIA_PADRAO[t.id];
+  const freq=e.freq||(p!=null?'semana':'dia');
+  return {nome:e.t||t.t,det:e.d!=null?e.d:(t.d||''),freq,dia:e.dia!=null?e.dia:(p!=null?p:1),editada:!!(S.tEdit&&S.tEdit[t.id])};
+}
+function dailyList(P){
+  if(P)return baseDaily(P);
+  const hoje=today().getDay();
+  const list=baseDaily().map(t=>({t,i:tarefaInfo(t)})).filter(x=>x.i.freq==='dia'||x.i.dia===hoje)
+    .map(({t,i})=>({...t,t:esc(i.nome),d:i.freq==='semana'?(i.det?esc(i.det)+' · ':'')+toda(i.dia):esc(i.det),editavel:true}));
+  minhasMetasHoje().forEach(t=>list.push(t));
+  return list;
+}
+let tEditing=null;
+function tarefaEditorHTML(){
+  if(!tEditing)return '';
+  const e=tEditing,ordem=[1,2,3,4,5,6,0];
+  return `<div class="panel t-editor">
+    <label class="mf"><span>Nome da tarefa</span><span class="mf-in"><input id="tEdNome" type="text" maxlength="70" value="${esc(e.nome)}"></span></label>
+    <label class="mf"><span>Detalhe (opcional)</span><span class="mf-in"><input id="tEdDet" type="text" maxlength="90" value="${esc(e.det)}"></span></label>
+    <span class="eyebrow">Quando aparece pra você</span>
+    <div class="chips">${[['dia','Todo dia'],['semana','1 dia da semana']].map(([v,l])=>`<button class="chip ${e.freq===v?'on':''}" data-action="t-freq" data-id="${v}" aria-pressed="${e.freq===v}">${l}</button>`).join('')}</div>
+    ${e.freq==='semana'?`<div class="chips">${ordem.map(d=>`<button class="chip ${e.dia===d?'on':''}" data-action="t-dia" data-id="${d}" aria-pressed="${e.dia===d}">${DIAS_SEM[d].slice(0,3)}</button>`).join('')}</div>`:''}
+    <div class="row-btns"><button class="btn" data-action="t-save" style="flex:1">Salvar</button><button class="btn ghost" data-action="t-cancel">Cancelar</button></div>
+    ${e.editada?'<button class="link-btn" data-action="t-reset">Voltar ao original</button>':''}</div>`;
+}
+/* linha de tarefa com o lápis do lado (e o editor logo abaixo quando aberto) */
+function tarefaLinha(t,done){
+  return `<div class="task-line">${taskRow(t,done,'daily')}${t.editavel?`<button class="t-pen" data-action="t-edit" data-id="${t.id}" aria-label="Editar a tarefa">✏️</button>`:''}</div>${tEditing&&tEditing.id===t.id&&tEditing.onde==='hoje'?tarefaEditorHTML():''}`;
 }
 /* Metas que a própria criadora escolhe (aba Semana > Minhas metas): vídeos do TikTok Shop por dia
    e metas livres, de todo dia ou de 1 dia da semana. Entram na lista de Hoje como tarefas. */
 const DIAS_SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const toda=d=>(d===0||d===6?'todo ':'toda ')+DIAS_SEM[d],Toda=d=>(d===0||d===6?'Todo ':'Toda ')+DIAS_SEM[d];
 const TTS_OPC=[[0,'Não posto'],[5,'5 por dia'],[10,'10 por dia'],[15,'15 por dia']];
 function minhasMetasHoje(){
   const out=[],hoje=today().getDay();
   if(S.tts)out.push({id:'tts',t:`Postar ${S.tts} vídeos no TikTok Shop`,d:'Sua meta de todo dia',g:S.tts>=15?5:S.tts>=10?4:3});
-  (S.metas||[]).forEach(m=>{if(m.freq==='dia'||m.dia===hoje)out.push({id:'meta-'+m.id,t:esc(m.t),d:m.freq==='dia'?'Sua meta de todo dia':'Sua meta de toda '+DIAS_SEM[m.dia],g:2});});
+  (S.metas||[]).forEach(m=>{if(m.freq==='dia'||m.dia===hoje)out.push({id:'meta-'+m.id,t:esc(m.t),d:m.freq==='dia'?'Sua meta de todo dia':'Sua meta de '+toda(m.dia),g:2});});
   return out;
 }
 /* Calendário de conteúdo (Plus): modelo de 30 dias, personalizado pelas respostas da criadora.
@@ -1257,7 +1295,8 @@ function viewHoje(){
     <div class="sec-head"><h2>Tarefas de hoje</h2><span class="meta">${Math.min(S.todayDrops,dg())}/${dg()} da meta</span></div>
     <p class="note">Nível ${LEVELS[lvl()].n} · tarefas personalizadas pra você</p>
     <div class="goal" aria-label="Meta diária: ${S.todayDrops} de ${dg()} gotas">${goal}</div>
-    <div class="list">${dailyList().map(t=>taskRow(t,S.daily[t.id],'daily')).join('')}</div>
+    <div class="list">${dailyList().map(t=>tarefaLinha(t,S.daily[t.id])).join('')}</div>
+    <p class="note">Toque no ✏️ pra mudar o nome ou o dia da semana de uma tarefa. Todas ficam na aba Semana, em Minhas metas.</p>
   </section>${surveyCard()}`;
 }
 /* ---------- "Coloque o Cacto na tela do seu celular" (só no navegador do celular) ---------- */
@@ -1324,7 +1363,7 @@ let metaForm=null;
 function metasHTML(){
   const tts=S.tts||0,metas=S.metas||[];
   const ordem=[1,2,3,4,5,6,0];
-  const lista=metas.length?`<div class="list">${metas.map(m=>`<div class="meta-item"><span class="task-text"><strong>${esc(m.t)}</strong><small>${m.freq==='dia'?'Todo dia':'Toda '+DIAS_SEM[m.dia]}</small></span><button class="link-btn" data-action="meta-del" data-id="${m.id}" aria-label="Apagar a meta ${esc(m.t)}">Apagar</button></div>`).join('')}</div>`:'';
+  const lista=metas.length?`<div class="list">${metas.map(m=>`<div class="meta-item"><span class="task-text"><strong>${esc(m.t)}</strong><small>${m.freq==='dia'?'Todo dia':Toda(m.dia)}</small></span><button class="link-btn" data-action="meta-del" data-id="${m.id}" aria-label="Apagar a meta ${esc(m.t)}">Apagar</button></div>`).join('')}</div>`:'';
   const form=metaForm?`<div class="panel meta-form">
       <label class="mf"><span>Nome da meta</span><span class="mf-in"><input id="metaNome" type="text" maxlength="60" placeholder="Ex.: Gravar 3 vídeos pro portfólio" value="${esc(metaForm.t||'')}"></span></label>
       <span class="eyebrow">Quando aparece pra você</span>
@@ -1336,7 +1375,10 @@ function metasHTML(){
     <div class="panel"><h3>Vídeos no TikTok Shop</h3><p class="note" style="margin:0">Quantos vídeos você quer postar por dia? A meta aparece todo dia nas suas tarefas.</p>
       <div class="chips">${TTS_OPC.map(([v,l])=>`<button class="chip ${tts===v?'on':''}" data-action="tts-set" data-id="${v}" aria-pressed="${tts===v}">${l}</button>`).join('')}</div></div>
     ${lista}${form}
-    <p class="note">Crie metas suas, de todo dia ou de um dia da semana. Cada uma vale 2 gotinhas quando você marca em Hoje.</p></section>`;
+    <p class="note">Crie metas suas, de todo dia ou de um dia da semana. Cada uma vale 2 gotinhas quando você marca em Hoje.</p>
+    <div class="sec-head" style="margin-top:8px"><h3>Tarefas do dia a dia</h3><span class="meta">${baseDaily().length} tarefas</span></div>
+    <div class="list">${baseDaily().map(t=>{const i=tarefaInfo(t);return `<div class="meta-item"><span class="task-text"><strong>${esc(i.nome)}</strong><small>${i.freq==='dia'?'Todo dia':Toda(i.dia)}${i.editada?' · editada por você':''}</small></span><button class="t-pen" data-action="t-edit" data-id="${t.id}" data-onde="semana" aria-label="Editar a tarefa ${esc(i.nome)}">✏️</button></div>${tEditing&&tEditing.id===t.id&&tEditing.onde==='semana'?tarefaEditorHTML():''}`;}).join('')}</div>
+    <p class="note">Mude o nome de uma tarefa ou deixe ela aparecer só 1 dia da semana. Vale pra você, as gotinhas continuam as mesmas.</p></section>`;
 }
 let calNiche='',calWeek=null,calEdit=false,calForm=null;
 function calKey(){
@@ -1568,6 +1610,20 @@ function viewJornadaBase(){
   <section class="sec"><div class="sec-head"><h2>Conquistas</h2><span class="meta">${winsDone}/${WINS.length}</span></div>
     <div class="list">${WINS.map(t=>taskRow(t,S.wins[t.id],'win')).join('')}</div></section>`;
 }
+/* suporte e redes do app (trocar o e-mail aqui quando o suporte@cactougc.com.br estiver pronto) */
+const CONTATO_EMAIL='cactougc@gmail.com';
+const INSTA_CACTO='https://www.instagram.com/cactougc/';
+const instaIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+function contatoHTML(){
+  const assunto=encodeURIComponent('Ajuda com o Cacto UGC');
+  return `<section class="sec" id="contatoSec"><div class="sec-head"><h2>Fale com a gente</h2><span class="meta">a gente responde 💚</span></div>
+    <div class="panel">
+      <p class="note" style="margin:0">Ficou com dúvida, achou um erro ou tem uma ideia pro app? Manda pra gente.</p>
+      <a class="btn" href="mailto:${CONTATO_EMAIL}?subject=${assunto}">✉️ Suporte por e-mail</a>
+      <a class="btn ghost" href="${INSTA_CACTO}" target="_blank" rel="noopener">${instaIcon} Seguir o @cactougc no Instagram</a>
+      <p class="note" style="margin:0">E-mail: ${CONTATO_EMAIL}</p>
+    </div></section>`;
+}
 function viewCacto(){
   const st=stageIdx(),m=mood();
   const rows=STAGES.map((s,i)=>{
@@ -1580,6 +1636,7 @@ function viewCacto(){
   return `
   ${profileHTML()}
   ${closetHTML()}
+  ${contatoHTML()}
   <section class="sec"><div class="sec-head"><h2>Nome do seu cacto</h2></div>
     <div class="panel"><label class="note" for="cname">Como ela vai se chamar?</label>
     <input type="text" id="cname" maxlength="16" value="${esc(S.name)}">
@@ -1990,6 +2047,17 @@ view.addEventListener('click',e=>{
   switch(a){
     case 'daily':toggle(S.daily,dailyList());break;
     case 'fig-aba':figAba=id;render();break;
+    case 't-edit':{const base=baseDaily().find(x=>x.id===id);if(!base)break;const i=tarefaInfo(base);
+      tEditing=tEditing&&tEditing.id===id?null:{id,onde:b.dataset.onde||'hoje',nome:i.nome,det:i.det,freq:i.freq,dia:i.dia,editada:i.editada};
+      render();setTimeout(()=>{const x=document.getElementById('tEdNome');if(x)x.focus();},50);break;}
+    case 't-freq':case 't-dia':{if(!tEditing)break;const n=document.getElementById('tEdNome'),d=document.getElementById('tEdDet');
+      if(n)tEditing.nome=n.value;if(d)tEditing.det=d.value;if(a==='t-freq')tEditing.freq=id;else tEditing.dia=Number(id);render();break;}
+    case 't-cancel':tEditing=null;render();break;
+    case 't-reset':if(tEditing&&S.tEdit){delete S.tEdit[tEditing.id];save();}tEditing=null;render();toast('Tarefa voltou ao original');break;
+    case 't-save':{if(!tEditing)break;const base=baseDaily().find(x=>x.id===tEditing.id);if(!base)break;
+      const nome=(document.getElementById('tEdNome').value||'').trim()||base.t,det=(document.getElementById('tEdDet').value||'').trim();
+      S.tEdit=S.tEdit||{};const ed={freq:tEditing.freq,dia:tEditing.dia};if(nome!==base.t)ed.t=nome.slice(0,70);if(det!==(base.d||''))ed.d=det.slice(0,90);
+      S.tEdit[base.id]=ed;const f=ed.freq;tEditing=null;save();render();toast(f==='dia'?'Tarefa salva. Ela aparece todo dia.':'Tarefa salva. Ela aparece '+toda(ed.dia)+'.');break;}
     case 'tts-set':S.tts=Number(id)||0;save();render();toast(S.tts?`Meta de ${S.tts} vídeos por dia no TikTok Shop salva. Ela aparece em Hoje.`:'Meta do TikTok Shop desligada');break;
     case 'meta-open':metaForm={t:'',freq:'dia',dia:today().getDay()};render();setTimeout(()=>{const i=document.getElementById('metaNome');if(i)i.focus();},50);break;
     case 'meta-freq':case 'meta-dia':{const i=document.getElementById('metaNome');if(metaForm){if(i)metaForm.t=i.value;if(a==='meta-freq')metaForm.freq=id;else metaForm.dia=Number(id);}render();break;}
@@ -1997,7 +2065,7 @@ view.addEventListener('click',e=>{
     case 'meta-save':{const i=document.getElementById('metaNome'),t=(i?i.value:'').trim();
       if(!t){toast('Escreva o nome da meta');if(i)i.focus();break;}
       S.metas=S.metas||[];S.metas.push({id:Date.now().toString(36),t:t.slice(0,60),freq:metaForm.freq,dia:metaForm.dia});
-      const f=metaForm;metaForm=null;save();render();toast(f.freq==='dia'?'Meta salva! Ela aparece em Hoje todo dia.':'Meta salva! Ela aparece em Hoje toda '+DIAS_SEM[f.dia]+'.');break;}
+      const f=metaForm;metaForm=null;save();render();toast(f.freq==='dia'?'Meta salva! Ela aparece em Hoje todo dia.':'Meta salva! Ela aparece em Hoje '+toda(f.dia)+'.');break;}
     case 'meta-del':S.metas=(S.metas||[]).filter(m=>m.id!==id);save();render();toast('Meta apagada');break;
     case 'journey':toggle(S.journey,allJourney());break;
     case 'win':
