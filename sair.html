@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parar de receber lembretes · Cacto UGC</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF4EC">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#EEF4EC;font-family:Nunito,system-ui,sans-serif;color:#1D2921;padding:24px;box-sizing:border-box}
+.card{max-width:380px;width:100%;background:#fff;border-radius:26px;padding:28px 24px;text-align:center;box-shadow:0 10px 30px rgba(30,60,40,.13)}
+img{width:150px;height:150px}
+h1{font:600 24px Fredoka,sans-serif;color:#3D7F4C;margin:8px 0 10px}
+p{font-size:15px;line-height:1.55;color:#5D6D61;margin:0 0 16px}
+a.btn{display:inline-block;background:#3D7F4C;color:#fff;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:999px}
+</style>
+</head>
+<body>
+<main class="card">
+  <img id="img" src="figurinhas/instagram/12-modo-soneca.png" alt="A Cactilda dormindo">
+  <h1 id="titulo">Só um instante…</h1>
+  <p id="texto">Tirando seu e-mail da lista de lembretes.</p>
+  <a class="btn" href="https://cactougc.com.br">Abrir o Cacto</a>
+</main>
+<script>
+(async function(){
+  var u = new URLSearchParams(location.search).get('u') || '';
+  var t = document.getElementById('titulo'), p = document.getElementById('texto');
+  if (!/^[0-9a-f-]{36}$/i.test(u)) { t.textContent = 'Link incompleto'; p.textContent = 'Abra de novo pelo botão do e-mail que você recebeu.'; return; }
+  try {
+    var r = await fetch('https://qpbqiclywkrxaxpejzxg.supabase.co/rest/v1/rpc/cacto_sair_saudade', {
+      method: 'POST',
+      headers: { apikey: 'sb_publishable_K6QLauTD179fkW-j80lXYg_HlDbQ4Ex', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ u: u })
+    });
+    var ok = r.ok && (await r.json()) === true;
+    if (ok) { t.textContent = 'Pronto, combinado!'; p.textContent = 'Você não vai mais receber os lembretes de saudade da Cactilda. Ela continua te esperando no app quando quiser voltar 💚'; }
+    else { t.textContent = 'Não encontrei sua conta'; p.textContent = 'Se quiser parar de receber, responda o e-mail que a gente tira você da lista.'; }
+  } catch (e) { t.textContent = 'Sem conexão'; p.textContent = 'Confira sua internet e abra o link de novo.'; }
+})();
+</script>
+</body>
+</html>
