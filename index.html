@@ -643,12 +643,12 @@ function missaoHTML(){
   const linha=t=>{const s=missaoAgora(t.tipo);
     const acao=s==='enviando'?'<span class="note">Enviando…</span>'
       :s==='pendente'?'<span class="done-chip pend">Em análise ⏳</span>'
-      :s==='aprovado'?`<span class="done-chip">Aprovada +${t.g}</span>`
+      :s==='aprovado'?`<span class="done-chip">Feita! +${t.g}</span>`
       :`<label class="btn small">📷 Enviar print<input type="file" accept="image/*" data-missao="${t.tipo}" hidden></label>`;
-    return `<div class="missao-row"><span class="task-text"><strong>${t.t}</strong><small>${s==='recusado'?'O print não foi aprovado. Confira se aparece a postagem e envie outro.':t.d}</small></span><span class="drops">${drop(13)}${t.g}</span>${acao}</div>`;};
+    return `<div class="missao-row"><span class="task-text"><strong>${t.t}</strong><small>${s==='recusado'?'O print não foi aceito e as gotas saíram. Confira se aparece a postagem e envie outro.':t.d}</small></span><span class="drops">${drop(13)}${t.g}</span>${acao}</div>`;};
   return `<section class="panel missao"><span class="eyebrow">📣 Missão do dia</span>
     <h3>Mostre a ${esc(S.name)} pro mundo</h3>
-    <p class="note" style="margin:0">Poste sobre o Cacto, envie o print da postagem e ganhe gotinhas extras quando ele for aprovado. Vale todo dia!</p>
+    <p class="note" style="margin:0">Poste sobre o Cacto, envie o print da postagem e ganhe gotinhas extras na hora. Vale todo dia!</p>
     <div class="list">${MISSOES.map(linha).join('')}</div>
     <button class="btn ghost" data-action="story-img">📸 Gerar imagem da ${esc(S.name)} pro Stories</button></section>`;
 }
@@ -658,11 +658,12 @@ async function enviarMissao(tipo,arquivo){
   if(arquivo.size>6*1024*1024){toast('A imagem é muito grande. Mande um print menor.');return;}
   const dia=hojeReal();S.missaoSt=S.missaoSt||{};S.missaoSt[tipo]={dia,status:'enviando'};render();
   if(window.cactoAuth&&window.cactoAuth.enviarPrint){
-    try{await window.cactoAuth.enviarPrint(arquivo,tipo,dia);S.missaoSt[tipo]={dia,status:'pendente'};save();render();toast('Print enviado! Assim que for aprovado, as gotinhas caem aqui 💧');}
+    try{const r=await window.cactoAuth.enviarPrint(arquivo,tipo,dia);S.missaoSt[tipo]={dia,status:'aprovado'};
+      S.missoesCred=S.missoesCred||[];if(r&&r.id)S.missoesCred.push(r.id);
+      addDrops((r&&r.gotas)||t.g,null);toast('Print recebido! +'+((r&&r.gotas)||t.g)+' gotinhas 💧');}
     catch(e){delete S.missaoSt[tipo];render();toast(/já enviado/.test((e&&e.message)||'')?'Você já enviou o print dessa missão hoje.':'Não consegui enviar o print. Tente de novo.');}
   }else{ /* protótipo: aprova sozinho pra testar */
-    S.missaoSt[tipo]={dia,status:'pendente'};save();render();toast('Print enviado! (protótipo: aprova em 2 segundos)');
-    setTimeout(()=>{S.missaoSt[tipo]={dia,status:'aprovado'};addDrops(t.g,null);toast('Seu print foi aprovado! +'+t.g+' gotinhas 💧');},2000);
+    setTimeout(()=>{S.missaoSt[tipo]={dia,status:'aprovado'};addDrops(t.g,null);toast('Print recebido! +'+t.g+' gotinhas 💧');},600);
   }
 }
 /* confere no servidor os prints aprovados ou recusados e credita as gotas que faltam */
@@ -670,14 +671,16 @@ async function checarMissoes(){
   if(!window.cactoAuth||!window.cactoAuth.lerMissoes)return;
   const lista=await window.cactoAuth.lerMissoes();if(!lista)return;
   S.missoesCred=S.missoesCred||[];S.missaoSt=S.missaoSt||{};
-  let ganhou=0,mudou=false;const hoje=hojeReal(),vistos={};
+  let ganhou=0,perdeu=0,mudou=false;const hoje=hojeReal(),vistos={};
   lista.forEach(m=>{
     if(m.status==='aprovado'&&!S.missoesCred.includes(m.id)){S.missoesCred.push(m.id);ganhou+=m.gotas;mudou=true;}
+    if(m.status==='recusado'&&S.missoesCred.includes(m.id)){S.missoesCred=S.missoesCred.filter(x=>x!==m.id);perdeu+=m.gotas;mudou=true;}
     if(m.dia===hoje&&!vistos[m.tipo]){vistos[m.tipo]=1;const ant=S.missaoSt[m.tipo];if(!ant||ant.dia!==hoje||ant.status!==m.status){S.missaoSt[m.tipo]={dia:hoje,status:m.status};mudou=true;}}
   });
   if(S.missoesCred.length>120)S.missoesCred=S.missoesCred.slice(-120);
+  if(perdeu){S.drops=Math.max(0,S.drops-perdeu);toast('Um print da Missão do dia não foi aprovado: −'+perdeu+' gotinhas');}
   if(ganhou){addDrops(ganhou,null);toast('Seu print foi aprovado! +'+ganhou+' gotinhas 💧');}
-  else if(mudou){save();render();}
+  else if(mudou||perdeu){save();render();}
 }
 document.addEventListener('change',e=>{const i=e.target&&e.target.closest&&e.target.closest('input[data-missao]');if(i&&i.files&&i.files[0]){enviarMissao(i.dataset.missao,i.files[0]);i.value='';}});
 window.addEventListener('cacto-auth',()=>setTimeout(checarMissoes,800));
