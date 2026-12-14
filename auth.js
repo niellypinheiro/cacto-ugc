@@ -216,6 +216,23 @@
   }
   window.cactoAuth.atualizarPlano = conferirPlano;
 
+  /* ---------- Missão do dia: print da postagem (o app chama) ---------- */
+  window.cactoAuth.enviarPrint = async function(arquivo, tipo, dia){
+    if (!sb || !user) throw new Error('sem conta');
+    var ext = ((arquivo.type || '').split('/')[1] || 'jpg').replace('jpeg', 'jpg').replace(/[^a-z0-9]/g, '');
+    var caminho = user.id + '/' + dia + '-' + tipo + '-' + Date.now() + '.' + ext;
+    var up = await sb.storage.from('missoes').upload(caminho, arquivo, { contentType: arquivo.type || 'image/jpeg', upsert: false });
+    if (up.error) throw up.error;
+    var r = await sb.rpc('cacto_enviar_missao', { p_tipo: tipo, p_dia: dia, p_caminho: caminho });
+    if (r.error) throw r.error;
+    return r.data;
+  };
+  window.cactoAuth.lerMissoes = async function(){
+    if (!sb || !user) return null;
+    var r = await sb.from('missoes_prints').select('id, tipo, dia, status, gotas').eq('user_id', user.id).order('criado_em', { ascending: false }).limit(60);
+    return r.error ? null : (r.data || []);
+  };
+
   async function subir(force){
     if (!user) return;
     var local = localStorage.getItem(KEY);
