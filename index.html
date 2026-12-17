@@ -933,8 +933,8 @@ const SHOP=[
 const GIFT_DAYS=7;
 /* pacotes de itens fofos (cada um é um produto na Kiwify) */
 const PACKS=[
-  /* Natal: crie o produto "Pacote Natal" na Kiwify, cole o link em url e o id do produto em PRODUTOS no auth.js. Sem link, o botão avisa que chega em breve */
-  {id:'pk-natal',t:'Natal',d:'Gorro, barba e roupinha de Papai Noel',p:6.9,items:['gorro-natal','barba-natal','roupa-natal'],url:'',flag:'Novo · Natal'},
+  /* Natal: presente grátis (free) — não passa pela Kiwify, os itens vão direto pro Closet */
+  {id:'pk-natal',t:'Natal',d:'Gorro, barba e roupinha de Papai Noel. Presente pra você!',p:0,free:true,items:['gorro-natal','barba-natal','roupa-natal'],flag:'Grátis · Natal'},
   {id:'pk-vasinhos',t:'Vasinhos',d:'Lilás, azul-céu, amarelo e crochê',p:6.9,items:['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche'],url:'https://pay.kiwify.com.br/gPTrCfZ'},
   {id:'pk-oculos',t:'Óculos',d:'Coração rosa, coração azul e redondo',p:5.9,items:['oculos-rosa','oculos-azul','oculos-preto'],url:'https://pay.kiwify.com.br/IunI95g'},
   {id:'pk-cabecinha',t:'Cabecinha',d:'Lacinho, chapéu, boné e tiara',p:6.9,items:['laco','chapeu','bone','tiara'],url:'https://pay.kiwify.com.br/1mLVbx1'},
@@ -1867,8 +1867,8 @@ function viewLoja(){
   const packs=PACKS.map(pk=>{const ids=packItems(pk),own=ids.every(id=>S.owned[id]);
     const eq={};ids.forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it&&!eq[it.slot]&&it.slot!=='bg')eq[it.slot]=id;});
     return `<div class="pack ${pk.best?'best':''} ${pk.flag?'natal':''}">${pk.best||pk.flag?`<span class="pack-flag ${pk.flag?'natal':''}">${pk.flag||'Mais vantajoso'}</span>`:''}<div class="pack-prev">${cactusSVG(prevSt,'feliz',false,eq)}</div>
-      <div class="pack-txt"><strong>${pk.t}</strong><small>${pk.d}</small><span class="price">${brl(pk.p)}</span></div>
-      ${own?'<span class="done-chip">Já é seu</span>':`<button class="btn small" data-action="buy-pack" data-id="${pk.id}">Comprar</button>`}</div>`;}).join('');
+      <div class="pack-txt"><strong>${pk.t}</strong><small>${pk.d}</small><span class="price">${pk.free?'Grátis':brl(pk.p)}</span></div>
+      ${own?'<span class="done-chip">Já é seu</span>':`<button class="btn small" data-action="buy-pack" data-id="${pk.id}">${pk.free?'Pegar grátis':'Comprar'}</button>`}</div>`;}).join('');
   const packOf=id=>(PACKS.find(pk=>pk.items!=='all'&&pk.items.includes(id))||{}).t;
   const items=SHOP.filter(it=>!it.ex).map(it=>{const own=S.owned[it.id],on=S.equip[it.slot]===it.id;
     return `<div class="item ${on?'equipped':''}">${cactusSVG(prevSt,'feliz',false,{[it.slot]:it.id})}<strong>${it.t}</strong>${own?`<button class="btn small ${on?'ghost':''}" data-action="equip" data-id="${it.id}">${on?'Tirar':'Usar'}</button>`:`<span class="note">Pacote ${packOf(it.id)||''}</span>`}</div>`;}).join('');
@@ -2279,6 +2279,7 @@ view.addEventListener('click',e=>{
     case 's-tog':S.sim[id].on=!S.sim[id].on;save();render();break;
     case 'notify':toast('Combinado! Você vai saber quando sair.');break;
     case 'buy-pack':{const pk=PACKS.find(x=>x.id===id);if(!pk)break;
+      if(pk.free){packItems(pk).forEach(i=>S.owned[i]=true);save();render();toast('Presente de Natal! Os itens estão no seu Closet 🎄');break;}
       if(window.cactoAuth){if(!pk.url){toast('O pacote '+pk.t+' chega em breve!');break;}window.open(pk.url,'_blank','noopener');payOpened=true;render();break;}
       packItems(pk).forEach(i=>S.owned[i]=true);save();render();toast('Compra simulada: pacote '+pk.t+'. Os itens estão no seu Closet!');break;}
     case 'ganchos-open':ganchosOpen=true;render();window.scrollTo(0,0);break;
