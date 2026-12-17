@@ -7,7 +7,7 @@
   /* época de Natal (1º de dezembro a 6 de janeiro): o cacto da abertura usa gorro de Papai Noel */
   var d0 = new Date(), natal = d0.getMonth() === 11 || (d0.getMonth() === 0 && d0.getDate() <= 6);
   /* gorro de Natal (imagem gorro-natal.webp), inclinado na cabeça */
-  var HAT = '<image href="gorro-natal.webp" x="26" y="-46" width="150" height="145.6" transform="rotate(-14 101 26.8)"/>';
+  var HAT = '<image href="gorro-natal.webp" x="48" y="-7.4" width="110" height="106.8" transform="rotate(-20 103 46)"/>';
   var css = '' +
   '#cacto-splash{position:fixed;inset:0;z-index:99999;background:#EEF4EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease,visibility .5s;font-family:Fredoka,Nunito,system-ui,sans-serif}' +
   '#cacto-splash.out{opacity:0;visibility:hidden}' +

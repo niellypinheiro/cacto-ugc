@@ -2332,7 +2332,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* logo do topo: no Natal o cacto aparece de gorro */
 /* (o gorro da logo é a imagem gorro-natal.webp, na mesma posição da abertura) */
 document.getElementById('brandLogo').innerHTML=(natalSeason()
-  ?cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="44 6 112 218"').replace('<ellipse cx="100" cy="219"',`<image href="${GORRO_IMG}" x="51.2" y="15.3" width="98.9" height="96" transform="rotate(-14 100.6 63.3)"/><ellipse cx="100" cy="219"`)
+  ?cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="46 32 108 192"').replace('<ellipse cx="100" cy="219"',`<image href="${GORRO_IMG}" x="65.7" y="40.7" width="72.5" height="70.4" transform="rotate(-20 102 75.9)"/><ellipse cx="100" cy="219"`)
   :cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"')).replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
 rollover();render();
 if(!quiz)setTimeout(showNotif,700);
