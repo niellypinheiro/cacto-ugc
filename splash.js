@@ -6,7 +6,8 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* época de Natal (1º de dezembro a 6 de janeiro): o cacto da abertura usa gorro de Papai Noel */
   var d0 = new Date(), natal = d0.getMonth() === 11 || (d0.getMonth() === 0 && d0.getDate() <= 6);
-  var HAT = '<path d="M61.3 40 Q68.3 -35.7 110.6 -30.4 Q145.8 -25.1 154.6 13.6 Q131.7 -4.0 138.7 40Z" fill="#E2453C"/><path d="M89.4 -14.6 Q117.6 -25.1 138.7 -9.3" stroke="#F07A6E" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/><rect x="56.0" y="31.2" width="88.0" height="17.6" rx="8.8" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1.2"/><circle cx="154.6" cy="15.6" r="9.7" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1.2"/>';
+  /* gorro de Natal (imagem gorro-natal.webp), inclinado na cabeça */
+  var HAT = '<image href="gorro-natal.webp" x="26" y="-46" width="150" height="145.6" transform="rotate(-14 101 26.8)"/>';
   var css = '' +
   '#cacto-splash{position:fixed;inset:0;z-index:99999;background:#EEF4EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease,visibility .5s;font-family:Fredoka,Nunito,system-ui,sans-serif}' +
   '#cacto-splash.out{opacity:0;visibility:hidden}' +

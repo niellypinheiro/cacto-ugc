@@ -928,13 +928,14 @@ const SHOP=[
   {id:'gorro-natal',t:'Gorro de Natal',s:'Gorro de Natal',slot:'head',p:2.9,c:'#E2453C',sazonal:true},
   {id:'barba-natal',t:'Barba de Papai Noel',s:'Barba de Noel',slot:'mouth',p:2.9,c:'#F1F4F6',sazonal:true},
   {id:'roupa-natal',t:'Roupinha de Papai Noel',s:'Roupinha de Noel',slot:'body',p:3.9,c:'#E2453C',sazonal:true},
+  {id:'lenco-natal',t:'Lenço de Natal',s:'Lenço listrado',slot:'neck',p:2.9,c:'#2E9E4F',sazonal:true},
   /* exclusivo: não é vendido, chega de presente no 8º dia do Plus */
   {id:'vaso-plus',t:'Vaso Plus',s:'Vaso Plus',slot:'pot',p:0,c:'#9B7BE0',ex:true}];
 const GIFT_DAYS=7;
 /* pacotes de itens fofos (cada um é um produto na Kiwify) */
 const PACKS=[
   /* Natal: presente grátis (free) — não passa pela Kiwify, os itens vão direto pro Closet */
-  {id:'pk-natal',t:'Natal',d:'Gorro, barba e roupinha de Papai Noel. Presente pra você!',p:0,free:true,items:['gorro-natal','barba-natal','roupa-natal'],flag:'Grátis · Natal'},
+  {id:'pk-natal',t:'Natal',d:'Gorro, barba, roupinha e lenço. Presente de Natal pra você!',p:0,free:true,items:['gorro-natal','barba-natal','roupa-natal','lenco-natal'],flag:'Grátis · Natal'},
   {id:'pk-vasinhos',t:'Vasinhos',d:'Lilás, azul-céu, amarelo e crochê',p:6.9,items:['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche'],url:'https://pay.kiwify.com.br/gPTrCfZ'},
   {id:'pk-oculos',t:'Óculos',d:'Coração rosa, coração azul e redondo',p:5.9,items:['oculos-rosa','oculos-azul','oculos-preto'],url:'https://pay.kiwify.com.br/IunI95g'},
   {id:'pk-cabecinha',t:'Cabecinha',d:'Lacinho, chapéu, boné e tiara',p:6.9,items:['laco','chapeu','bone','tiara'],url:'https://pay.kiwify.com.br/1mLVbx1'},
@@ -946,7 +947,7 @@ const packItems=pk=>pk.items==='all'?SHOP.filter(i=>!i.ex&&!i.sazonal).map(i=>i.
 /* checkout do Cacto Plus na Kiwify (no site de verdade; no protótipo a assinatura é simulada) */
 const CHECKOUT={mes:'https://pay.kiwify.com.br/dsLNayT',ano:'https://pay.kiwify.com.br/SaD3hfz'}; /* planos de dez/2026: R$ 19,90 e R$ 127 (os antigos ByvyYOd e kFaheuX seguem só pra quem já assina) */
 let payOpened=false;
-const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'body',t:'Roupinha'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'mic',t:'Microfone'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
+const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'body',t:'Roupinha'},{slot:'neck',t:'Lenço'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'mic',t:'Microfone'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
 const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
 /* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
 const TEMPLATES=[
@@ -1215,6 +1216,8 @@ function flowerCrown(cx,top,R,wilt){
   return `<g opacity="${wilt?.75:1}">${s}</g>`;
 }
 /* ---------- acessórios de Natal ---------- */
+/* imagens de Natal (arquivos na raiz do site) */
+const GORRO_IMG='gorro-natal.webp',LENCO_IMG='lenco-natal.webp';
 const natalSeason=()=>{const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6);};
 /* gorro de Papai Noel: hw = largura da cabeça, hy = altura da faixa branca */
 function santaHat(cx,hw,hy){
@@ -1245,6 +1248,11 @@ function santaSuit(cx,w,top,h,fy,base,st){
     +`<rect x="${x0-2}" y="${y0-3}" width="${w+4}" height="7" rx="3.5" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1"/>`;
   if(belt-y0>12)s+=`<circle cx="${cx}" cy="${(y0+(belt-y0)/2+1).toFixed(1)}" r="1.8" fill="#FFFFFF"/>`;
   return s;
+}
+/* lenço de Natal (imagem): fica no pescoço, a ponta desce por trás do vaso */
+function scarfSVG(cx,w,fy,st){
+  const sw=Math.max(34,w*1.08),sh=sw*286/212,x=cx-sw*.42,y=fy+13;
+  return `<image href="${LENCO_IMG}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}"/>`;
 }
 function faceSVG(m,ex,glasses,mouth){
   const c='var(--face)',L=-ex,R=ex;let s='';
@@ -1316,6 +1324,7 @@ function cactusSVG(st,m,anim,eq){
     if(st===5)plant+=flowerCrown(cx,top,w/2,wilt);
   }
   if(eq.body==='roupa-natal'&&st>=1)plant+=santaSuit(cx,w,top,h,fy,base,st);
+  if(eq.neck==='lenco-natal'&&st>=2)plant+=scarfSVG(cx,w,fy,st);
   plant+=`<g transform="translate(${cx} ${fy}) scale(${fs})">${faceSVG(m,ex,eq.face,eq.mouth)}</g>`;
   if(eq.head==='gorro-natal')plant+=santaHat(cx,st===0?32:w,st===0?base-24:top+8);
   if(eq.head==='chapeu'){
@@ -2321,8 +2330,9 @@ if(isStandalone()&&!S.instalado){S.instalado=dkey(new Date());save();}
 /* voltou da Kiwify depois de pagar: confere sozinho se o Plus já foi liberado */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&payOpened&&window.cactoAuth&&window.cactoAuth.atualizarPlano)window.cactoAuth.atualizarPlano();});
 /* logo do topo: no Natal o cacto aparece de gorro */
+/* (o gorro da logo é a imagem gorro-natal.webp, na mesma posição da abertura) */
 document.getElementById('brandLogo').innerHTML=(natalSeason()
-  ?cactusSVG(3,'feliz',false,{head:'gorro-natal'}).replace('viewBox="0 0 200 226"','viewBox="46 24 108 200"')
+  ?cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="44 6 112 218"').replace('<ellipse cx="100" cy="219"',`<image href="${GORRO_IMG}" x="51.2" y="15.3" width="98.9" height="96" transform="rotate(-14 100.6 63.3)"/><ellipse cx="100" cy="219"`)
   :cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"')).replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
 rollover();render();
 if(!quiz)setTimeout(showNotif,700);
