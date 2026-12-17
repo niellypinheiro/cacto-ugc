@@ -1219,13 +1219,10 @@ function flowerCrown(cx,top,R,wilt){
 /* imagens de Natal (arquivos na raiz do site) */
 const GORRO_IMG='gorro-natal.webp',LENCO_IMG='lenco-natal.webp';
 const natalSeason=()=>{const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6);};
-/* gorro de Papai Noel: hw = largura da cabeça, hy = altura da faixa branca */
-function santaHat(cx,hw,hy){
-  const bh=Math.max(13,hw*.2),l=cx-hw*.44,r=cx+hw*.44,tx=cx+hw*.62,ty=hy-hw*.3;
-  return `<path d="M${l.toFixed(1)} ${hy} Q${(cx-hw*.36).toFixed(1)} ${(hy-hw*.86).toFixed(1)} ${(cx+hw*.12).toFixed(1)} ${(hy-hw*.8).toFixed(1)} Q${(cx+hw*.52).toFixed(1)} ${(hy-hw*.74).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} Q${(cx+hw*.36).toFixed(1)} ${(hy-hw*.5).toFixed(1)} ${r.toFixed(1)} ${hy}Z" fill="#E2453C"/>`
-    +`<path d="M${(cx-hw*.12).toFixed(1)} ${(hy-hw*.62).toFixed(1)} Q${(cx+hw*.2).toFixed(1)} ${(hy-hw*.74).toFixed(1)} ${(cx+hw*.44).toFixed(1)} ${(hy-hw*.56).toFixed(1)}" stroke="#F07A6E" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`
-    +`<rect x="${(cx-hw*.5).toFixed(1)}" y="${(hy-bh/2).toFixed(1)}" width="${hw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh/2).toFixed(1)}" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1.2"/>`
-    +`<circle cx="${tx.toFixed(1)}" cy="${(ty+2).toFixed(1)}" r="${Math.max(4.5,hw*.11).toFixed(1)}" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1.2"/>`;
+/* gorro de Papai Noel (imagem gorro-natal.webp), no mesmo encaixe da logo: hw = largura da cabeça, top = topo da cabeça */
+function santaHat(cx,hw,top){
+  const W=hw*1.25,H=W*466/480,hx=cx+hw*.034,hy=top+hw*.136;
+  return `<image href="${GORRO_IMG}" x="${(hx-W/2).toFixed(1)}" y="${(hy-H/2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" transform="rotate(-20 ${hx.toFixed(1)} ${hy.toFixed(1)})"/>`;
 }
 /* barba de Papai Noel (coordenadas do rosto) */
 function santaBeard(){
@@ -1326,7 +1323,7 @@ function cactusSVG(st,m,anim,eq){
   if(eq.body==='roupa-natal'&&st>=1)plant+=santaSuit(cx,w,top,h,fy,base,st);
   if(eq.neck==='lenco-natal'&&st>=2)plant+=scarfSVG(cx,w,fy,st);
   plant+=`<g transform="translate(${cx} ${fy}) scale(${fs})">${faceSVG(m,ex,eq.face,eq.mouth)}</g>`;
-  if(eq.head==='gorro-natal')plant+=santaHat(cx,st===0?32:w,st===0?base-24:top+8);
+  if(eq.head==='gorro-natal')plant+=santaHat(cx,st===0?34:w,st===0?base-31:top);
   if(eq.head==='chapeu'){
     const hw=st===0?32:w, hy=st===0?base-24:top+8, hx=(cx-hw*.36).toFixed(1), hwd=(hw*.72).toFixed(1);
     plant+=`<rect x="${hx}" y="${hy-18}" width="${hwd}" height="20" rx="7" fill="#3B4A63"/><rect x="${hx}" y="${hy-4}" width="${hwd}" height="5" fill="#F2BE45"/><ellipse cx="${cx}" cy="${hy+2}" rx="${(hw*.62).toFixed(1)}" ry="4.5" fill="#3B4A63"/>`;
