@@ -73,6 +73,8 @@ p{margin:0}
 .pack{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
 .pack.best{border-color:var(--petal);background:linear-gradient(135deg,#FFF4F7,var(--surface))}
 .pack-flag{position:absolute;top:-10px;right:12px;background:var(--petal);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.pack.natal{border-color:#E2453C;background:linear-gradient(135deg,#FFF1EF,var(--surface))}
+.pack-flag.natal{background:#E2453C}
 .pack-prev{width:58px;height:66px;flex:0 0 auto}.pack-prev svg{width:100%;height:100%}
 .pack-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.pack-txt small{color:var(--muted);font-size:13px}
 .all-items{margin-top:12px}.all-items summary{cursor:pointer;font-weight:800;color:var(--tab-on);padding:6px 0}
@@ -922,11 +924,17 @@ const SHOP=[
   {id:'celular',t:'Celular gravando',s:'Celular',slot:'hand',p:4.9,c:'#2B2B2B'},
   {id:'ringlight',t:'Mini ring light',s:'Ring light',slot:'side',p:5.9,c:'#FFE7A3'},
   {id:'estudio',t:'Cenário estúdio',s:'Estúdio',slot:'bg',p:7.9,c:'#FCE9F0'},
+  /* Natal: vendidos só no pacote de Natal (não entram no Closet completo) */
+  {id:'gorro-natal',t:'Gorro de Natal',s:'Gorro de Natal',slot:'head',p:2.9,c:'#E2453C',sazonal:true},
+  {id:'barba-natal',t:'Barba de Papai Noel',s:'Barba de Noel',slot:'mouth',p:2.9,c:'#F1F4F6',sazonal:true},
+  {id:'roupa-natal',t:'Roupinha de Papai Noel',s:'Roupinha de Noel',slot:'body',p:3.9,c:'#E2453C',sazonal:true},
   /* exclusivo: não é vendido, chega de presente no 8º dia do Plus */
   {id:'vaso-plus',t:'Vaso Plus',s:'Vaso Plus',slot:'pot',p:0,c:'#9B7BE0',ex:true}];
 const GIFT_DAYS=7;
 /* pacotes de itens fofos (cada um é um produto na Kiwify) */
 const PACKS=[
+  /* Natal: crie o produto "Pacote Natal" na Kiwify, cole o link em url e o id do produto em PRODUTOS no auth.js. Sem link, o botão avisa que chega em breve */
+  {id:'pk-natal',t:'Natal',d:'Gorro, barba e roupinha de Papai Noel',p:6.9,items:['gorro-natal','barba-natal','roupa-natal'],url:'',flag:'Novo · Natal'},
   {id:'pk-vasinhos',t:'Vasinhos',d:'Lilás, azul-céu, amarelo e crochê',p:6.9,items:['vaso-lilas','vaso-ceu','vaso-sol','vaso-croche'],url:'https://pay.kiwify.com.br/gPTrCfZ'},
   {id:'pk-oculos',t:'Óculos',d:'Coração rosa, coração azul e redondo',p:5.9,items:['oculos-rosa','oculos-azul','oculos-preto'],url:'https://pay.kiwify.com.br/IunI95g'},
   {id:'pk-cabecinha',t:'Cabecinha',d:'Lacinho, chapéu, boné e tiara',p:6.9,items:['laco','chapeu','bone','tiara'],url:'https://pay.kiwify.com.br/1mLVbx1'},
@@ -934,11 +942,11 @@ const PACKS=[
   {id:'pk-som',t:'Som',d:'Fones de pelinho, preto, prata, gatinho e microfone',p:7.9,items:['fone-pelinho','fone-preto','fone-prata','fone-gatinho','microfone'],url:'https://pay.kiwify.com.br/KS4JKU1'},
   {id:'pk-chique',t:'Chique',d:'Vaso dourado e bigode',p:7.9,items:['vaso-ouro','bigode'],url:'https://pay.kiwify.com.br/ySmTFEx'},
   {id:'pk-closet',t:'Closet completo',d:'Todos os 22 itens de uma vez',p:19.9,items:'all',url:'https://pay.kiwify.com.br/MFFNt7k',best:true}];
-const packItems=pk=>pk.items==='all'?SHOP.filter(i=>!i.ex).map(i=>i.id):pk.items;
+const packItems=pk=>pk.items==='all'?SHOP.filter(i=>!i.ex&&!i.sazonal).map(i=>i.id):pk.items;
 /* checkout do Cacto Plus na Kiwify (no site de verdade; no protótipo a assinatura é simulada) */
 const CHECKOUT={mes:'https://pay.kiwify.com.br/dsLNayT',ano:'https://pay.kiwify.com.br/SaD3hfz'}; /* planos de dez/2026: R$ 19,90 e R$ 127 (os antigos ByvyYOd e kFaheuX seguem só pra quem já assina) */
 let payOpened=false;
-const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'mic',t:'Microfone'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
+const CLOSET=[{slot:'pot',t:'Vasos'},{slot:'face',t:'Óculos'},{slot:'head',t:'Cabeça'},{slot:'body',t:'Roupinha'},{slot:'mouth',t:'Rosto'},{slot:'ears',t:'Fone'},{slot:'hand',t:'Na mãozinha'},{slot:'mic',t:'Microfone'},{slot:'side',t:'Extras'},{slot:'bg',t:'Cenário'}];
 const POTS={'vaso-croche':['#F4E3C8','#E8D2AE','#FFFFFF'],'vaso-lilas':['#CDB8F7','#A98BE8','#F1EAFF'],'vaso-ceu':['#A7D8F8','#6FB8EC','#E6F5FF'],'vaso-sol':['#FFD97A','#F2BE45','#FFF4D6'],'vaso-ouro':['#F5C451','#D49A1E','#FFF0C2'],'vaso-plus':['#9B7BE0','#7A58CF','#FFE7A3']};
 /* Portfólios: cole em url o "Link do modelo" do Canva (Compartilhar > Link do modelo). Nunca o link de edição. */
 const TEMPLATES=[
@@ -1206,7 +1214,39 @@ function flowerCrown(cx,top,R,wilt){
   }
   return `<g opacity="${wilt?.75:1}">${s}</g>`;
 }
-function faceSVG(m,ex,glasses,mustache){
+/* ---------- acessórios de Natal ---------- */
+const natalSeason=()=>{const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6);};
+/* gorro de Papai Noel: hw = largura da cabeça, hy = altura da faixa branca */
+function santaHat(cx,hw,hy){
+  const bh=Math.max(13,hw*.2),l=cx-hw*.44,r=cx+hw*.44,tx=cx+hw*.62,ty=hy-hw*.3;
+  return `<path d="M${l.toFixed(1)} ${hy} Q${(cx-hw*.36).toFixed(1)} ${(hy-hw*.86).toFixed(1)} ${(cx+hw*.12).toFixed(1)} ${(hy-hw*.8).toFixed(1)} Q${(cx+hw*.52).toFixed(1)} ${(hy-hw*.74).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} Q${(cx+hw*.36).toFixed(1)} ${(hy-hw*.5).toFixed(1)} ${r.toFixed(1)} ${hy}Z" fill="#E2453C"/>`
+    +`<path d="M${(cx-hw*.12).toFixed(1)} ${(hy-hw*.62).toFixed(1)} Q${(cx+hw*.2).toFixed(1)} ${(hy-hw*.74).toFixed(1)} ${(cx+hw*.44).toFixed(1)} ${(hy-hw*.56).toFixed(1)}" stroke="#F07A6E" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`
+    +`<rect x="${(cx-hw*.5).toFixed(1)}" y="${(hy-bh/2).toFixed(1)}" width="${hw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${(bh/2).toFixed(1)}" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1.2"/>`
+    +`<circle cx="${tx.toFixed(1)}" cy="${(ty+2).toFixed(1)}" r="${Math.max(4.5,hw*.11).toFixed(1)}" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1.2"/>`;
+}
+/* barba de Papai Noel (coordenadas do rosto) */
+function santaBeard(){
+  let s=`<path d="M-19 -1 Q-22 16 -13 26 Q-6 34 0 34 Q6 34 13 26 Q22 16 19 -1 Q15 10 8 12.5 Q0 15.5 -8 12.5 Q-15 10 -19 -1Z" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1"/>`;
+  [[-16,19],[-10,28],[-3,32],[4,32],[11,28],[16,19]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="#FFFFFF"/>`;});
+  s+=`<path d="M-7 23 Q-5 26 -7 29 M1 25 Q3 28 1 31 M9 21 Q11 24 9 27" stroke="#E4E9EC" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+  return s+`<path d="M0 4.5 C-3 0.5 -9 0.5 -12.5 4.5 C-9 6.5 -4 7 0 5.8 C4 7 9 6.5 12.5 4.5 C9 0.5 3 0.5 0 4.5Z" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1"/>`;
+}
+/* roupinha de Papai Noel: casaco vermelho com pelinho, cinto e mangas */
+function santaSuit(cx,w,top,h,fy,base,st){
+  let s='';
+  if(st>=3){
+    const y=top+h*.5,Lx=cx-w/2,Rx=cx+w/2;
+    s+=`<rect x="${Lx-12}" y="${y}" width="16" height="15" fill="#E2453C"/><rect x="${Rx-4}" y="${y}" width="16" height="15" fill="#E2453C"/>`
+      +`<rect x="${Lx-15}" y="${y-1}" width="6" height="17" rx="3" fill="#FFFFFF"/><rect x="${Rx+9}" y="${y-1}" width="6" height="17" rx="3" fill="#FFFFFF"/>`;
+  }
+  const y0=Math.max(top+w/2,Math.min(fy+(st>=3?20:15),base-15)),x0=cx-w/2,bh=base+4-y0,belt=y0+Math.max(8,bh*.5);
+  s+=`<rect x="${x0}" y="${y0}" width="${w}" height="${bh}" fill="#E2453C"/>`
+    +`<rect x="${x0-1}" y="${belt}" width="${w+2}" height="6" fill="#2B2B2B"/><rect x="${cx-4.5}" y="${belt-1}" width="9" height="8" rx="1.5" fill="none" stroke="#FFC24A" stroke-width="2"/>`
+    +`<rect x="${x0-2}" y="${y0-3}" width="${w+4}" height="7" rx="3.5" fill="#FFFFFF" stroke="#E4E9EC" stroke-width="1"/>`;
+  if(belt-y0>12)s+=`<circle cx="${cx}" cy="${(y0+(belt-y0)/2+1).toFixed(1)}" r="1.8" fill="#FFFFFF"/>`;
+  return s;
+}
+function faceSVG(m,ex,glasses,mouth){
   const c='var(--face)',L=-ex,R=ex;let s='';
   const bo=(m==='festa'||m==='orgulhoso'||m==='saudade')?.95:(m==='triste'||m==='dormindo'||m==='murcha')?.35:.6;
   s+=`<ellipse cx="${L-5}" cy="9" rx="5" ry="3" fill="var(--blush)" opacity="${bo}"/><ellipse cx="${R+5}" cy="9" rx="5" ry="3" fill="var(--blush)" opacity="${bo}"/>`;
@@ -1225,7 +1265,8 @@ function faceSVG(m,ex,glasses,mustache){
     case 'orgulhoso':s+=`<path d="${star(L,0,5.5)}" fill="${c}"/><path d="${star(R,0,5.5)}" fill="${c}"/>`+line('M-7 5 Q0 13 7 5',2.6);break;
     case 'saudade':s+=arcUp(L)+arcUp(R)+line('M-6 6 Q0 12 6 6')+`<path d="M${L-1} 3 Q${L-4} 8 ${L-1} 9.5 Q${L+2} 8 ${L-1} 3Z" fill="var(--water)"/>`;break;
   }
-  if(mustache)s+=`<path d="M0 4 C-3 1 -8 1 -11 5 C-8 4 -5 7 0 6 C5 7 8 4 11 5 C8 1 3 1 0 4Z" fill="#4A3328"/>`;
+  if(mouth==='barba-natal')s+=santaBeard();
+  if(mouth==='bigode')s+=`<path d="M0 4 C-3 1 -8 1 -11 5 C-8 4 -5 7 0 6 C5 7 8 4 11 5 C8 1 3 1 0 4Z" fill="#4A3328"/>`;
   if(glasses==='oculos-preto'){
     const ring=x=>`<circle cx="${x}" cy="0" r="7.5" fill="#fff" fill-opacity=".18" stroke="#2B2B2B" stroke-width="2.4"/>`;
     s+=ring(L)+ring(R)+`<path d="M${L+7.5} -1 Q0 -4 ${R-7.5} -1" stroke="#2B2B2B" stroke-width="2.4" fill="none"/>`;
@@ -1274,7 +1315,9 @@ function cactusSVG(st,m,anim,eq){
     if(st===4)plant+=`<ellipse cx="${cx}" cy="${top-5}" rx="8" ry="10" fill="var(--petal)"/><path d="M${cx-9} ${top+1} Q${cx} ${top-6} ${cx+9} ${top+1}" stroke="var(--cactus-dark)" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
     if(st===5)plant+=flowerCrown(cx,top,w/2,wilt);
   }
-  plant+=`<g transform="translate(${cx} ${fy}) scale(${fs})">${faceSVG(m,ex,eq.face,eq.mouth==='bigode')}</g>`;
+  if(eq.body==='roupa-natal'&&st>=1)plant+=santaSuit(cx,w,top,h,fy,base,st);
+  plant+=`<g transform="translate(${cx} ${fy}) scale(${fs})">${faceSVG(m,ex,eq.face,eq.mouth)}</g>`;
+  if(eq.head==='gorro-natal')plant+=santaHat(cx,st===0?32:w,st===0?base-24:top+8);
   if(eq.head==='chapeu'){
     const hw=st===0?32:w, hy=st===0?base-24:top+8, hx=(cx-hw*.36).toFixed(1), hwd=(hw*.72).toFixed(1);
     plant+=`<rect x="${hx}" y="${hy-18}" width="${hwd}" height="20" rx="7" fill="#3B4A63"/><rect x="${hx}" y="${hy-4}" width="${hwd}" height="5" fill="#F2BE45"/><ellipse cx="${cx}" cy="${hy+2}" rx="${(hw*.62).toFixed(1)}" ry="4.5" fill="#3B4A63"/>`;
@@ -1823,7 +1866,7 @@ function viewLoja(){
   const prevSt=Math.max(stageIdx(),3);
   const packs=PACKS.map(pk=>{const ids=packItems(pk),own=ids.every(id=>S.owned[id]);
     const eq={};ids.forEach(id=>{const it=SHOP.find(x=>x.id===id);if(it&&!eq[it.slot]&&it.slot!=='bg')eq[it.slot]=id;});
-    return `<div class="pack ${pk.best?'best':''}">${pk.best?'<span class="pack-flag">Mais vantajoso</span>':''}<div class="pack-prev">${cactusSVG(prevSt,'feliz',false,eq)}</div>
+    return `<div class="pack ${pk.best?'best':''} ${pk.flag?'natal':''}">${pk.best||pk.flag?`<span class="pack-flag ${pk.flag?'natal':''}">${pk.flag||'Mais vantajoso'}</span>`:''}<div class="pack-prev">${cactusSVG(prevSt,'feliz',false,eq)}</div>
       <div class="pack-txt"><strong>${pk.t}</strong><small>${pk.d}</small><span class="price">${brl(pk.p)}</span></div>
       ${own?'<span class="done-chip">Já é seu</span>':`<button class="btn small" data-action="buy-pack" data-id="${pk.id}">Comprar</button>`}</div>`;}).join('');
   const packOf=id=>(PACKS.find(pk=>pk.items!=='all'&&pk.items.includes(id))||{}).t;
@@ -2236,7 +2279,7 @@ view.addEventListener('click',e=>{
     case 's-tog':S.sim[id].on=!S.sim[id].on;save();render();break;
     case 'notify':toast('Combinado! Você vai saber quando sair.');break;
     case 'buy-pack':{const pk=PACKS.find(x=>x.id===id);if(!pk)break;
-      if(window.cactoAuth){window.open(pk.url,'_blank','noopener');payOpened=true;render();break;}
+      if(window.cactoAuth){if(!pk.url){toast('O pacote '+pk.t+' chega em breve!');break;}window.open(pk.url,'_blank','noopener');payOpened=true;render();break;}
       packItems(pk).forEach(i=>S.owned[i]=true);save();render();toast('Compra simulada: pacote '+pk.t+'. Os itens estão no seu Closet!');break;}
     case 'ganchos-open':ganchosOpen=true;render();window.scrollTo(0,0);break;
     case 'ganchos-close':ganchosOpen=false;render();window.scrollTo(0,0);break;
@@ -2276,7 +2319,10 @@ if(!S.profile)quiz={step:0,ans:{}};
 if(isStandalone()&&!S.instalado){S.instalado=dkey(new Date());save();}
 /* voltou da Kiwify depois de pagar: confere sozinho se o Plus já foi liberado */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&payOpened&&window.cactoAuth&&window.cactoAuth.atualizarPlano)window.cactoAuth.atualizarPlano();});
-document.getElementById('brandLogo').innerHTML=cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
+/* logo do topo: no Natal o cacto aparece de gorro */
+document.getElementById('brandLogo').innerHTML=(natalSeason()
+  ?cactusSVG(3,'feliz',false,{head:'gorro-natal'}).replace('viewBox="0 0 200 226"','viewBox="46 24 108 200"')
+  :cactusSVG(3,'feliz',false,{}).replace('viewBox="0 0 200 226"','viewBox="52 52 96 172"')).replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
 rollover();render();
 if(!quiz)setTimeout(showNotif,700);
 })();

@@ -164,6 +164,8 @@
     'c905b750-eb1d-11f1-9ff7-2fcc74286a9e': ['port-futuristico'],
     '9a46fa50-ebef-11f1-a4e9-31b51c224603': ['pack-ganchos'],
     '973a8a70-edac-11f1-aec7-af54f1d2576b': ['fone-pelinho','fone-preto','fone-prata','fone-gatinho','microfone']
+    /* Pacote Natal: troque ID-DO-PRODUTO-NATAL pelo id do produto na Kiwify e tire as barras do começo da linha */
+    // ,'ID-DO-PRODUTO-NATAL': ['gorro-natal','barba-natal','roupa-natal']
   };
   /* calculadora avulsa: vale 1 ano a partir da compra (criado_em). Coloque aqui o id do produto na Kiwify. */
   var CALC_PRODUTO = '4ba788d0-edaa-11f1-aec7-af54f1d2576b';
